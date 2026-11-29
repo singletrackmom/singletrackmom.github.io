@@ -24,6 +24,11 @@ def slug(t):
     t=_re.sub(r'[’\'“”"]','',t)
     return _re.sub(r'[^a-z0-9]+','-',t).strip('-')
 
+EXT=[('Google Business Profile','https://business.google.com/'),('Google Search Console','https://search.google.com/search-console'),('Bing Webmaster Tools','https://www.bing.com/webmasters'),('Bing Places','https://www.bingplaces.com/'),('Visit Golden','https://www.visitgolden.com/'),('The Knot','https://www.weddingpro.com/login'),('Zola','https://www.zola.com/account/login'),('WPJA','https://www.wpja.com/user/login'),('Squarespace','https://login.squarespace.com/'),('ShootProof','https://studio.shootproof.com/'),('Calendly','https://calendly.com/'),('WHCC','https://www.whcc.com/'),('Yelp','https://biz.yelp.com/'),('Gmail Drafts','https://mail.google.com/mail/u/0/#drafts')]
+def extlink(seg):
+    for name,url in EXT:
+        seg=_re.sub(r'(?<![\w/>])'+_re.escape(name)+r'(?![\w<])',lambda m:'<a href="'+url+'">'+m.group(0)+'</a>',seg,count=1)
+    return seg
 TABRE=r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients)'
 def linkmore(html,A,cur):
     """Second pass: link quoted section names and bare tab mentions to where they live."""
@@ -51,6 +56,7 @@ def linkmore(html,A,cur):
         seg=_re.sub(r'(^|[^>\w])'+TABRE+r' (tab|page)\b',t,seg)
         seg=_re.sub(r'\b([Ss]ee )([A-Z][A-Za-z&’ ]{3,40}?) (above|below)',lambda m:(m.group(1)+'<a href="#'+slug(m.group(2))+'">'+m.group(2)+'</a> '+m.group(3)) if slug(m.group(2)) in A[cur] else m.group(0),seg)
         seg=seg.replace('the Berg Berg blurb below','the <a href="#the-berg-berg-blurb">Berg Berg blurb</a> below') if 'the-berg-berg-blurb' in A[cur] else seg
+        seg=extlink(seg)
         seg=seg.replace('Blog and Instagram tabs','<a href="blog.html">Blog</a> and <a href="instagram.html">Instagram</a> tabs')
         out.append(seg);out.append(blk.group(0));pos=blk.end()
     seg=html[pos:];seg=_re.sub(r'“([^”<]{3,80})”',q,seg);seg=_re.sub(r'(^|[^>\w])'+TABRE+r' (tab|page)\b',t,seg)
