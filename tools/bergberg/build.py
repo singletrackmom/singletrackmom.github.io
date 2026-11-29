@@ -52,9 +52,9 @@ def linkrefs(html,A):
     # skip text already inside a link or a script box
     out=[];pos=0
     for blk in _re.finditer(r'<a\b.*?</a>|<div class="script".*?</div>|<summary>.*?</summary>|<h[123][^>]*>.*?</h[123]>',html,_re.S):
-        out.append(_re.sub(r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab, (?:“|")?([^”")<]+)(?:”|")?',rep,html[pos:blk.start()]))
+        out.append(_re.sub(r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab, (?:“|")?([^”"),<]+)(?:”|")?',rep,html[pos:blk.start()]))
         out.append(blk.group(0));pos=blk.end()
-    out.append(_re.sub(r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab, (?:“|")?([^”")<]+)(?:”|")?',rep,html[pos:]))
+    out.append(_re.sub(r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab, (?:“|")?([^”"),<]+)(?:”|")?',rep,html[pos:]))
     return ''.join(out)
 TABS=[('index.html','Start'),('calendar.html','Calendar'),('clients.html','Clients'),('blog.html','Blog'),('instagram.html','Instagram'),('venues.html','Venues'),('planners.html','Planners'),('seo.html','SEO'),('pricing.html','Pricing'),('competitors.html','Competitors')]
 DESC={'index.html':'The Berg Berg Photography marketing plan: what to do first, and why.',

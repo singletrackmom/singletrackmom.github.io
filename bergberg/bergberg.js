@@ -4,7 +4,7 @@
   function slug(t){return String(t).replace(/&/g,'and').toLowerCase().replace(/[’'“”"]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   function helpLink(text,fallback){
     var F={start:'index.html',venues:'venues.html',planners:'planners.html',seo:'seo.html',blog:'blog.html',instagram:'instagram.html',calendar:'calendar.html',pricing:'pricing.html',competitors:'competitors.html',clients:'clients.html'};
-    var m=String(text).match(/(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab(?:, “?([^”)]+)”?)?/);
+    var m=String(text).match(/(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab(?:, “?([^”),]+)”?)?/);
     if(!m)return fallback; var f=F[m[1].toLowerCase()];
     var A=window.BB_ANCHORS||{}; if(m[2]&&A[f]&&A[f].indexOf(slug(m[2]))>-1)return f+'#'+slug(m[2]);
     return f;
