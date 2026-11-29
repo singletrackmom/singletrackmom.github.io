@@ -87,13 +87,12 @@
       if(ed){block('Website and blog',WM,wr);}
       var ir='';if(ig.length)ig.forEach(function(j){ir+=jobRow(j[0],j[1],30);});else ir=row(d+'ig','Instagram','Post one photo or story from a recent wedding and tag the venue. Answer comments and messages.','',30);
       block('Instagram',30,ir);
-      var used=(t-9*60)-30, fill=Math.max(0,360-used-15), orow='';
-      other.forEach(function(j){orow+=jobRow(j[0],j[1],0).replace(' · 0 min','');});
+      var used=(t-9*60)-30, fill=Math.max(other.length?15:0,360-used-15), orow='';
       orow+=row(d+'catch','Catch-Up List','Work down the <a href="#catch-up-list">Catch-Up List</a>, the job marked Next, then the any-day jobs below. Keep going until the block ends.','',fill);
       if(fill>0)block('Catch-Up List',fill,orow);
       block('Wrap up',15,row(d+'wrap','Wrap up','Check off what you did. Write down where you stopped and tomorrow’s first job.','',15));
       var open=day===dn?' open':'';
-      html+='<details class="week day"'+open+'><summary>'+day+(day===realDn?' <span class="nowtag">Today</span>':'')+' <span class="small">· 6 hours'+(ed?', with 3 hours of editing':'')+', 9 to 3:30 with lunch</span></summary><div class="wbody">'+out+'</div></details>';
+      html+='<details class="week day"'+open+'><summary>'+day+(day===realDn?' <span class="nowtag">Today</span>':'')+' <span class="small">· '+(ed?'6 hours with 3 of editing':'6 hours')+', 9 am to '+clock(t)+'</span></summary><div class="wbody">'+out+'</div></details>';
     });
     if(anyDay.length){var ar='';anyDay.forEach(function(j){ar+=jobRow(j[0],j[1],30);});html+='<details class="week day"><summary>Any day this week <span class="small">· fit these into the Catch-Up block</span></summary><div class="wbody"><ul class="todo">'+ar+'</ul></div></details>';}
     box.innerHTML=html;
