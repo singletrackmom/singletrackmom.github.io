@@ -6,7 +6,7 @@ W=[
  (("Baldoria on the Water: ask for a meeting with your album","venue_meeting","Baldoria on the Water"),("Mag Events","drafts"),"A Headwaters Center wedding (collab: Mag Events)","A Boettcher Mansion wedding from this year",[("Optional: Table Mountain Meetings & Events (new)","venue_new","Table Mountain Meetings & Events")]),
  (("Holiday thank-you note to all seven venues","holiday",""),("Exquisite Events & Productions","drafts"),"Favorite moments of 2026","",[("Holiday thank-you notes to planners too","holiday","")]),
  (("The Vista at Applewood: brochures and a hello","venue_brochures","The Vista at Applewood"),("Paige Lane Designs","drafts"),"Planning tip: how much time you need for photos","",[("Monthly check (1 Jan)",None,"")]),
- (("Mount Vernon Canyon Club: “It’s Been a While” email, refresh the album","venue_while","Mount Vernon Canyon Club"),("Islagant Co. Events & Design","planner_note"),"A Boettcher Mansion wedding (collab: Harper Bond Events)","Boettcher Mansion Wedding Guide (on your venue page)",[("Ask Baldoria for its next open house","show_ask",""),("Ask the Golden Wedding Show for its 2027 date","show_ask","")]),
+ (("Mount Vernon Canyon Club: “It’s Been a While” email, refresh the album","venue_while","Mount Vernon Canyon Club"),("Islagant Co. Events & Design","planner_note"),"A Boettcher Mansion wedding (collab: Harper Bond Events)","Boettcher Mansion Wedding Guide (on your venue page)",[("Ask Baldoria for its next open house","show_ask",""),("Golden Wedding Show: if Yeti or Knot hasn’t answered, follow up on how you can help with the 2027 show","yeti","")]),
  (("The Golden Hotel: “It’s Been a While” email and your Golden Hotel post","venue_while","The Golden Hotel"),("Yeti or Knot Events","planner_collab"),"Best photo spots at Evergreen Lake House, all seasons","",[("Apply for The Wedding Gathering, Denver, 28 Feb","show_ask",""),("Optional: Mighty Argo (new)","venue_new","Mighty Argo")]),
  (("Table Mountain Inn: “It’s Been a While” email and your Table Mountain Inn post","venue_while","Table Mountain Inn"),("TeeLee Floral and Events","planner_collab"),"Trial Reel: a wedding day in 30 seconds","The second Boettcher Mansion wedding from this year",[]),
  (("Headwaters Center: send your newest post and photos of their space","venue_newpost","Headwaters Center"),("Flora Moon Events","planner_collab"),"A Fossil Trace wedding (collab: TeeLee)","",[("Ask Hudson Gardens about its March showcase","show_ask",""),("Warm contact: the DJ at Quality Mobile Sound","warm","")]),
@@ -28,9 +28,9 @@ W=[
  (("Baldoria on the Water: share a new wedding","venue_newpost","Baldoria on the Water"),("Exquisite Events & Productions","planner_note"),"A caterer collab: setups from three weddings","",[]),
  (("The Vista at Applewood: share a new wedding","venue_newpost","The Vista at Applewood"),("A new planner a venue told you about","planner_new"),"Your newest real wedding (collab)","Your newest real wedding",[]),
 ]
-W.insert(0,(("Catch-up week: finish the Do These First list on the Start page","drafts",""),("Send the planner notes in your Gmail Drafts","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[("Website edits with Claude in Squarespace",None,""),("Fix Zola and The Knot",None,"")]))
-W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",None,""))
+W.insert(0,(("Catch-up week: work down the Catch-Up List on the Start page","drafts",""),("Send the planner notes in your Gmail Drafts","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[]))
 W[0][4].insert(0,("Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends","fb_holiday",""))
+W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",None,""))
 # Website hour: one hour a day, Monday to Friday, until the website and listings are fixed (Michelle, 29 Nov 2026)
 OLD="Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 LONG="Short posts: make five longer, with Claude (Squarespace prompt step 6)"
@@ -70,10 +70,26 @@ for i,(v,p,ig,blog,also) in enumerate(W):
     d=start+datetime.timedelta(days=7*i)
     data.append({"start":d.isoformat(),"label":lbl(d),"venue":v[0],"venueKey":v[1],"venueName":v[2],"planner":p[0],"plannerKey":p[1],"ig":ig,"blog":blog,"also":[{"text":a[0],"key":a[1],"fill":a[2]} for a in also],"web":WEB[i] if i<len(WEB) else []})
     wk=WEB[i] if i<len(WEB) else []
-    days=["Mon","Tue","Wed","Thu","Fri"]
-    webcell="".join(f'<div class="also"><b>{days[j]}:</b> {H.escape(t)}</div>' for j,t in enumerate(wk)) if len(wk)>1 else "".join(f'<div class="also">{H.escape(t)}</div>' for t in wk)
-    alsocell="".join(f'<div class="also">{H.escape(a[0])}{pop(a[1],a[2])}</div>' for a in also)
-    rows.append(f'<tr data-week="{d.isoformat()}"><td>{lbl(d)}</td><td>{webcell}</td><td>{H.escape(v[0])}{pop(v[1],v[2])}</td><td>{H.escape(p[0])}{pop(p[1],p[0] if p[1]!="planner_new" else "","planner")}</td><td>{H.escape(ig)}</td><td>{H.escape(blog)}</td><td>{alsocell}</td></tr>')
+    DN=["Monday","Tuesday","Wednesday","Thursday","Friday","Weekend"]
+    slots={n:[] for n in DN}; anyday=[]
+    def li(label,text,popstr=""): return f'<li><b>{label}:</b> {H.escape(text)}{popstr}</li>'
+    if len(wk)>1:
+        for j,t in enumerate(wk): slots[DN[j]].append(li("Website hour",t))
+    elif wk: anyday.append(li("Website hour",wk[0]))
+    slots["Monday"].append(li("Venue",v[0],pop(v[1],v[2])))
+    slots["Tuesday"].append(li("Instagram",ig))
+    slots["Wednesday"].append(li("Planner",p[0],pop(p[1],p[0] if p[1]!="planner_new" else "","planner")))
+    if blog: slots["Thursday"].append(li("Blog post",blog))
+    for a_ in also:
+        t=a_[0]
+        if t.startswith("Monday:"): slots["Monday"].insert(0,li("First",t[7:].strip(),pop(a_[1],a_[2])))
+        elif " entries due " in t:
+            wd=t.split(" entries due ")[1][:3]; m={"Mon":"Monday","Tue":"Tuesday","Wed":"Wednesday","Thu":"Thursday","Fri":"Friday"}
+            slots[m.get(wd,"Weekend")].append(li("WPJA",t.replace("WPJA ",""),pop(a_[1],a_[2])))
+        else: anyday.append(li("Also",t,pop(a_[1],a_[2])))
+    body="".join(f'<div class="wday"><h3>{n}</h3><ul class="slist">{"".join(slots[n])}</ul></div>' for n in DN if slots[n])
+    if anyday: body+=f'<div class="wday"><h3>Any day this week</h3><ul class="slist">{"".join(anyday)}</ul></div>'
+    rows.append(f'<details class="week" data-week="{d.isoformat()}" id="wk-{d.isoformat()}"><summary>Week of {lbl(d)}</summary><div class="wbody">{body}</div></details>')
 import os,pathlib
 SRC=pathlib.Path(__file__).resolve().parent
 OUT=pathlib.Path(os.environ.get('BB_OUT', SRC.parents[1]/'bergberg'))
@@ -81,6 +97,6 @@ open(OUT/'weeks.js','w').write("/* Generated from cal.py. One entry per week. */
 open(SRC/'cal_rows.html','w').write("\n".join(rows))
 # Splice the rows into calendar.html so the Calendar tab matches weeks.js
 cp=SRC/'calendar.html'; ch=cp.read_text(encoding='utf-8')
-a=ch.find('<tr data-week='); b=ch.rfind('</tr>',0,ch.find('</tbody>',a))+5
+a=ch.find('<!--weeks-->')+len('<!--weeks-->'); b=ch.find('<!--/weeks-->')
 cp.write_text(ch[:a]+"\n".join(rows)+ch[b:],encoding='utf-8')
 print(len(W))

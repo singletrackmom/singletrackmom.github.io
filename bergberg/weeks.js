@@ -3,7 +3,7 @@ window.BB_WEEKS=[
 {
 "start": "2026-11-30",
 "label": "30 Nov",
-"venue": "Catch-up week: finish the Do These First list on the Start page",
+"venue": "Catch-up week: work down the Catch-Up List on the Start page",
 "venueKey": "drafts",
 "venueName": "",
 "planner": "Send the planner notes in your Gmail Drafts",
@@ -12,23 +12,13 @@ window.BB_WEEKS=[
 "blog": "",
 "also": [
 {
-"text": "Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends",
-"key": "fb_holiday",
-"fill": ""
-},
-{
 "text": "Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",
 "key": null,
 "fill": ""
 },
 {
-"text": "Website edits with Claude in Squarespace",
-"key": null,
-"fill": ""
-},
-{
-"text": "Fix Zola and The Knot",
-"key": null,
+"text": "Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends",
+"key": "fb_holiday",
 "fill": ""
 }
 ],
@@ -222,8 +212,8 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Ask the Golden Wedding Show for its 2027 date",
-"key": "show_ask",
+"text": "Golden Wedding Show: if Yeti or Knot hasn’t answered, follow up on how you can help with the 2027 show",
+"key": "yeti",
 "fill": ""
 },
 {

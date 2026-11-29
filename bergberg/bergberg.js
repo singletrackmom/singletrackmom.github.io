@@ -39,11 +39,19 @@
     var top=0;(w.also||[]).forEach(function(a){if(/^Monday:/.test(a.text)){items.splice(C.length+top,0,['Monday','First',a.text.replace(/^Monday:\s*/,''),'calendar.html',a.key||'',a.fill||'','']);top++;}else{items.push(['This week','Also',a.text,'calendar.html',a.key||'',a.fill||'','']);}});
     var html=after?'<p>The six-month calendar is finished. Start again from the top of the <a href="calendar.html">Calendar tab</a>.</p>':
       '<p class="small">'+(before?'Starting Monday ':'Week of ')+esc(w.label)+'.</p>';
-    html+='<ul class="todo">';
+    var order=['First','Monday','Tuesday','Wednesday','Thursday','Friday','This week'],groups={};
     items.forEach(function(it,n){
-      html+='<li><label><input type="checkbox" id="'+(it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n)+'"><span><strong>'+it[0]+' · '+it[1]+':</strong> '+esc(it[2])+' <a href="'+it[3]+'">Help</a></span></label>'+(it[4]?popHTML(it[4],it[5],it[6]):'')+'</li>';
+      var g=it[0];(groups[g]=groups[g]||[]).push('<li><label><input type="checkbox" id="'+(it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n)+'"><span><strong>'+it[1]+':</strong> '+esc(it[2])+' <a href="'+it[3]+'">Help</a></span></label>'+(it[4]?popHTML(it[4],it[5],it[6]):'')+'</li>');
     });
-    box.innerHTML=html+'</ul>';
+    var dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][today.getDay()],realDn=before?'':dn;
+    if(before||dn==='Saturday'||dn==='Sunday')dn='Monday';
+    order.forEach(function(g){
+      if(!groups[g])return;
+      var label=g==='First'?'Carried over from last week':(g==='This week'?'Any day this week':g);
+      var open=(g==='First'||g===dn)?' open':'';
+      html+='<details class="week day"'+open+'><summary>'+label+(g===realDn?' <span class="nowtag">Today</span>':'')+' <span class="small">· '+groups[g].length+(groups[g].length>1?' jobs':' job')+'</span></summary><div class="wbody"><ul class="todo">'+groups[g].join('')+'</ul></div></details>';
+    });
+    box.innerHTML=html;
   }
   /* Message pop-outs anywhere on a page */
   document.querySelectorAll('[data-script]').forEach(function(el){
@@ -51,7 +59,9 @@
   });
   /* Shade this week's calendar row */
   if(w){var row=document.querySelector('tr[data-week="'+w.start+'"]');
-    if(row){row.classList.add('now');row.cells[0].innerHTML+='<br><span class="nowtag">This week</span>';}}
+    if(row){row.classList.add('now');row.cells[0].innerHTML+='<br><span class="nowtag">This week</span>';}
+    var wk=document.querySelector('details.week[data-week="'+w.start+'"]');
+    if(wk){wk.open=true;wk.classList.add('now');wk.querySelector('summary').innerHTML+=' <span class="nowtag">This week</span>';}}
   /* Copy buttons, including ones added above */
   document.addEventListener('click',function(e){
     var btn=e.target.closest&&e.target.closest('button.copy'); if(!btn)return;
