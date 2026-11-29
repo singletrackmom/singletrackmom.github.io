@@ -2,10 +2,14 @@
 (function(){
   /* Job text: the tab reference itself becomes the link, named for where it goes */
   var TABNAME={'index.html':'Start','venues.html':'Venues','planners.html':'Planners','seo.html':'SEO','blog.html':'Blog','instagram.html':'Instagram','calendar.html':'Calendar','pricing.html':'Pricing','competitors.html':'Competitors','clients.html':'Clients'};
+  var F2={start:'index.html',venues:'venues.html',planners:'planners.html',seo:'seo.html',blog:'blog.html',instagram:'instagram.html',calendar:'calendar.html',pricing:'pricing.html',competitors:'competitors.html',clients:'clients.html'};
   function jobText(text,fallback){
     var t=esc(text),re=/(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab(?:, “?([^”),]+)”?)?/;
     var m=String(text).match(re);
-    if(m){var mt=esc(m[0]);return t.replace(mt,'<a href="'+helpLink(text,fallback)+'">'+mt+'</a>');}
+    if(m){var mt=esc(m[0]);t=t.replace(mt,'<a href="'+helpLink(text,fallback)+'">'+mt+'</a>');}
+    var A=window.BB_ANCHORS||{},AL={'its-been-a-while':'venues.html#the-its-been-a-while-email'};
+    t=t.replace(/“([^”<]{3,80})”/g,function(all,x){var sl=slug(x);if(AL[sl])return '“<a href="'+AL[sl]+'">'+x+'</a>”';var hit=[];for(var f in A){if(A[f].indexOf(sl)>-1)hit.push(f);}return hit.length===1?'“<a href="'+hit[0]+'#'+sl+'">'+x+'</a>”':all;});
+    if(!m)t=t.replace(/(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) (page|tab)\b/,function(all,n,w){return '<a href="'+F2[n.toLowerCase()]+'">'+all+'</a>';});
     return t;
   }
   /* Help links go straight to the section a job names, like (Blog tab, Venue Guides) */
