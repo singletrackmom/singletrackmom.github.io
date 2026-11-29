@@ -10,6 +10,10 @@
     var A=window.BB_ANCHORS||{},AL={'its-been-a-while':'venues.html#the-its-been-a-while-email'};
     t=t.replace(/“([^”<]{3,80})”/g,function(all,x){var sl=slug(x);if(AL[sl])return '“<a href="'+AL[sl]+'">'+x+'</a>”';var hit=[];for(var f in A){if(A[f].indexOf(sl)>-1)hit.push(f);}return hit.length===1?'“<a href="'+hit[0]+'#'+sl+'">'+x+'</a>”':all;});
     if(!m)t=t.replace(/(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) (page|tab)\b/,function(all,n,w){return '<a href="'+F2[n.toLowerCase()]+'">'+all+'</a>';});
+    var EXT=[['Google Business Profile','https://business.google.com/'],['Google Search Console','https://search.google.com/search-console'],['Bing Webmaster Tools','https://www.bing.com/webmasters'],['Bing Places','https://www.bingplaces.com/'],['Visit Golden','https://www.visitgolden.com/'],['The Knot','https://www.weddingpro.com/login'],['Zola','https://www.zola.com/account/login'],['WPJA','https://www.wpja.com/user/login'],['Squarespace','https://login.squarespace.com/'],['ShootProof','https://studio.shootproof.com/'],['Calendly','https://calendly.com/'],['Yelp','https://biz.yelp.com/'],['Gmail Drafts','https://mail.google.com/mail/u/0/#drafts']];
+    var parts=t.split(/(<a\b[^>]*>.*?<\/a>)/);
+    for(var i=0;i<parts.length;i+=2){EXT.forEach(function(e){var re=new RegExp('(^|[^\\w/>])('+e[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w<])');parts[i]=parts[i].replace(re,'$1<a href="'+e[1]+'">$2</a>');});}
+    t=parts.join('');
     return t;
   }
   /* Help links go straight to the section a job names, like (Blog tab, Venue Guides) */
@@ -83,19 +87,21 @@
       var em=hasD?'':row(d+'drafts','Drafts','Open your <a href="https://mail.google.com/mail/u/0/#drafts">Gmail Drafts</a> and send any that are ready.','',15),emM=hasD?0:15;
       email.forEach(function(j){var m=MIN[j[0][1]]||30;emM+=m;em+=jobRow(j[0],j[1],m);});
       block('Email and quick jobs',45,em);
+      function brk(){out+='<p class="small blk">'+clock(t)+' to '+clock(t+15)+' · Break. Stand up, get water, no phone scrolling.</p>';t+=15;}
+      brk();
       if(ed)block('Editing',180,row(d+'edit','Editing','Edit the photo shoot from Saturday 28 November. Phone away, one gallery at a time, until the block ends.','',180));
       var wr='';
       if(web.length){web.sort(function(x,y){return (x[0][1]==='Website hour')-(y[0][1]==='Website hour');});web.forEach(function(j,k){wr+=jobRow(j[0],j[1],k===0?(web.length>1?WM-45:WM):45);});}
       else wr=row(d+'web','Website','Blogs first: post the next wedding on the <a href="blog.html#what-to-write-first">Blog tab</a>. Then the website prompt on this page.','',WM);
       if(!ed){block('Website and blog',WM,wr);}
       out+='<p class="small blk">'+clock(t)+' to '+clock(t+60)+' · Lunch. Step away from the screen.</p>';t+=60;
-      if(ed){block('Website and blog',WM,wr);}
+      if(ed){block('Website and blog',WM,wr);brk();}
       var ir='';if(ig.length)ig.forEach(function(j){ir+=jobRow(j[0],j[1],30);});else ir=row(d+'ig','Instagram','Post one photo or story from a recent wedding and tag the venue. Answer comments and messages.','',30);
       block('Instagram',30,ir);
-      var used=(t-9*60)-60, fill=Math.max(0,390-used), orow='';
+      var used=(t-9*60)-60-(ed?30:15), fill=Math.max(0,390-used), orow='';
       other.forEach(function(j){orow+=jobRow(j[0],j[1],60);});
-      orow+=row(d+'catch','Catch-Up List','The one-time jobs on the <a href="#catch-up-list">Catch-Up List</a> on this page. Do the one marked Next, check it off, and start the next one until 4:30.','',fill);
-      if(fill>0)block('Catch-Up List jobs',fill,orow);
+      orow+=row(d+'catch','Catch-Up List','The one-time jobs on the <a href="#catch-up-list">Catch-Up List</a> on this page. Do the one marked Next, check it off, and start the next one until 5:00.','',fill);
+      if(fill>0){if(!ed&&t<15*60&&t+fill>15*60){var f1=15*60-t;block('Catch-Up List jobs',f1,orow);brk();block('Catch-Up List jobs, continued',fill-f1,'<li class="small">Keep going on the Catch-Up List until 5:00.</li>');}else block('Catch-Up List jobs',fill,orow);}
       var open=day===dn?' open':'';
       html+='<details class="week day"'+open+'><summary>'+day+(day===realDn?' <span class="nowtag">Today</span>':'')+' <span class="small">· '+(ed?'6½ hours with 3 of editing':'6½ hours')+', 9 am to '+clock(t)+'</span></summary><div class="wbody">'+out+'</div></details>';
     });

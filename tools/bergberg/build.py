@@ -23,6 +23,40 @@ def slug(t):
     t=_re.sub(r'<[^>]+>','',t).replace('&amp;','and').lower()
     t=_re.sub(r'[’\'“”"]','',t)
     return _re.sub(r'[^a-z0-9]+','-',t).strip('-')
+
+TABRE=r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients)'
+def linkmore(html,A,cur):
+    """Second pass: link quoted section names and bare tab mentions to where they live."""
+    where={}
+    for f,ss in A.items():
+        for x in ss: where.setdefault(x,[]).append(f)
+    ALIAS={'its-been-a-while':'venues.html#the-its-been-a-while-email','getting-married-in-golden':'blog.html#more-post-ideas','for-the-couple-who-found-each-other-later':'blog.html#more-post-ideas'}
+    def q(m):
+        sl=slug(m.group(1))
+        if sl in ALIAS:
+            h=ALIAS[sl]; h='#'+h.split('#')[1] if h.startswith(cur) else h
+            return '“<a href="'+h+'">'+m.group(1)+'</a>”'
+        if sl in A[cur]: href='#'+sl
+        elif len(where.get(sl,[]))==1: href=where[sl][0]+'#'+sl
+        else: return m.group(0)
+        return '“<a href="'+href+'">'+m.group(1)+'</a>”'
+    def t(m):
+        f=FILES[m.group(2).lower()]
+        return m.group(1)+'<a href="'+f+'">'+m.group(2)+' '+m.group(3)+'</a>'
+    out=[];pos=0
+    pat=_re.compile(r'<a\b.*?</a>|<div class="script".*?</div>|<summary>.*?</summary>|<h[123][^>]*>.*?</h[123]>|<button.*?</button>|<[^>]+>',_re.S)
+    for blk in pat.finditer(html):
+        seg=html[pos:blk.start()]
+        seg=_re.sub(r'“([^”<]{3,80})”',q,seg)
+        seg=_re.sub(r'(^|[^>\w])'+TABRE+r' (tab|page)\b',t,seg)
+        seg=_re.sub(r'\b([Ss]ee )([A-Z][A-Za-z&’ ]{3,40}?) (above|below)',lambda m:(m.group(1)+'<a href="#'+slug(m.group(2))+'">'+m.group(2)+'</a> '+m.group(3)) if slug(m.group(2)) in A[cur] else m.group(0),seg)
+        seg=seg.replace('the Berg Berg blurb below','the <a href="#the-berg-berg-blurb">Berg Berg blurb</a> below') if 'the-berg-berg-blurb' in A[cur] else seg
+        seg=seg.replace('Blog and Instagram tabs','<a href="blog.html">Blog</a> and <a href="instagram.html">Instagram</a> tabs')
+        out.append(seg);out.append(blk.group(0));pos=blk.end()
+    seg=html[pos:];seg=_re.sub(r'“([^”<]{3,80})”',q,seg);seg=_re.sub(r'(^|[^>\w])'+TABRE+r' (tab|page)\b',t,seg)
+    out.append(seg)
+    return ''.join(out)
+
 OPEN={('calendar.html','Week by Week'),('index.html','This Week')}
 def sections(f,html):
     """Add ids to h2/h3, and wrap each h2 section in a collapsed <details class="sec">."""
@@ -113,7 +147,7 @@ import json
 (OUT/'anchors.js').write_text('window.BB_ANCHORS='+json.dumps({f:sorted(v) for f,v in A.items()})+';')
 for f,name in TABS:
     body=(SRC/f).read_text()
-    body=sections(f,linkrefs(collapse(body),A))
+    body=sections(f,linkmore(linkrefs(collapse(body),A),A,f))
     if f!='index.html':
         body=body.replace('</p>','</p>\n<p class="small hint">Tap a heading to open it. Open only the one you need.</p>',1)
     tabs='\n'.join(f'    <a href="{g}"'+(' aria-current="page"' if g==f else '')+f'>{n}</a>' for g,n in TABS)

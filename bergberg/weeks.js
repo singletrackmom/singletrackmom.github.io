@@ -53,7 +53,7 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Listings: log in to Zola, The Knot, WPJA, Fearless Photographers and Visit Golden, then run the listings prompt (SEO tab)",
+"Listings: log in to Zola, The Knot, WPJA and Visit Golden, then run the listings prompt (SEO tab)",
 "Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (website prompt steps 1 and 2)",
 "Broken links on your website (website prompt step 5)",
 "Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)",
