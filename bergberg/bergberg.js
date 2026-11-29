@@ -71,7 +71,7 @@
   if(w){var row=document.querySelector('tr[data-week="'+w.start+'"]');
     if(row){row.classList.add('now');row.cells[0].innerHTML+='<br><span class="nowtag">This week</span>';}
     var wk=document.querySelector('details.week[data-week="'+w.start+'"]');
-    if(wk){wk.open=true;wk.classList.add('now');wk.querySelector('summary').innerHTML+=' <span class="nowtag">This week</span>';}}
+    if(wk){wk.open=true;wk.classList.add('now');wk.querySelector('summary').innerHTML+=' <span class="nowtag">This week</span>';var wb=wk.querySelector('.wbody');if(wb)wb.innerHTML='<p>This week’s jobs, with checkboxes, are on the <a href="index.html">Start page</a>.</p>';}}
   /* Copy buttons, including ones added above */
   document.addEventListener('click',function(e){
     var btn=e.target.closest&&e.target.closest('button.copy'); if(!btn)return;

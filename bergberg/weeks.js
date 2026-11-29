@@ -106,14 +106,14 @@ window.BB_WEEKS=[
 "Home, About and contact page words (SEO tab), plus “2027 dates are open” on the home page",
 "Claim Yelp and Bing Places, and set up Bing Webmaster Tools (SEO tab)",
 "Google Business Profile: services, prices, the LGBTQ+ friendly setting, new photos",
-"Venue page intros for Boettcher Mansion, Headwaters Center and Evergreen Lake House",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+"Venue page intros for Evergreen Lake House, Headwaters Center and Boettcher Mansion",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 ]
 },
 {
 "start": "2026-12-14",
 "label": "14 Dec",
-"venue": "Evergreen Lake House: brochures, spring showcase, display album",
+"venue": "Evergreen Lake House: brochures, spring showcase, refresh the album",
 "venueKey": "drafts",
 "venueName": "Evergreen Lake House",
 "planner": "Harper Bond Events",
@@ -148,11 +148,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 ]
 },
 {
@@ -183,17 +183,17 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 ]
 },
 {
 "start": "2026-12-28",
 "label": "28 Dec",
-"venue": "Holiday thank-you note to all seven venues",
+"venue": "Holiday thank-you note to your top venues",
 "venueKey": "holiday",
 "venueName": "",
 "planner": "Exquisite Events & Productions",
@@ -218,11 +218,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 ]
 },
 {
@@ -253,11 +253,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 ]
 },
 {
@@ -269,7 +269,7 @@ window.BB_WEEKS=[
 "planner": "Islagant Co. Events & Design",
 "plannerKey": "planner_note",
 "ig": "A Boettcher Mansion wedding (collab: Harper Bond Events)",
-"blog": "Boettcher Mansion Wedding Guide (on your venue page)",
+"blog": "Evergreen Lake House Wedding Guide (on your venue page)",
 "also": [
 {
 "text": "Ask Baldoria for its next open house",
@@ -282,17 +282,22 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Pitch Visit Golden a “Getting Married in Golden” guest post with LANZ Photography (Blog tab, More Post Ideas)",
+"key": null,
+"fill": ""
+},
+{
 "text": "WPJA Spotlight entries due Fri 15 Jan",
 "key": null,
 "fill": ""
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 ]
 },
 {
@@ -323,11 +328,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
 "Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 ]
 },
 {
@@ -442,7 +447,7 @@ window.BB_WEEKS=[
 "planner": "Mag Events",
 "plannerKey": "planner_collab",
 "ig": "Meet the photographer: how Kevin works",
-"blog": "Another wedding with no post yet",
+"blog": "Why Engagement Photos Are Worth It",
 "also": [
 {
 "text": "Anniversary emails to spring 2026 couples",
@@ -538,7 +543,7 @@ window.BB_WEEKS=[
 "planner": "A new planner a venue told you about",
 "plannerKey": "planner_new",
 "ig": "Announce spring mini engagement sessions",
-"blog": "Spring Weddings in Colorado: Weather and Light",
+"blog": "Why You Want a Second Photographer",
 "also": [
 {
 "text": "Set spring mini session dates",
@@ -586,7 +591,7 @@ window.BB_WEEKS=[
 "planner": "Yeti or Knot Events",
 "plannerKey": "planner_note",
 "ig": "Share the Evergreen Lake House guide",
-"blog": "Evergreen Lake House Wedding Guide (on your venue page)",
+"blog": "Boettcher Mansion Wedding Guide (on your venue page)",
 "also": [
 {
 "text": "Evergreen Lake House spring showcase (late Mar or early Apr)",
@@ -639,7 +644,7 @@ window.BB_WEEKS=[
 "planner": "TeeLee Floral and Events",
 "plannerKey": "planner_note",
 "ig": "Why we’ve never sent a substitute",
-"blog": "Why We’ve Never Sent a Substitute Photographer",
+"blog": "Getting Married in Golden (the Visit Golden guest post with LANZ Photography)",
 "also": [
 {
 "text": "Warm contacts: Denver Botanic Gardens, Blackstone, the library",
