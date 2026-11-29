@@ -78,7 +78,7 @@ HEAD='''<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bergberg.css">
+<link rel="stylesheet" href="bergberg.css?v={ver}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -98,14 +98,16 @@ FOOT='''</main>
 <a href="/focus/index.html">&larr; Back to Focus</a>
 <div style="margin-top:.4rem">Updated November 2026</div>
 </footer>
-<script src="scripts.js"></script>
-<script src="carry.js"></script>
-<script src="weeks.js"></script>
-<script src="anchors.js"></script>
-<script src="bergberg.js"></script>
+<script src="scripts.js?v={ver}"></script>
+<script src="carry.js?v={ver}"></script>
+<script src="weeks.js?v={ver}"></script>
+<script src="anchors.js?v={ver}"></script>
+<script src="bergberg.js?v={ver}"></script>
 </body>
 </html>
 '''
+import time
+VER=time.strftime('%Y%m%d%H%M')
 A=anchors()
 import json
 (OUT/'anchors.js').write_text('window.BB_ANCHORS='+json.dumps({f:sorted(v) for f,v in A.items()})+';')
@@ -116,5 +118,5 @@ for f,name in TABS:
         body=body.replace('</p>','</p>\n<p class="small hint">Tap a heading to open it. Open only the one you need.</p>',1)
     tabs='\n'.join(f'    <a href="{g}"'+(' aria-current="page"' if g==f else '')+f'>{n}</a>' for g,n in TABS)
     title=('Berg Berg Photography Marketing Plan' if f=='index.html' else f'{name} &middot; Berg Berg Photography Marketing Plan')
-    (OUT/f).write_text(HEAD.format(title=title,desc=DESC[f],tabs=tabs)+body+FOOT)
+    (OUT/f).write_text(HEAD.format(title=title,desc=DESC[f],tabs=tabs,ver=VER)+body+FOOT.replace('{ver}',VER))
     print('built',f)
