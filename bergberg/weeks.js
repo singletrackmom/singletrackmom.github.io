@@ -71,6 +71,11 @@ window.BB_WEEKS=[
 "text": "Blackstone Country Club: ask to be on their list",
 "key": "drafts",
 "fill": ""
+},
+{
+"text": "Post “2027 dates are open” on Instagram, Facebook and your Google profile. Engagement season starts now.",
+"key": null,
+"fill": ""
 }
 ]
 },
@@ -137,7 +142,7 @@ window.BB_WEEKS=[
 "planner": "Islagant Co. Events & Design",
 "plannerKey": "planner_note",
 "ig": "A Boettcher Mansion wedding (collab: Harper Bond Events)",
-"blog": "Evergreen Lake House Wedding Guide",
+"blog": "Boettcher Mansion Wedding Guide (on your venue page)",
 "also": [
 {
 "text": "Ask Baldoria for its next open house",
@@ -218,7 +223,7 @@ window.BB_WEEKS=[
 "planner": "KM Flowers & Events",
 "plannerKey": "planner_note",
 "ig": "A Mount Vernon wedding (collab: Exquisite Events)",
-"blog": "Boettcher Mansion Wedding Guide",
+"blog": "Headwaters Center Wedding Guide (on your venue page)",
 "also": [
 {
 "text": "Monthly check (1 Feb)",
@@ -371,8 +376,8 @@ window.BB_WEEKS=[
 "venueName": "Baldoria on the Water",
 "planner": "Yeti or Knot Events",
 "plannerKey": "planner_note",
-"ig": "Share the Headwaters guide post",
-"blog": "Headwaters Center Wedding Guide",
+"ig": "Share the Evergreen Lake House guide",
+"blog": "Evergreen Lake House Wedding Guide (on your venue page)",
 "also": [
 {
 "text": "Evergreen Lake House spring showcase (late Mar or early Apr)",
@@ -483,8 +488,8 @@ window.BB_WEEKS=[
 "venueName": "Evergreen Lake House",
 "planner": "Harper Bond Events",
 "plannerKey": "planner_note",
-"ig": "Evergreen Lake House through the seasons",
-"blog": "Evergreen Lake House Through the Seasons",
+"ig": "Love in Colorado: your LGBTQ+ weddings",
+"blog": "Love in Colorado: your LGBTQ+ weddings",
 "also": []
 },
 {
