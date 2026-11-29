@@ -17,7 +17,46 @@ def collapse(html):
     out.append(html[pos:]);return ''.join(out)
 SRC=pathlib.Path(__file__).resolve().parent
 OUT=pathlib.Path(os.environ.get('BB_OUT', SRC.parents[1]/'bergberg'))
-TABS=[('index.html','Start'),('venues.html','Venues'),('planners.html','Planners'),('seo.html','SEO'),('blog.html','Blog'),('instagram.html','Instagram'),('calendar.html','Calendar'),('pricing.html','Pricing'),('competitors.html','Competitors'),('clients.html','Clients')]
+
+FILES={'start':'index.html','venues':'venues.html','planners':'planners.html','seo':'seo.html','blog':'blog.html','instagram':'instagram.html','calendar':'calendar.html','pricing':'pricing.html','competitors':'competitors.html','clients':'clients.html'}
+def slug(t):
+    t=_re.sub(r'<[^>]+>','',t).replace('&amp;','and').lower()
+    t=_re.sub(r'[’\'“”"]','',t)
+    return _re.sub(r'[^a-z0-9]+','-',t).strip('-')
+OPEN={('calendar.html','Week by Week'),('index.html','This Week')}
+def sections(f,html):
+    """Add ids to h2/h3, and wrap each h2 section in a collapsed <details class="sec">."""
+    html=_re.sub(r'<h3>(.*?)</h3>',lambda m:'<h3 id="'+slug(m.group(1))+'">'+m.group(1)+'</h3>',html)
+    parts=_re.split(r'(<h2>.*?</h2>)',html)
+    out=[parts[0]]
+    for i in range(1,len(parts),2):
+        t=_re.sub(r'</?h2>','',parts[i]); body=parts[i+1] if i+1<len(parts) else ''
+        op=' open' if (f,t) in OPEN else ''
+        out.append('<details class="sec" id="'+slug(t)+'"'+op+'><summary><h2>'+t+'</h2></summary><div class="secbody">'+body+'</div></details>\n')
+    return ''.join(out)
+def anchors():
+    a={}
+    for k,f in FILES.items():
+        h=(SRC/f).read_text()
+        a[f]={slug(x) for x in _re.findall(r'<h[23][^>]*>(.*?)</h[23]>',h)}
+    return a
+def linkrefs(html,A):
+    """Turn “(SEO tab, “Broken Links”)” style references into links to that section."""
+    def rep(m):
+        tab,sec=m.group(1),m.group(2)
+        f=FILES.get(tab.lower())
+        if not f: return m.group(0)
+        if sec and slug(sec) in A[f]:
+            return '<a href="'+f+'#'+slug(sec)+'">'+m.group(0)+'</a>'
+        return m.group(0)
+    # skip text already inside a link or a script box
+    out=[];pos=0
+    for blk in _re.finditer(r'<a\b.*?</a>|<div class="script".*?</div>|<summary>.*?</summary>|<h[123][^>]*>.*?</h[123]>',html,_re.S):
+        out.append(_re.sub(r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab, (?:“|")?([^”")<]+)(?:”|")?',rep,html[pos:blk.start()]))
+        out.append(blk.group(0));pos=blk.end()
+    out.append(_re.sub(r'(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab, (?:“|")?([^”")<]+)(?:”|")?',rep,html[pos:]))
+    return ''.join(out)
+TABS=[('index.html','Start'),('calendar.html','Calendar'),('clients.html','Clients'),('blog.html','Blog'),('instagram.html','Instagram'),('venues.html','Venues'),('planners.html','Planners'),('seo.html','SEO'),('pricing.html','Pricing'),('competitors.html','Competitors')]
 DESC={'index.html':'The Berg Berg Photography marketing plan: what to do first, and why.',
 'venues.html':'Venues to visit, albums and brochures to bring, and how to get on preferred vendor lists.',
 'planners.html':'Wedding planners Berg Berg Photography has worked with, and how to stay on their lists.',
@@ -62,13 +101,20 @@ FOOT='''</main>
 <script src="scripts.js"></script>
 <script src="carry.js"></script>
 <script src="weeks.js"></script>
+<script src="anchors.js"></script>
 <script src="bergberg.js"></script>
 </body>
 </html>
 '''
+A=anchors()
+import json
+(OUT/'anchors.js').write_text('window.BB_ANCHORS='+json.dumps({f:sorted(v) for f,v in A.items()})+';')
 for f,name in TABS:
     body=(SRC/f).read_text()
+    body=sections(f,linkrefs(collapse(body),A))
+    if f!='index.html':
+        body=body.replace('</p>','</p>\n<p class="small hint">Tap a heading to open it. Open only the one you need.</p>',1)
     tabs='\n'.join(f'    <a href="{g}"'+(' aria-current="page"' if g==f else '')+f'>{n}</a>' for g,n in TABS)
     title=('Berg Berg Photography Marketing Plan' if f=='index.html' else f'{name} &middot; Berg Berg Photography Marketing Plan')
-    (OUT/f).write_text(HEAD.format(title=title,desc=DESC[f],tabs=tabs)+collapse(body)+FOOT)
+    (OUT/f).write_text(HEAD.format(title=title,desc=DESC[f],tabs=tabs)+body+FOOT)
     print('built',f)

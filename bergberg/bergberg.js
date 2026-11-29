@@ -1,5 +1,15 @@
 /* Berg Berg Photography Marketing Plan: This Week card, message pop-outs, copy buttons, remembered checkboxes. */
 (function(){
+  /* Help links go straight to the section a job names, like (Blog tab, Venue Guides) */
+  function slug(t){return String(t).replace(/&/g,'and').toLowerCase().replace(/[’'“”"]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+  function helpLink(text,fallback){
+    var F={start:'index.html',venues:'venues.html',planners:'planners.html',seo:'seo.html',blog:'blog.html',instagram:'instagram.html',calendar:'calendar.html',pricing:'pricing.html',competitors:'competitors.html',clients:'clients.html'};
+    var m=String(text).match(/(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab(?:, “?([^”)]+)”?)?/);
+    if(!m)return fallback; var f=F[m[1].toLowerCase()];
+    var A=window.BB_ANCHORS||{}; if(m[2]&&A[f]&&A[f].indexOf(slug(m[2]))>-1)return f+'#'+slug(m[2]);
+    return f;
+  }
+
   var S=window.BB_SCRIPTS||{}, W=window.BB_WEEKS||[];
   var esc=function(t){var s=document.createElement('span');s.textContent=t;return s.innerHTML;};
   var uid=0;
@@ -41,7 +51,7 @@
       '<p class="small">'+(before?'Starting Monday ':'Week of ')+esc(w.label)+'.</p>';
     var order=['First','Monday','Tuesday','Wednesday','Thursday','Friday','This week'],groups={};
     items.forEach(function(it,n){
-      var g=it[0];(groups[g]=groups[g]||[]).push('<li><label><input type="checkbox" id="'+(it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n)+'"><span><strong>'+it[1]+':</strong> '+esc(it[2])+' <a href="'+it[3]+'">Help</a></span></label>'+(it[4]?popHTML(it[4],it[5],it[6]):'')+'</li>');
+      var g=it[0];(groups[g]=groups[g]||[]).push('<li><label><input type="checkbox" id="'+(it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n)+'"><span><strong>'+it[1]+':</strong> '+esc(it[2])+' <a href="'+helpLink(it[2],it[3])+'">Help</a></span></label>'+(it[4]?popHTML(it[4],it[5],it[6]):'')+'</li>');
     });
     var dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][today.getDay()],realDn=before?'':dn;
     if(before||dn==='Saturday'||dn==='Sunday')dn='Monday';
@@ -76,4 +86,14 @@
     try{if(store&&store.getItem(key)==='1')b.checked=true;}catch(e){}
     b.addEventListener('change',function(){try{if(store){b.checked?store.setItem(key,'1'):store.removeItem(key);}}catch(e){}});
   });
+  /* Open the section a link points to */
+  function openHash(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;
+    for(var n=el;n;n=n.parentElement){if(n.tagName==='DETAILS')n.open=true;}
+    setTimeout(function(){el.scrollIntoView({block:'start'});},0);}
+  openHash(); window.addEventListener('hashchange',openHash);
+  /* Catch-Up List: mark the one job to do next */
+  function markNext(){var done=false;document.querySelectorAll('.catchup > li').forEach(function(li){
+    var b=li.querySelector('input[type=checkbox]');li.classList.remove('next');
+    if(!done&&b&&!b.checked){li.classList.add('next');done=true;}});}
+  markNext(); document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.catchup'))markNext();});
 })();
