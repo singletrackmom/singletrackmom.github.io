@@ -503,6 +503,11 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "The Rose wedding is on 15 March: ask the couple for 10 minutes of portraits under the Welcome to Golden arch and by Clear Creek (Venues tab)",
+"key": null,
+"fill": ""
+},
+{
 "text": "WPJA Spotlight: pick your images this week, due Mon 15 Mar (Calendar tab, WPJA Contests)",
 "key": null,
 "fill": ""
@@ -547,6 +552,11 @@ window.BB_WEEKS=[
 "also": [
 {
 "text": "Set spring mini session dates",
+"key": null,
+"fill": ""
+},
+{
+"text": "After The Rose wedding: blog it, add the Golden arch and Clear Creek photos to your Golden posts, send the event team a few photos of their space as a thank-you, and send Visit Golden a sharp arch photo for their weddings page (Instagram tab, Get Out of the Bubble)",
 "key": null,
 "fill": ""
 },

@@ -58,6 +58,8 @@ for wi,t in [(1,"Venue planners: Arrowhead Golf Club. Send the wedding team your
 for w in W:
     if w[3].startswith("Evergreen Lake House Wedding Guide"):
         w[4].append(("Pitch Visit Golden a “Getting Married in Golden” guest post with LANZ Photography (Blog tab, More Post Ideas)",None,""))
+W[14][4].append(("The Rose wedding is on 15 March: ask the couple for 10 minutes of portraits under the Welcome to Golden arch and by Clear Creek (Venues tab)",None,""))
+W[16][4].append(("After The Rose wedding: blog it, add the Golden arch and Clear Creek photos to your Golden posts, and send the event team a few photos of their space as a thank-you",None,""))
 # WPJA contest deadlines (from WPJA emails and the posted pattern; the weekly check adds new ones as WPJA announces them)
 # Spotlight closes on the 15th each month; Diamond Awards (engagement portraits) close on the last day of each month.
 WPJA=[]
