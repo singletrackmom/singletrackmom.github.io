@@ -6,7 +6,7 @@ window.BB_WEEKS=[
 "venue": "Catch-up week: work down the Catch-Up List on the Start page",
 "venueKey": "drafts",
 "venueName": "",
-"planner": "Send the planner notes in your Gmail Drafts",
+"planner": "Send the planner drafts to Flora Moon Events, Paige Lane Designs and Exquisite Events & Productions",
 "plannerKey": "drafts",
 "ig": "Nothing new. Delete and repost the Baldoria post if you haven’t yet.",
 "blog": "",
@@ -17,18 +17,38 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Monday: Planner: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way",
-"key": "yeti",
+"text": "Monday: Planner: Send your reply to Jessica at Yeti or Knot Events before you write to any couples. It’s in your Gmail Drafts, in her “Recommended Vendor List” thread. Pick the perk in the brackets (an extra hour or a parent album), delete the other, and send",
+"key": "drafts",
 "fill": ""
 },
 {
-"text": "Tuesday: Couples: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",
+"text": "Thursday: Couples: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",
 "key": null,
 "fill": ""
 },
 {
 "text": "Wednesday: Facebook: Holiday card mini post in Golden Colorado Neighbors and Friends",
 "key": "fb_holiday",
+"fill": ""
+},
+{
+"text": "Monday: Drafts: Send the Mag Events and Evergreen Lake House drafts",
+"key": "drafts",
+"fill": ""
+},
+{
+"text": "Tuesday: Drafts: Send the Headwaters Center, Mount Vernon and Applewood drafts",
+"key": "drafts",
+"fill": ""
+},
+{
+"text": "Thursday: Drafts: Send the Harper Bond, Quality Mobile Sound, Denver Botanic Gardens and Blackstone drafts",
+"key": "drafts",
+"fill": ""
+},
+{
+"text": "Friday: Drafts: Send the Dronespire, Blue Spruce and two second shooter drafts (add Ariana’s and Troy’s email addresses first). That’s every draft sent",
+"key": "drafts",
 "fill": ""
 }
 ],

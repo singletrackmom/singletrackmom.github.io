@@ -58,9 +58,9 @@
     var html=after?'<p>The six-month calendar is finished. Start again from the top of the <a href="calendar.html">Calendar tab</a>.</p>':
       '<p class="small">'+(before?'Starting Monday ':'Week of ')+esc(w.label)+'.</p>';
     /* Six-hour days: every weekday is laid out as time blocks, most important first */
-    var MIN={'First':15,'Carried over':30,'Planner':15,'Facebook':15,'Venue':30,'Couples':60,'Instagram':30};
+    var MIN={'Drafts':15,'First':15,'Carried over':30,'Planner':15,'Facebook':15,'Venue':30,'Couples':60,'Instagram':30};
     var WEBL={'Website hour':1,'Blog post':1,'Fix old posts':1,'Blog and Instagram':1};
-    function row(id,label,text,href,mins,extra){return '<li><label><input type="checkbox" id="'+id+'"><span><strong>'+label+':</strong> '+text+' <span class="small">· '+mins+' min</span></span></label>'+(extra||'')+'</li>';}
+    function row(id,label,text,href,mins,extra){return '<li><label><input type="checkbox" id="'+id+'"><span><strong>'+label+':</strong> '+text+'</span></label>'+(extra||'')+'</li>';}
     function jobRow(it,n,mins){var id=it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n;return row(id,it[1],jobText(it[2],it[3]),it[3],mins,it[4]?popHTML(it[4],it[5],it[6]):'');}
     function clock(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am',hh=h>12?h-12:h;return hh+':'+(mm<10?'0':'')+mm+' '+ap;}
     var byDay={},anyDay=[];
@@ -70,29 +70,30 @@
     var EDIT={'2026-11-30':1,'2026-12-01':1,'2026-12-02':1};
     WD.forEach(function(day,di){
       var jobs=byDay[day]||[],t=9*60,out='',d='d'+w.start+'-'+day+'-';
-      var dd=new Date(w.start+'T00:00:00');dd.setDate(dd.getDate()+di);var iso=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2),ed=!!EDIT[iso],WM=ed?60:120;
+      var dd=new Date(w.start+'T00:00:00');dd.setDate(dd.getDate()+di);var iso=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2),ed=!!EDIT[iso],WM=ed?90:120;
       var email=[],web=[],ig=[],other=[];
-      jobs.forEach(function(j){var L=j[0][1];if(WEBL[L])web.push(j);else if(L==='Instagram')ig.push(j);else if(L==='Venue'&&/Catch-Up List/.test(j[0][2]))other.push(j);else email.push(j);});
+      jobs.forEach(function(j){var L=j[0][1];if(WEBL[L])web.push(j);else if(L==='Instagram')ig.push(j);else if(L==='Venue'&&/Catch-Up List/.test(j[0][2])){}else if(L==='Couples')other.push(j);else email.push(j);});
       function block(title,mins,rows){out+='<h4 class="blk">'+clock(t)+' to '+clock(t+mins)+' · '+title+'</h4><ul class="todo">'+rows+'</ul>';t+=mins;}
       block('Start',15,row(d+'start','Start','Read today’s list. Check email for new inquiries and answer each one now (<a href="clients.html#answer-fast">Clients tab, Answer Fast</a>).','',15));
-      var em=row(d+'drafts','Drafts','Open your <a href="https://mail.google.com/mail/u/0/#drafts">Gmail Drafts</a> and send every one that’s ready.','',15),emM=15;
+      var hasD=email.some(function(j){return j[0][1]==='Drafts';});
+      var em=hasD?'':row(d+'drafts','Drafts','Open your <a href="https://mail.google.com/mail/u/0/#drafts">Gmail Drafts</a> and send any that are ready.','',15),emM=hasD?0:15;
       email.forEach(function(j){var m=MIN[j[0][1]]||30;emM+=m;em+=jobRow(j[0],j[1],m);});
-      block('Email and quick jobs',Math.max(45,emM),em);
+      block('Email and quick jobs',45,em);
       if(ed)block('Editing',180,row(d+'edit','Editing','Edit the photo shoot from Saturday 28 November. Phone away, one gallery at a time, until the block ends.','',180));
       var wr='';
       if(web.length){web.sort(function(x,y){return (x[0][1]==='Website hour')-(y[0][1]==='Website hour');});web.forEach(function(j,k){wr+=jobRow(j[0],j[1],k===0?(web.length>1?WM-45:WM):45);});}
       else wr=row(d+'web','Website','Blogs first: post the next wedding on the <a href="blog.html#what-to-write-first">Blog tab</a>. Then the website prompt on this page.','',WM);
       if(!ed){block('Website and blog',WM,wr);}
-      out+='<p class="small blk">'+clock(t)+' to '+clock(t+30)+' · Lunch. Step away from the screen.</p>';t+=30;
+      out+='<p class="small blk">'+clock(t)+' to '+clock(t+60)+' · Lunch. Step away from the screen.</p>';t+=60;
       if(ed){block('Website and blog',WM,wr);}
       var ir='';if(ig.length)ig.forEach(function(j){ir+=jobRow(j[0],j[1],30);});else ir=row(d+'ig','Instagram','Post one photo or story from a recent wedding and tag the venue. Answer comments and messages.','',30);
       block('Instagram',30,ir);
-      var used=(t-9*60)-30, fill=Math.max(other.length?15:0,360-used-15), orow='';
-      orow+=row(d+'catch','Catch-Up List','Work down the <a href="#catch-up-list">Catch-Up List</a>, the job marked Next, then the any-day jobs below. Keep going until the block ends.','',fill);
-      if(fill>0)block('Catch-Up List',fill,orow);
-      block('Wrap up',15,row(d+'wrap','Wrap up','Check off what you did. Write down where you stopped and tomorrow’s first job.','',15));
+      var used=(t-9*60)-60, fill=Math.max(0,390-used), orow='';
+      other.forEach(function(j){orow+=jobRow(j[0],j[1],60);});
+      orow+=row(d+'catch','Catch-Up List','The one-time jobs on the <a href="#catch-up-list">Catch-Up List</a> on this page. Do the one marked Next, check it off, and start the next one until 4:30.','',fill);
+      if(fill>0)block('Catch-Up List jobs',fill,orow);
       var open=day===dn?' open':'';
-      html+='<details class="week day"'+open+'><summary>'+day+(day===realDn?' <span class="nowtag">Today</span>':'')+' <span class="small">· '+(ed?'6 hours with 3 of editing':'6 hours')+', 9 am to '+clock(t)+'</span></summary><div class="wbody">'+out+'</div></details>';
+      html+='<details class="week day"'+open+'><summary>'+day+(day===realDn?' <span class="nowtag">Today</span>':'')+' <span class="small">· '+(ed?'6½ hours with 3 of editing':'6½ hours')+', 9 am to '+clock(t)+'</span></summary><div class="wbody">'+out+'</div></details>';
     });
     if(anyDay.length){var ar='';anyDay.forEach(function(j){ar+=jobRow(j[0],j[1],30);});html+='<details class="week day"><summary>Any day this week <span class="small">· fit these into the Catch-Up block</span></summary><div class="wbody"><ul class="todo">'+ar+'</ul></div></details>';}
     box.innerHTML=html;

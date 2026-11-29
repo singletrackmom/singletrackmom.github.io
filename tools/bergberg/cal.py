@@ -29,10 +29,10 @@ W=[
  (("Baldoria on the Water: share a new wedding","venue_newpost","Baldoria on the Water"),("Exquisite Events & Productions","planner_note"),"A caterer collab: setups from three weddings","",[]),
  (("The Vista at Applewood: share a new wedding","venue_newpost","The Vista at Applewood"),("A new planner a venue told you about","planner_new"),"Your newest real wedding (collab)","Your newest real wedding",[]),
 ]
-W.insert(0,(("Catch-up week: work down the Catch-Up List on the Start page","drafts",""),("Send the planner notes in your Gmail Drafts","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[]))
+W.insert(0,(("Catch-up week: work down the Catch-Up List on the Start page","drafts",""),("Send the planner drafts to Flora Moon Events, Paige Lane Designs and Exquisite Events & Productions","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[]))
 W[0][4].insert(0,("Wednesday: Facebook: Holiday card mini post in Golden Colorado Neighbors and Friends","fb_holiday",""))
-W[0][4].insert(0,("Tuesday: Couples: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",None,""))
-W[0][4].insert(0,("Monday: Planner: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way","yeti",""))
+W[0][4].insert(0,("Thursday: Couples: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",None,""))
+W[0][4].insert(0,("Monday: Planner: Send your reply to Jessica at Yeti or Knot Events before you write to any couples. It’s in your Gmail Drafts, in her “Recommended Vendor List” thread. Pick the perk in the brackets (an extra hour or a parent album), delete the other, and send","drafts",""))
 W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",None,""))
 # Website hour: one hour a day, Monday to Friday, until the website and listings are fixed (Michelle, 29 Nov 2026)
 OLD="Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
@@ -61,6 +61,11 @@ for w in W:
         w[4].append(("Pitch Visit Golden a “Getting Married in Golden” guest post with LANZ Photography (Blog tab, More Post Ideas)",None,""))
 W[14][4].append(("The Rose wedding is on 15 March: ask the couple for 10 minutes of portraits under the Welcome to Golden arch and by Clear Creek (Venues tab)",None,""))
 W[16][4].append(("After The Rose wedding: blog it, add the Golden arch and Clear Creek photos to your Golden posts, send the event team a few photos of their space as a thank-you, and send Visit Golden a sharp arch photo for their weddings page (Instagram tab, Get Out of the Bubble)",None,""))
+for t in ["Monday: Drafts: Send the Mag Events and Evergreen Lake House drafts",
+          "Tuesday: Drafts: Send the Headwaters Center, Mount Vernon and Applewood drafts",
+          "Thursday: Drafts: Send the Harper Bond, Quality Mobile Sound, Denver Botanic Gardens and Blackstone drafts",
+          "Friday: Drafts: Send the Dronespire, Blue Spruce and two second shooter drafts (add Ariana’s and Troy’s email addresses first). That’s every draft sent"]:
+    W[0][4].append((t,"drafts",""))
 # WPJA contest deadlines (from WPJA emails and the posted pattern; the weekly check adds new ones as WPJA announces them)
 # Spotlight closes on the 15th each month; Diamond Awards (engagement portraits) close on the last day of each month.
 WPJA=[]
