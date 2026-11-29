@@ -3,10 +3,10 @@ window.BB_WEEKS=[
 {
 "start": "2026-11-30",
 "label": "30 Nov",
-"venue": "Catch-up week: work down the Catch-Up List on the Start page",
+"venue": "Catch-up week: work down the Catch-Up List on the Start page. It’s in your Gmail Drafts",
 "venueKey": "drafts",
 "venueName": "",
-"planner": "Send the planner drafts to Flora Moon Events, Paige Lane Designs and Exquisite Events & Productions",
+"planner": "Send your note to Send the planner drafts to Flora Moon Events, Paige Lane Designs and Exquisite Events & Productions. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
 "ig": "Nothing new. Delete and repost the Baldoria post if you haven’t yet.",
 "blog": "",
@@ -53,11 +53,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Listings: log in to Zola, The Knot, WPJA and Visit Golden, then run the listings prompt (SEO tab)",
-"Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (website prompt steps 1 and 2)",
-"Broken links on your website (website prompt step 5)",
-"Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)",
-"Contact form: “Your name” and “Your partner’s name,” plus “How did you hear about us?” Then check the ShootProof questionnaire and contract"
+"Listings: sign in to Zola, The Knot, WPJA and Visit Golden in Chrome. Then copy the prompt in “Let Claude Fix Them” and paste it into Claude. Claude updates each listing while you watch and asks before saving",
+"Vendor page: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do steps 1 and 2.” Claude takes four planners and Rhize off your Vendors/Venues page and adds Exquisite Events and Denver Botanic Gardens",
+"Broken links: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 5.” Claude fixes the links listed in “Broken Links on Your Website”",
+"Page cleanup: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Fix the headings on my home and packages pages and find the leftover template pages.” Delete the template pages it finds, then run Squarespace’s SEO checklist (“Where to Click in Squarespace”)",
+"Contact form: in Squarespace, change the form’s bride and groom fields to “Your name” and “Your partner’s name,” and add a question, “How did you hear about us?” Then make the same name change in your ShootProof questionnaire and contract template"
 ]
 },
 {
@@ -66,13 +66,13 @@ window.BB_WEEKS=[
 "venue": "Headwaters Center: brochures and a hello (in your Gmail Drafts)",
 "venueKey": "drafts",
 "venueName": "Headwaters Center",
-"planner": "Flora Moon Events",
+"planner": "Send your note to Flora Moon Events. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
 "ig": "Catch-up weddings: an Instagram collab post each day, with every vendor (see each day)",
 "blog": "",
 "also": [
 {
-"text": "Send the Gmail drafts",
+"text": "Send the Gmail drafts. It’s in your Gmail Drafts",
 "key": "drafts",
 "fill": ""
 },
@@ -82,7 +82,7 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Monthly check (1 Dec)",
+"text": "Monthly check (1 Dec): 20 minutes on “Check Your Progress Each Month”",
 "key": null,
 "fill": ""
 },
@@ -123,26 +123,26 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Home, About and contact page words (SEO tab), plus “2027 dates are open” on the home page",
-"Claim Yelp and Bing Places, and set up Bing Webmaster Tools (SEO tab)",
-"Google Business Profile: services, prices, the LGBTQ+ friendly setting, new photos",
-"Venue page intros for Evergreen Lake House, Headwaters Center and Boettcher Mansion",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
+"Website words: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Add the wording from Words for Your Website on michelleblomberg.com/bergberg/seo.html.” Also add “2027 dates are open” near the top of your home page. The wording is in “Words for Your Website”",
+"Yelp and Bing: claim your free business page on Yelp and on Bing Places, then set up Bing Webmaster Tools. About 20 minutes each. The steps are in “The Free Checklist”",
+"Google Business Profile: sign in, add your services and prices, turn on the LGBTQ+ friendly setting, and upload 10 new wedding photos",
+"Venue pages: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Write a short intro at the top of my Evergreen Lake House, Headwaters Center and Boettcher Mansion pages.” What goes in each is in “Venue Guides”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
 "start": "2026-12-14",
 "label": "14 Dec",
-"venue": "Evergreen Lake House: brochures and the spring showcase",
+"venue": "Evergreen Lake House: brochures and the spring showcase. It’s in your Gmail Drafts",
 "venueKey": "drafts",
 "venueName": "Evergreen Lake House",
-"planner": "Harper Bond Events",
+"planner": "Send your note to Harper Bond Events. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
-"ig": "Snowy portraits from past winter weddings",
+"ig": "Post a carousel: Snowy portraits from past winter weddings. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Blackstone Country Club: ask to be on their list",
+"text": "Blackstone Country Club: ask to be on their list. It’s in your Gmail Drafts",
 "key": "drafts",
 "fill": ""
 },
@@ -168,26 +168,26 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
 "start": "2026-12-21",
 "label": "21 Dec",
-"venue": "Baldoria on the Water: ask for a meeting with your album",
+"venue": "Baldoria on the Water: ask for a meeting with your album. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_meeting",
 "venueName": "Baldoria on the Water",
-"planner": "Mag Events",
+"planner": "Send your note to Mag Events. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
-"ig": "A Headwaters Center wedding (collab: Mag Events)",
+"ig": "Post a carousel: A Headwaters Center wedding (collab: Mag Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Optional: Table Mountain Meetings & Events (new)",
+"text": "Optional: introduce yourself to Table Mountain Meetings & Events, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)",
 "key": "venue_new",
 "fill": "Table Mountain Meetings & Events"
 },
@@ -203,22 +203,22 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
 "start": "2026-12-28",
 "label": "28 Dec",
-"venue": "Holiday thank-you note to your top venues",
+"venue": "Holiday thank-you note to your top venues. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "holiday",
 "venueName": "",
-"planner": "Exquisite Events & Productions",
+"planner": "Send your note to Exquisite Events & Productions. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
-"ig": "Favorite moments of 2026",
+"ig": "Post a carousel: Favorite moments of 2026. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
@@ -238,26 +238,26 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
 "start": "2027-01-04",
 "label": "4 Jan",
-"venue": "The Vista at Applewood: ask when the tastings are, and offer to bring your marketing kit and set out your canvas",
+"venue": "The Vista at Applewood: ask when the tastings are, and offer to bring your marketing kit and set out your canvas. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "applewood_tasting",
 "venueName": "The Vista at Applewood",
-"planner": "Paige Lane Designs",
+"planner": "Send your note to Paige Lane Designs. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
-"ig": "Planning tip: how much time you need for photos",
+"ig": "Post a carousel: Planning tip: how much time you need for photos. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Monthly check (1 Jan)",
+"text": "Monthly check (1 Jan): 20 minutes on “Check Your Progress Each Month”",
 "key": null,
 "fill": ""
 },
@@ -273,23 +273,23 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
 "start": "2027-01-11",
 "label": "11 Jan",
-"venue": "Mount Vernon Canyon Club: ask when the tastings are, and offer to bring your marketing kit",
+"venue": "Mount Vernon Canyon Club: ask when the tastings are, and offer to bring your marketing kit. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "mv_tasting",
 "venueName": "Mount Vernon Canyon Club",
-"planner": "Islagant Co. Events & Design",
+"planner": "Send Islagant Co. Events & Design a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "A Boettcher Mansion wedding (collab: Harper Bond Events)",
-"blog": "Evergreen Lake House Wedding Guide (on your venue page)",
+"ig": "Post a carousel: A Boettcher Mansion wedding (collab: Harper Bond Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Evergreen Lake House Wedding Guide (on your venue page).” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
 "text": "Ask Baldoria for its next open house",
@@ -313,22 +313,22 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
 "start": "2027-01-18",
 "label": "18 Jan",
-"venue": "The Golden Hotel: “It’s Been a While” email and your Golden Hotel post",
+"venue": "The Golden Hotel: “It’s Been a While” email and your Golden Hotel post. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_while",
 "venueName": "The Golden Hotel",
-"planner": "Yeti or Knot Events",
+"planner": "Send Yeti or Knot Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "Best photo spots at Evergreen Lake House, all seasons",
+"ig": "Post a carousel: Best photo spots at Evergreen Lake House, all seasons. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
@@ -337,7 +337,7 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Optional: Mighty Argo (new)",
+"text": "Optional: introduce yourself to Mighty Argo, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)",
 "key": "venue_new",
 "fill": "Mighty Argo"
 },
@@ -348,23 +348,23 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)",
-"Short posts: make five longer, with Claude (website prompt step 6)",
-"Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
 "start": "2027-01-25",
 "label": "25 Jan",
-"venue": "Table Mountain Inn: “It’s Been a While” email and your Table Mountain Inn post",
+"venue": "Table Mountain Inn: “It’s Been a While” email and your Table Mountain Inn post. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_while",
 "venueName": "Table Mountain Inn",
-"planner": "TeeLee Floral and Events",
+"planner": "Send TeeLee Floral and Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "Trial Reel: a wedding day in 30 seconds",
-"blog": "Best Places for Wedding Photos in Golden",
+"ig": "Post a carousel: Trial Reel: a wedding day in 30 seconds. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Best Places for Wedding Photos in Golden.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
 "text": "WPJA Diamond Awards (engagement) entries due Sun 31 Jan",
@@ -373,18 +373,18 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Run the Squarespace SEO checker. If posts still need alt text or more words, keep going. If not, the website hour is done."
+"Run Squarespace’s SEO checklist (“Where to Click in Squarespace”). If posts still need photo descriptions or more words, keep going with steps 3 and 6 of the website prompt. If not, the website work is done"
 ]
 },
 {
 "start": "2027-02-01",
 "label": "1 Feb",
-"venue": "Headwaters Center: send your newest post and photos of their space",
+"venue": "Headwaters Center: send your newest post and photos of their space. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "Headwaters Center",
-"planner": "Flora Moon Events",
+"planner": "Send Flora Moon Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "A Fossil Trace wedding (collab: TeeLee)",
+"ig": "Post a carousel: A Fossil Trace wedding (collab: TeeLee). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
@@ -393,7 +393,7 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Warm contact: the DJ at Quality Mobile Sound",
+"text": "Warm contact: send the DJ at Quality Mobile Sound a quick hello and a few recent photos. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "key": "warm",
 "fill": ""
 }
@@ -403,16 +403,16 @@ window.BB_WEEKS=[
 {
 "start": "2027-02-08",
 "label": "8 Feb",
-"venue": "Evergreen Lake House: newest post, confirm the spring showcase",
+"venue": "Evergreen Lake House: newest post, confirm the spring showcase. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_showcase",
 "venueName": "Evergreen Lake House",
-"planner": "KM Flowers & Events",
+"planner": "Send KM Flowers & Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "A Mount Vernon wedding (collab: Exquisite Events)",
-"blog": "Headwaters Center Wedding Guide (on your venue page)",
+"ig": "Post a carousel: A Mount Vernon wedding (collab: Exquisite Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Headwaters Center Wedding Guide (on your venue page).” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
-"text": "Monthly check (1 Feb)",
+"text": "Monthly check (1 Feb): 20 minutes on “Check Your Progress Each Month”",
 "key": null,
 "fill": ""
 },
@@ -427,21 +427,21 @@ window.BB_WEEKS=[
 {
 "start": "2027-02-15",
 "label": "15 Feb",
-"venue": "Baldoria on the Water: ask for the next open house date",
+"venue": "Baldoria on the Water: ask for the next open house date. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "show_ask",
 "venueName": "Baldoria on the Water",
-"planner": "Kaitlin Shea Weddings",
+"planner": "Send Kaitlin Shea Weddings a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "Florals and details from three weddings (collab: florists)",
+"ig": "Post a carousel: Florals and details from three weddings (collab: florists). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Warm contact: Denver Botanic Gardens follow-up",
+"text": "Warm contact: send Denver Botanic Gardens follow-up a quick hello and a few recent photos. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "key": "warm",
 "fill": ""
 },
 {
-"text": "Optional: The Manor House (new)",
+"text": "Optional: introduce yourself to The Manor House, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)",
 "key": "venue_new",
 "fill": "The Manor House"
 },
@@ -461,16 +461,16 @@ window.BB_WEEKS=[
 {
 "start": "2027-02-22",
 "label": "22 Feb",
-"venue": "The Vista at Applewood: newest post and brochures",
+"venue": "The Vista at Applewood: newest post and brochures. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "The Vista at Applewood",
-"planner": "Mag Events",
+"planner": "Send Mag Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "Meet the photographer: how Kevin works",
-"blog": "Why Engagement Photos Are Worth It",
+"ig": "Post a carousel: Meet the photographer: how Kevin works. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Why Engagement Photos Are Worth It.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
-"text": "Anniversary emails to spring 2026 couples",
+"text": "Anniversary emails to spring 2026 couples. Send each couple a short happy anniversary note with a favorite photo. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "key": "anniversary",
 "fill": ""
 },
@@ -485,21 +485,21 @@ window.BB_WEEKS=[
 {
 "start": "2027-03-01",
 "label": "1 Mar",
-"venue": "Mount Vernon Canyon Club: bring the marketing kit to a tasting, with extra albums and brochures",
+"venue": "Mount Vernon Canyon Club: bring the marketing kit to a tasting, with extra albums and brochures. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_brochures",
 "venueName": "Mount Vernon Canyon Club",
-"planner": "Harper Bond Events",
+"planner": "Send Harper Bond Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "An Evergreen Lake House wedding (collab: Flora Moon or Paige Lane)",
+"ig": "Post a carousel: An Evergreen Lake House wedding (collab: Flora Moon or Paige Lane). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Golden Wedding Show (late Feb, confirm date)",
+"text": "Golden Wedding Show: confirm the date and your spot with Jessica at Yeti or Knot Events, and get your marketing kit ready",
 "key": null,
 "fill": ""
 },
 {
-"text": "The Wedding Gathering, 28 Feb",
+"text": "The Wedding Gathering is 28 February if you applied in January. Bring your album, brochures and business cards",
 "key": null,
 "fill": ""
 }
@@ -509,16 +509,16 @@ window.BB_WEEKS=[
 {
 "start": "2027-03-08",
 "label": "8 Mar",
-"venue": "The Golden Hotel: brochures, ask about their list",
+"venue": "The Golden Hotel: brochures, ask about their list. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_brochures",
 "venueName": "The Golden Hotel",
-"planner": "Paige Lane Designs",
+"planner": "Send Paige Lane Designs a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "Planning tip: spring weather in Colorado",
-"blog": "What to Ask Before You Book a Wedding Photographer",
+"ig": "Post a carousel: Planning tip: spring weather in Colorado. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “What to Ask Before You Book a Wedding Photographer.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
-"text": "Monthly check (1 Mar)",
+"text": "Monthly check (1 Mar): 20 minutes on “Check Your Progress Each Month”",
 "key": null,
 "fill": ""
 },
@@ -538,16 +538,16 @@ window.BB_WEEKS=[
 {
 "start": "2027-03-15",
 "label": "15 Mar",
-"venue": "Table Mountain Inn: brochures, ask about the Golden Wedding Show",
+"venue": "Table Mountain Inn: brochures, ask about the Golden Wedding Show. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_brochures",
 "venueName": "Table Mountain Inn",
-"planner": "Exquisite Events & Productions",
+"planner": "Send Exquisite Events & Productions a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "A Headwaters Center wedding (collab: Mag Events)",
+"ig": "Post a carousel: A Headwaters Center wedding (collab: Mag Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Optional: Red Rocks Park",
+"text": "Optional: drop off brochures at Red Rocks Park or send a hello with a post from there (“Other Venues You Know”)",
 "key": "venue_new",
 "fill": "Red Rocks Park"
 },
@@ -562,13 +562,13 @@ window.BB_WEEKS=[
 {
 "start": "2027-03-22",
 "label": "22 Mar",
-"venue": "Headwaters Center: spring check-in and brochures",
+"venue": "Headwaters Center: spring check-in and brochures. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_brochures",
 "venueName": "Headwaters Center",
-"planner": "A new planner a venue told you about",
+"planner": "Ask a venue coordinator which planners they see most, then send one of them a hello with your best post from that venue (“New Planners to Meet”)",
 "plannerKey": "planner_new",
-"ig": "Announce spring mini engagement sessions",
-"blog": "Why You Want a Second Photographer",
+"ig": "Post a carousel: Announce spring mini engagement sessions. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Why You Want a Second Photographer.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
 "text": "Set spring mini session dates",
@@ -591,12 +591,12 @@ window.BB_WEEKS=[
 {
 "start": "2027-03-29",
 "label": "29 Mar",
-"venue": "Evergreen Lake House: pack for the spring showcase",
+"venue": "Evergreen Lake House: pack for the spring showcase. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_showcase",
 "venueName": "Evergreen Lake House",
-"planner": "Islagant Co. Events & Design",
+"planner": "Send Islagant Co. Events & Design a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "Trial Reel: getting ready, behind the scenes",
+"ig": "Post a carousel: Trial Reel: getting ready, behind the scenes. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
@@ -615,13 +615,13 @@ window.BB_WEEKS=[
 {
 "start": "2027-04-05",
 "label": "5 Apr",
-"venue": "Baldoria on the Water: spring check-in",
+"venue": "Baldoria on the Water: spring check-in. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_brochures",
 "venueName": "Baldoria on the Water",
-"planner": "Yeti or Knot Events",
+"planner": "Send Yeti or Knot Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "Share the Evergreen Lake House guide",
-"blog": "Boettcher Mansion Wedding Guide (on your venue page)",
+"ig": "Post a carousel: Share the Evergreen Lake House guide. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Boettcher Mansion Wedding Guide (on your venue page).” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
 "text": "Evergreen Lake House spring showcase (late Mar or early Apr)",
@@ -629,7 +629,7 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Monthly check (1 Apr)",
+"text": "Monthly check (1 Apr): 20 minutes on “Check Your Progress Each Month”",
 "key": null,
 "fill": ""
 },
@@ -644,16 +644,16 @@ window.BB_WEEKS=[
 {
 "start": "2027-04-12",
 "label": "12 Apr",
-"venue": "The Vista at Applewood: bring the marketing kit and brochures to a tasting, with your canvas on the table",
+"venue": "The Vista at Applewood: bring the marketing kit and brochures to a tasting, with your canvas on the table. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_brochures",
 "venueName": "The Vista at Applewood",
-"planner": "Flora Moon Events",
+"planner": "Send Flora Moon Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "A Red Rocks wedding",
+"ig": "Post a carousel: A Red Rocks wedding. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Optional: Willow Ridge Manor (new)",
+"text": "Optional: introduce yourself to Willow Ridge Manor, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)",
 "key": "venue_new",
 "fill": "Willow Ridge Manor"
 },
@@ -668,16 +668,16 @@ window.BB_WEEKS=[
 {
 "start": "2027-04-19",
 "label": "19 Apr",
-"venue": "Mount Vernon Canyon Club: share a new wedding",
+"venue": "Mount Vernon Canyon Club: share a new wedding. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "Mount Vernon Canyon Club",
-"planner": "TeeLee Floral and Events",
+"planner": "Send TeeLee Floral and Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "Why we’ve never sent a substitute",
-"blog": "Getting Married in Golden (the Visit Golden guest post with LANZ Photography)",
+"ig": "Post a carousel: Why we’ve never sent a substitute. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Getting Married in Golden (the Visit Golden guest post with LANZ Photography).” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
-"text": "Warm contacts: Denver Botanic Gardens, Blackstone, the library",
+"text": "Warm contact: send Denver Botanic Gardens, Blackstone, the library a quick hello and a few recent photos. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "key": "warm",
 "fill": ""
 },
@@ -692,12 +692,12 @@ window.BB_WEEKS=[
 {
 "start": "2027-04-26",
 "label": "26 Apr",
-"venue": "The Golden Hotel: share a new wedding",
+"venue": "The Golden Hotel: share a new wedding. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "The Golden Hotel",
-"planner": "Mag Events",
+"planner": "Send Mag Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "A Baldoria on the Water wedding",
+"ig": "Post a carousel: A Baldoria on the Water wedding. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
@@ -711,16 +711,16 @@ window.BB_WEEKS=[
 {
 "start": "2027-05-03",
 "label": "3 May",
-"venue": "Table Mountain Inn: share a new wedding",
+"venue": "Table Mountain Inn: share a new wedding. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "Table Mountain Inn",
-"planner": "A new planner a venue told you about",
+"planner": "Ask a venue coordinator which planners they see most, then send one of them a hello with your best post from that venue (“New Planners to Meet”)",
 "plannerKey": "planner_new",
-"ig": "Your first spring wedding (collab: all vendors)",
-"blog": "Your first spring 2027 wedding",
+"ig": "Post a carousel: Your first spring wedding (collab: all vendors). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Your first spring 2027 wedding.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
-"text": "Monthly check (1 May)",
+"text": "Monthly check (1 May): 20 minutes on “Check Your Progress Each Month”",
 "key": null,
 "fill": ""
 },
@@ -735,21 +735,21 @@ window.BB_WEEKS=[
 {
 "start": "2027-05-10",
 "label": "10 May",
-"venue": "Headwaters Center: share a new wedding",
+"venue": "Headwaters Center: share a new wedding. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "Headwaters Center",
-"planner": "Paige Lane Designs",
+"planner": "Send Paige Lane Designs a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "Engagement session favorites (only one, then back to weddings)",
+"ig": "Post a carousel: Engagement session favorites (only one, then back to weddings). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
-"text": "Anniversary emails to summer 2026 couples",
+"text": "Anniversary emails to summer 2026 couples. Send each couple a short happy anniversary note with a favorite photo. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "key": "anniversary",
 "fill": ""
 },
 {
-"text": "Optional: Christies of Genesee open house",
+"text": "Optional: drop off brochures at Christies of Genesee open house or send a hello with a post from there (“Other Venues You Know”)",
 "key": "venue_new",
 "fill": "Christies of Genesee"
 },
@@ -764,25 +764,25 @@ window.BB_WEEKS=[
 {
 "start": "2027-05-17",
 "label": "17 May",
-"venue": "Evergreen Lake House: share your newest post",
+"venue": "Evergreen Lake House: share your newest post. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "Evergreen Lake House",
-"planner": "Harper Bond Events",
+"planner": "Send Harper Bond Events a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "Love in Colorado: your LGBTQ+ weddings",
-"blog": "Love in Colorado: your LGBTQ+ weddings",
+"ig": "Post a carousel: Love in Colorado: your LGBTQ+ weddings. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Love in Colorado: your LGBTQ+ weddings.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [],
 "web": []
 },
 {
 "start": "2027-05-24",
 "label": "24 May",
-"venue": "Baldoria on the Water: share a new wedding",
+"venue": "Baldoria on the Water: share a new wedding. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "Baldoria on the Water",
-"planner": "Exquisite Events & Productions",
+"planner": "Send Exquisite Events & Productions a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_note",
-"ig": "A caterer collab: setups from three weddings",
+"ig": "Post a carousel: A caterer collab: setups from three weddings. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
@@ -796,13 +796,13 @@ window.BB_WEEKS=[
 {
 "start": "2027-05-31",
 "label": "31 May",
-"venue": "The Vista at Applewood: share a new wedding",
+"venue": "The Vista at Applewood: share a new wedding. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "venue_newpost",
 "venueName": "The Vista at Applewood",
-"planner": "A new planner a venue told you about",
+"planner": "Ask a venue coordinator which planners they see most, then send one of them a hello with your best post from that venue (“New Planners to Meet”)",
 "plannerKey": "planner_new",
-"ig": "Your newest real wedding (collab)",
-"blog": "Your newest real wedding",
+"ig": "Post a carousel: Your newest real wedding (collab). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"blog": "Write and post “Your newest real wedding.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
 {
 "text": "WPJA Diamond Awards (engagement) entries due Mon 31 May",

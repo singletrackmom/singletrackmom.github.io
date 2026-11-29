@@ -59,7 +59,7 @@
     var C=(window.BB_CARRY&&window.BB_CARRY.items)||[];
     for(var c=C.length-1;c>=0;c--){items.unshift(['First','Carried over',C[c].text,C[c].help||'index.html',C[c].key||'',C[c].fill||'','']);}
     var WD=['Monday','Tuesday','Wednesday','Thursday','Friday'],WB=w.web||[];
-    for(var x=WB.length-1;x>=0;x--){items.splice(C.length,0,[WB.length>1?WD[x]:'This week','Website hour',WB[x],'seo.html','','','']);}
+    for(var x=WB.length-1;x>=0;x--){items.splice(C.length,0,[WB.length>1?WD[x]:'This week','Website',WB[x],'seo.html','','','']);}
     if(w.blog)items.push(['Thursday','Blog post',w.blog,'blog.html','','','']);
     if(!WB.length)items.push(['Friday','Fix old posts','Three old blog posts: alt text, SEO title, SEO description.','seo.html','','','']);
     var top=0;(w.also||[]).forEach(function(a){var lm=a.text.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday): ([A-Z][A-Za-z ]{1,20}): /);var dm=a.text.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday): Catch-up/);if(lm){var row=[lm[1],lm[2],a.text.slice(lm[0].length),'calendar.html',a.key||'',a.fill||'',''];if(lm[1]==='Monday'){items.splice(C.length+top,0,row);top++;}else{items.push(row);}}else if(dm){items.push([dm[1],'Blog and Instagram',a.text.replace(/^\w+:\s*/,''),'blog.html',a.key||'',a.fill||'','']);}else if(/^Monday:/.test(a.text)){items.splice(C.length+top,0,['Monday','First',a.text.replace(/^Monday:\s*/,''),'calendar.html',a.key||'',a.fill||'','']);top++;}else{items.push(['This week','Also',a.text,'calendar.html',a.key||'',a.fill||'','']);}});
@@ -67,7 +67,7 @@
       '<p class="small">'+(before?'Starting Monday ':'Week of ')+esc(w.label)+'.</p>';
     /* Six-hour days: every weekday is laid out as time blocks, most important first */
     var MIN={'Drafts':15,'First':15,'Carried over':30,'Planner':15,'Facebook':15,'Venue':30,'Couples':60,'Instagram':30};
-    var WEBL={'Website hour':1,'Blog post':1,'Fix old posts':1,'Blog and Instagram':1};
+    var WEBL={'Website':1,'Blog post':1,'Fix old posts':1,'Blog and Instagram':1};
     function row(id,label,text,href,mins,extra){return '<li><label><input type="checkbox" id="'+id+'"><span><strong>'+label+':</strong> '+text+'</span></label>'+(extra||'')+'</li>';}
     function jobRow(it,n,mins){var id=it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n;return row(id,it[1],jobText(it[2],it[3]),it[3],mins,it[4]?popHTML(it[4],it[5],it[6]):'');}
     function clock(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am',hh=h>12?h-12:h;return hh+':'+(mm<10?'0':'')+mm+' '+ap;}
@@ -91,7 +91,7 @@
       brk();
       if(ed)block('Editing',180,row(d+'edit','Editing','Edit the photo shoot from Saturday 28 November. Phone away, one gallery at a time, until the block ends.','',180));
       var wr='';
-      if(web.length){web.sort(function(x,y){return (x[0][1]==='Website hour')-(y[0][1]==='Website hour');});web.forEach(function(j,k){wr+=jobRow(j[0],j[1],k===0?(web.length>1?WM-45:WM):45);});}
+      if(web.length){web.sort(function(x,y){return (x[0][1]==='Website')-(y[0][1]==='Website');});web.forEach(function(j,k){wr+=jobRow(j[0],j[1],k===0?(web.length>1?WM-45:WM):45);});}
       else wr=row(d+'web','Website','Blogs first: post the next wedding on the <a href="blog.html#what-to-write-first">Blog tab</a>. Then the website prompt on this page.','',WM);
       if(!ed){block('Website and blog',WM,wr);}
       out+='<p class="small blk">'+clock(t)+' to '+clock(t+60)+' · Lunch. Step away from the screen.</p>';t+=60;

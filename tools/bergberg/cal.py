@@ -38,7 +38,7 @@ W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 Novemb
 OLD="Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
 LONG="Short posts: make five longer, with Claude (website prompt step 6)"
 WEB=[
- ["Listings: log in to Zola, The Knot, WPJA and Visit Golden, then run the listings prompt (SEO tab)",
+ ["Listings: sign in to Zola, The Knot, WPJA and Visit Golden in Chrome. Then copy the prompt in “Let Claude Fix Them” and paste it into Claude. Claude updates each listing while you watch and asks before saving",
   "Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (website prompt steps 1 and 2)",
   "Broken links on your website (website prompt step 5)",
   "Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)",
@@ -84,6 +84,62 @@ def pop(key,fill="",kind="venue"):
     if not key: return ""
     attr=f' data-fill-{kind}="{H.escape(fill,quote=True)}"' if fill else ""
     return f'<span class="pop" data-script="{key}"{attr}></span>'
+
+# Plain-language pass (29 Nov 2026): every job says what to open and what to do there.
+MSG=" The message is ready under “See the message”: copy it, fill in the [brackets], and email it."
+WP="Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say"
+WEBPLAIN={
+ "Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (website prompt steps 1 and 2)":
+   f"Vendor page: {WP} “Do steps 1 and 2.” Claude takes four planners and Rhize off your Vendors/Venues page and adds Exquisite Events and Denver Botanic Gardens",
+ "Broken links on your website (website prompt step 5)":
+   f"Broken links: {WP} “Do step 5.” Claude fixes the links listed in “Broken Links on Your Website”",
+ "Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)":
+   f"Page cleanup: {WP} “Fix the headings on my home and packages pages and find the leftover template pages.” Delete the template pages it finds, then run Squarespace’s SEO checklist (“Where to Click in Squarespace”)",
+ "Contact form: “Your name” and “Your partner’s name,” plus “How did you hear about us?” Then check the ShootProof questionnaire and contract":
+   "Contact form: in Squarespace, change the form’s bride and groom fields to “Your name” and “Your partner’s name,” and add a question, “How did you hear about us?” Then make the same name change in your ShootProof questionnaire and contract template",
+ "Home, About and contact page words (SEO tab), plus “2027 dates are open” on the home page":
+   f"Website words: {WP} “Add the wording from Words for Your Website on michelleblomberg.com/bergberg/seo.html.” Also add “2027 dates are open” near the top of your home page. The wording is in “Words for Your Website”",
+ "Claim Yelp and Bing Places, and set up Bing Webmaster Tools (SEO tab)":
+   "Yelp and Bing: claim your free business page on Yelp and on Bing Places, then set up Bing Webmaster Tools. About 20 minutes each. The steps are in “The Free Checklist”",
+ "Google Business Profile: services, prices, the LGBTQ+ friendly setting, new photos":
+   "Google Business Profile: sign in, add your services and prices, turn on the LGBTQ+ friendly setting, and upload 10 new wedding photos",
+ "Venue page intros for Evergreen Lake House, Headwaters Center and Boettcher Mansion":
+   f"Venue pages: {WP} “Write a short intro at the top of my Evergreen Lake House, Headwaters Center and Boettcher Mansion pages.” What goes in each is in “Venue Guides”",
+ OLD: f"Old blog posts: {WP} “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+ LONG: f"Short blog posts: {WP} “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+ "Run the Squarespace SEO checker. If posts still need alt text or more words, keep going. If not, the website hour is done.":
+   "Run Squarespace’s SEO checklist (“Where to Click in Squarespace”). If posts still need photo descriptions or more words, keep going with steps 3 and 6 of the website prompt. If not, the website work is done",
+}
+WEB=[[WEBPLAIN.get(t,t) for t in wk] for wk in WEB]
+def plain_also(t):
+    m=re.match(r"^Monthly check \((.*)\)$",t)
+    if m: return f"Monthly check ({m.group(1)}): 20 minutes on “Check Your Progress Each Month”"
+    m=re.match(r"^Optional: (.*) \(new\)$",t)
+    if m: return f"Optional: introduce yourself to {m.group(1)}, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)"
+    m=re.match(r"^Optional: (.*)$",t)
+    if m and "(new)" not in t: return f"Optional: drop off brochures at {m.group(1)} or send a hello with a post from there (“Other Venues You Know”)"
+    m=re.match(r"^Warm contacts?: (.*)$",t)
+    if m: return f"Warm contact: send {m.group(1)} a quick hello and a few recent photos."+MSG
+    if t.startswith("Anniversary emails to "): return t+". Send each couple a short happy anniversary note with a favorite photo."+MSG
+    if t=="Golden Wedding Show (late Feb, confirm date)": return "Golden Wedding Show: confirm the date and your spot with Jessica at Yeti or Knot Events, and get your marketing kit ready"
+    if t=="The Wedding Gathering, 28 Feb": return "The Wedding Gathering is 28 February if you applied in January. Bring your album, brochures and business cards"
+    if t.startswith("Ask ") and "show_ask": return t
+    return t
+for i,w in enumerate(W):
+    v,pl,ig,blog,also=w
+    vt=v[0]
+    if v[1] and v[1]!="drafts" and "See the message" not in vt: vt=vt+"."+MSG
+    elif v[1]=="drafts" and "Drafts" not in vt: vt=vt+". It’s in your Gmail Drafts"
+    pt=pl[0]
+    if pl[1]=="planner_new": pt="Ask a venue coordinator which planners they see most, then send one of them a hello with your best post from that venue (“New Planners to Meet”)"
+    elif pl[1]=="drafts" and "Drafts" not in pl[0]: pt=f"Send your note to {pl[0]}. It’s in your Gmail Drafts"
+    elif pl[1] in ("planner_note","planner_collab"): pt=f"Send {pl[0]} a short note with photos of their work."+MSG+" Their contact info is on the Planners tab"
+    igt=ig
+    if ig and not ig.lower().startswith(("catch-up","nothing")): igt=f"Post a carousel: {ig}. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)"
+    bt=blog
+    if blog: bt=f"Write and post “{blog}.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”"
+    also=[((plain_also(a[0])+(". It’s in your Gmail Drafts" if a[1]=="drafts" and "Drafts" not in a[0] and not re.match(r"^(Monday|Tuesday|Wednesday|Thursday|Friday): ",a[0]) else "")),a[1],a[2]) for a in also]
+    W[i]=((vt,v[1],v[2]),(pt,pl[1]),igt,bt,also)
 data=[];rows=[]
 for i,(v,p,ig,blog,also) in enumerate(W):
     d=start+datetime.timedelta(days=7*i)
@@ -93,8 +149,8 @@ for i,(v,p,ig,blog,also) in enumerate(W):
     slots={n:[] for n in DN}; anyday=[]
     def li(label,text,popstr=""): return f'<li><b>{label}:</b> {H.escape(text)}{popstr}</li>'
     if len(wk)>1:
-        for j,t in enumerate(wk): slots[DN[j]].append(li("Website hour",t))
-    elif wk: anyday.append(li("Website hour",wk[0]))
+        for j,t in enumerate(wk): slots[DN[j]].append(li("Website",t))
+    elif wk: anyday.append(li("Website",wk[0]))
     slots["Monday"].append(li("Venue",v[0],pop(v[1],v[2])))
     slots["Tuesday"].append(li("Instagram",ig))
     slots["Wednesday"].append(li("Planner",p[0],pop(p[1],p[0] if p[1]!="planner_new" else "","planner")))
