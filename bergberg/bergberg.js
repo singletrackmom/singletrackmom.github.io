@@ -1,5 +1,13 @@
 /* Berg Berg Photography Marketing Plan: This Week card, message pop-outs, copy buttons, remembered checkboxes. */
 (function(){
+  /* Job text: the tab reference itself becomes the link, named for where it goes */
+  var TABNAME={'index.html':'Start','venues.html':'Venues','planners.html':'Planners','seo.html':'SEO','blog.html':'Blog','instagram.html':'Instagram','calendar.html':'Calendar','pricing.html':'Pricing','competitors.html':'Competitors','clients.html':'Clients'};
+  function jobText(text,fallback){
+    var t=esc(text),re=/(Start|Venues|Planners|SEO|Blog|Instagram|Calendar|Pricing|Competitors|Clients) tab(?:, “?([^”),]+)”?)?/;
+    var m=String(text).match(re);
+    if(m){var mt=esc(m[0]);return t.replace(mt,'<a href="'+helpLink(text,fallback)+'">'+mt+'</a>');}
+    return t;
+  }
   /* Help links go straight to the section a job names, like (Blog tab, Venue Guides) */
   function slug(t){return String(t).replace(/&/g,'and').toLowerCase().replace(/[’'“”"]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   function helpLink(text,fallback){
@@ -51,7 +59,7 @@
       '<p class="small">'+(before?'Starting Monday ':'Week of ')+esc(w.label)+'.</p>';
     var order=['First','Monday','Tuesday','Wednesday','Thursday','Friday','This week'],groups={};
     items.forEach(function(it,n){
-      var g=it[0];(groups[g]=groups[g]||[]).push('<li><label><input type="checkbox" id="'+(it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n)+'"><span><strong>'+it[1]+':</strong> '+esc(it[2])+' <a href="'+helpLink(it[2],it[3])+'">Help</a></span></label>'+(it[4]?popHTML(it[4],it[5],it[6]):'')+'</li>');
+      var g=it[0];(groups[g]=groups[g]||[]).push('<li><label><input type="checkbox" id="'+(it[1]==='Carried over'?'c-'+(window.BB_CARRY.updated||'')+'-'+n:'w'+w.start+'-'+n)+'"><span><strong>'+it[1]+':</strong> '+jobText(it[2],it[3])+'</span></label>'+(it[4]?popHTML(it[4],it[5],it[6]):'')+'</li>');
     });
     var dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][today.getDay()],realDn=before?'':dn;
     if(before||dn==='Saturday'||dn==='Sunday')dn='Monday';
