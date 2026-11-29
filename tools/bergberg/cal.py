@@ -1,3 +1,4 @@
+import re
 import json,datetime,html as H
 # Each week: venue (text, script key, venue name), planner (name, key), instagram, blog, also [(text, key or None, fill)]
 W=[
@@ -29,9 +30,9 @@ W=[
  (("The Vista at Applewood: share a new wedding","venue_newpost","The Vista at Applewood"),("A new planner a venue told you about","planner_new"),"Your newest real wedding (collab)","Your newest real wedding",[]),
 ]
 W.insert(0,(("Catch-up week: work down the Catch-Up List on the Start page","drafts",""),("Send the planner notes in your Gmail Drafts","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[]))
-W[0][4].insert(0,("Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends","fb_holiday",""))
-W[0][4].insert(0,("Monday: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",None,""))
-W[0][4].insert(0,("Monday: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way","yeti",""))
+W[0][4].insert(0,("Wednesday: Facebook: Holiday card mini post in Golden Colorado Neighbors and Friends","fb_holiday",""))
+W[0][4].insert(0,("Tuesday: Couples: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",None,""))
+W[0][4].insert(0,("Monday: Planner: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way","yeti",""))
 W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",None,""))
 # Website hour: one hour a day, Monday to Friday, until the website and listings are fixed (Michelle, 29 Nov 2026)
 OLD="Old posts: settings, SEO image and alt text, with Claude (website prompt step 3, Blog tab, Fix Old Posts)"
@@ -96,7 +97,9 @@ for i,(v,p,ig,blog,also) in enumerate(W):
     for a_ in also:
         t=a_[0]
         dd=t.split(":")[0]
-        if dd=="Monday" and not t.startswith("Monday: Catch-up"): slots["Monday"].insert(0,li("First",t[7:].strip(),pop(a_[1],a_[2])))
+        lm=re.match(r"^(Monday|Tuesday|Wednesday|Thursday|Friday): ([A-Z][A-Za-z ]{1,20}): (.*)$",t)
+        if lm: slots[lm.group(1)].append(li(lm.group(2),lm.group(3),pop(a_[1],a_[2])))
+        elif dd=="Monday" and not t.startswith("Monday: Catch-up"): slots["Monday"].insert(0,li("First",t[7:].strip(),pop(a_[1],a_[2])))
         elif dd in ("Monday","Tuesday","Wednesday","Thursday","Friday"): slots[dd].append(li("Blog and Instagram",t[len(dd)+1:].strip(),pop(a_[1],a_[2])))
         elif " entries due " in t:
             wd=t.split(" entries due ")[1][:3]; m={"Mon":"Monday","Tue":"Tuesday","Wed":"Wednesday","Thu":"Thursday","Fri":"Friday"}

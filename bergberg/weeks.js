@@ -17,17 +17,17 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Monday: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way",
+"text": "Monday: Planner: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way",
 "key": "yeti",
 "fill": ""
 },
 {
-"text": "Monday: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",
+"text": "Tuesday: Couples: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",
 "key": null,
 "fill": ""
 },
 {
-"text": "Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends",
+"text": "Wednesday: Facebook: Holiday card mini post in Golden Colorado Neighbors and Friends",
 "key": "fb_holiday",
 "fill": ""
 }
