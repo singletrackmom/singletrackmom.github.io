@@ -113,7 +113,7 @@ window.BB_WEEKS=[
 {
 "start": "2026-12-14",
 "label": "14 Dec",
-"venue": "Evergreen Lake House: brochures, spring showcase, refresh the album",
+"venue": "Evergreen Lake House: brochures and the spring showcase",
 "venueKey": "drafts",
 "venueName": "Evergreen Lake House",
 "planner": "Harper Bond Events",
@@ -228,8 +228,8 @@ window.BB_WEEKS=[
 {
 "start": "2027-01-04",
 "label": "4 Jan",
-"venue": "The Vista at Applewood: brochures and a hello",
-"venueKey": "venue_brochures",
+"venue": "The Vista at Applewood: ask when the tastings are, and offer to bring your marketing kit and set out your canvas",
+"venueKey": "applewood_tasting",
 "venueName": "The Vista at Applewood",
 "planner": "Paige Lane Designs",
 "plannerKey": "drafts",
@@ -263,8 +263,8 @@ window.BB_WEEKS=[
 {
 "start": "2027-01-11",
 "label": "11 Jan",
-"venue": "Mount Vernon Canyon Club: “It’s Been a While” email, refresh the album",
-"venueKey": "venue_while",
+"venue": "Mount Vernon Canyon Club: ask when the tastings are, and offer to bring your marketing kit",
+"venueKey": "mv_tasting",
 "venueName": "Mount Vernon Canyon Club",
 "planner": "Islagant Co. Events & Design",
 "plannerKey": "planner_note",
@@ -465,7 +465,7 @@ window.BB_WEEKS=[
 {
 "start": "2027-03-01",
 "label": "1 Mar",
-"venue": "Mount Vernon Canyon Club: brochures and a spring hello",
+"venue": "Mount Vernon Canyon Club: bring the marketing kit to a tasting, with extra albums and brochures",
 "venueKey": "venue_brochures",
 "venueName": "Mount Vernon Canyon Club",
 "planner": "Harper Bond Events",
@@ -624,7 +624,7 @@ window.BB_WEEKS=[
 {
 "start": "2027-04-12",
 "label": "12 Apr",
-"venue": "The Vista at Applewood: spring check-in",
+"venue": "The Vista at Applewood: bring the marketing kit and brochures to a tasting, with your canvas on the table",
 "venueKey": "venue_brochures",
 "venueName": "The Vista at Applewood",
 "planner": "Flora Moon Events",
