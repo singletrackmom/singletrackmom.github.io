@@ -68,7 +68,7 @@ Rate against the stated minimum qualifications. Be strict. Judge her experience 
 
 ## 6. Order on the page
 
-One ranked list, best chance first (Michelle, 14 Nov 2026): stars, then inside the same stars the fewest and softest gaps first. Location, pay and AI do not change the order; each card shows them. Rank badges run #1 to #N straight down the page. The one list header shows the total count. Renumber every run.
+One ranked list, best chance first. Stars come first (her chance of getting in). Inside the same stars, sort by this order (Michelle, 29 Nov 2026, supersedes the 14 Nov “location does not change the order” rule): (1) remote jobs at a school or an edtech company, (2) Colorado jobs at a school or an edtech company, (3) remote jobs in other industries, (4) Colorado jobs in other industries, (5) relocation jobs at a school or in education, (6) other relocation jobs. Inside each group, the fewest and softest gaps first. Pay never changes the order; each card shows location and pay. She will not move for a corporate job that isn’t Apple, Google, Anthropic or OpenAI (no move to Washington for Amazon); a relocation role outside those and outside education is at most 4 stars. Rank badges run #1 to #N straight down the page. The one list header shows the total count. Renumber every run.
 
 ## 7. Sources
 

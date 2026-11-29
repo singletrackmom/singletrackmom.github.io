@@ -2,7 +2,7 @@ import json,datetime,html as H
 # Each week: venue (text, script key, venue name), planner (name, key), instagram, blog, also [(text, key or None, fill)]
 W=[
  (("Headwaters Center: brochures and a hello (in your Gmail Drafts)","drafts","Headwaters Center"),("Flora Moon Events","drafts"),"The late-October Evergreen Lake House wedding (collab: planner and venue)","The late-October Evergreen Lake House wedding",[("Send the Gmail drafts",'drafts',""),("Reply to Yeti or Knot with a perk","yeti",""),("Monthly check (1 Dec)",None,"")]),
- (("Evergreen Lake House: brochures, spring showcase, display album","drafts","Evergreen Lake House"),("Harper Bond Events","drafts"),"Snowy portraits from past winter weddings","",[("Blackstone Country Club: ask to be on their list","drafts",""),("Post “2027 dates are open” on Instagram, Facebook and your Google profile. Engagement season starts now.",None,"")]),
+ (("Evergreen Lake House: brochures, spring showcase, display album","drafts","Evergreen Lake House"),("Harper Bond Events","drafts"),"Snowy portraits from past winter weddings","",[("Blackstone Country Club: ask to be on their list","drafts",""),("Post “2027 dates are open” on your home page, Instagram, Facebook and your Google profile. Engagement season starts now.",None,"")]),
  (("Baldoria on the Water: ask for a meeting with your album","venue_meeting","Baldoria on the Water"),("Mag Events","drafts"),"A Headwaters Center wedding (collab: Mag Events)","A Boettcher Mansion wedding from this year",[("Optional: Table Mountain Meetings & Events (new)","venue_new","Table Mountain Meetings & Events")]),
  (("Holiday thank-you note to all seven venues","holiday",""),("Exquisite Events & Productions","drafts"),"Favorite moments of 2026","",[("Holiday thank-you notes to planners too","holiday","")]),
  (("The Vista at Applewood: brochures and a hello","venue_brochures","The Vista at Applewood"),("Paige Lane Designs","drafts"),"Planning tip: how much time you need for photos","",[("Monthly check (1 Jan)",None,"")]),
@@ -29,8 +29,37 @@ W=[
  (("The Vista at Applewood: share a new wedding","venue_newpost","The Vista at Applewood"),("A new planner a venue told you about","planner_new"),"Your newest real wedding (collab)","Your newest real wedding",[]),
 ]
 W.insert(0,(("Catch-up week: finish the Do These First list on the Start page","drafts",""),("Send the planner notes in your Gmail Drafts","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[("Website edits with Claude in Squarespace",None,""),("Fix Zola and The Knot",None,"")]))
+W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",None,""))
 W[0][4].insert(0,("Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends","fb_holiday",""))
+# Website hour: one hour a day, Monday to Friday, until the website and listings are fixed (Michelle, 29 Nov 2026)
+OLD="Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+LONG="Short posts: make five longer, with Claude (Squarespace prompt step 6)"
+WEB=[
+ ["Listings: log in to Zola, The Knot, WPJA, Fearless Photographers and Visit Golden, then run the listings prompt (SEO tab)",
+  "Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (Squarespace prompt steps 1 and 2)",
+  "Broken links on your website (Squarespace prompt step 5)",
+  "Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)",
+  "Contact form: “Your name” and “Your partner’s name,” plus “How did you hear about us?” Then check the ShootProof questionnaire and contract"],
+ ["Home, About and contact page words (SEO tab), plus “2027 dates are open” on the home page",
+  "Claim Yelp and Bing Places, and set up Bing Webmaster Tools (SEO tab)",
+  "Google Business Profile: services, prices, the LGBTQ+ friendly setting, new photos",
+  "Venue page intros for Boettcher Mansion, Headwaters Center and Evergreen Lake House",
+  OLD],
+]+[[OLD,LONG,OLD,LONG,OLD] for _ in range(6)]+[
+ ["Run the Squarespace SEO checker. If posts still need alt text or more words, keep going. If not, the website hour is done."]]
+# WPJA contest deadlines (from WPJA emails and the posted pattern; the weekly check adds new ones as WPJA announces them)
+# Spotlight closes on the 15th each month; Diamond Awards (engagement portraits) close on the last day of each month.
+WPJA=[]
+for y,m in [(2026,12),(2027,1),(2027,2),(2027,3),(2027,4),(2027,5)]:
+    WPJA.append(("Spotlight",datetime.date(y,m,15)))
+    nxt=datetime.date(y+(m==12),(m%12)+1,1)
+    WPJA.append(("Diamond Awards (engagement)",nxt-datetime.timedelta(days=1)))
 start=datetime.date(2026,11,30)
+for name,due in WPJA:
+    dl=f"{due.strftime('%a')} {due.day} {due.strftime('%b')}"
+    for back,text in [(7,f"WPJA {name}: pick your images this week, due {dl} (Calendar tab, WPJA Contests)"),(0,f"WPJA {name} entries due {dl}")]:
+        i=((due-datetime.timedelta(days=back))-start).days//7
+        if 0<=i<len(W): W[i][4].append((text,None,""))
 def lbl(d): return f"{d.day} {d.strftime('%b')}"
 def pop(key,fill="",kind="venue"):
     if not key: return ""
@@ -39,9 +68,12 @@ def pop(key,fill="",kind="venue"):
 data=[];rows=[]
 for i,(v,p,ig,blog,also) in enumerate(W):
     d=start+datetime.timedelta(days=7*i)
-    data.append({"start":d.isoformat(),"label":lbl(d),"venue":v[0],"venueKey":v[1],"venueName":v[2],"planner":p[0],"plannerKey":p[1],"ig":ig,"blog":blog,"also":[{"text":a[0],"key":a[1],"fill":a[2]} for a in also]})
+    data.append({"start":d.isoformat(),"label":lbl(d),"venue":v[0],"venueKey":v[1],"venueName":v[2],"planner":p[0],"plannerKey":p[1],"ig":ig,"blog":blog,"also":[{"text":a[0],"key":a[1],"fill":a[2]} for a in also],"web":WEB[i] if i<len(WEB) else []})
+    wk=WEB[i] if i<len(WEB) else []
+    days=["Mon","Tue","Wed","Thu","Fri"]
+    webcell="".join(f'<div class="also"><b>{days[j]}:</b> {H.escape(t)}</div>' for j,t in enumerate(wk)) if len(wk)>1 else "".join(f'<div class="also">{H.escape(t)}</div>' for t in wk)
     alsocell="".join(f'<div class="also">{H.escape(a[0])}{pop(a[1],a[2])}</div>' for a in also)
-    rows.append(f'<tr data-week="{d.isoformat()}"><td>{lbl(d)}</td><td>{H.escape(v[0])}{pop(v[1],v[2])}</td><td>{H.escape(p[0])}{pop(p[1],p[0] if p[1]!="planner_new" else "","planner")}</td><td>{H.escape(ig)}</td><td>{H.escape(blog)}</td><td>{alsocell}</td></tr>')
+    rows.append(f'<tr data-week="{d.isoformat()}"><td>{lbl(d)}</td><td>{webcell}</td><td>{H.escape(v[0])}{pop(v[1],v[2])}</td><td>{H.escape(p[0])}{pop(p[1],p[0] if p[1]!="planner_new" else "","planner")}</td><td>{H.escape(ig)}</td><td>{H.escape(blog)}</td><td>{alsocell}</td></tr>')
 import os,pathlib
 SRC=pathlib.Path(__file__).resolve().parent
 OUT=pathlib.Path(os.environ.get('BB_OUT', SRC.parents[1]/'bergberg'))

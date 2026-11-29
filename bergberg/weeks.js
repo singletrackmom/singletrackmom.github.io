@@ -17,6 +17,11 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",
+"key": null,
+"fill": ""
+},
+{
 "text": "Website edits with Claude in Squarespace",
 "key": null,
 "fill": ""
@@ -26,6 +31,13 @@ window.BB_WEEKS=[
 "key": null,
 "fill": ""
 }
+],
+"web": [
+"Listings: log in to Zola, The Knot, WPJA, Fearless Photographers and Visit Golden, then run the listings prompt (SEO tab)",
+"Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (Squarespace prompt steps 1 and 2)",
+"Broken links on your website (Squarespace prompt step 5)",
+"Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)",
+"Contact form: “Your name” and “Your partner’s name,” plus “How did you hear about us?” Then check the ShootProof questionnaire and contract"
 ]
 },
 {
@@ -53,7 +65,19 @@ window.BB_WEEKS=[
 "text": "Monthly check (1 Dec)",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Spotlight: pick your images this week, due Tue 15 Dec (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
+],
+"web": [
+"Home, About and contact page words (SEO tab), plus “2027 dates are open” on the home page",
+"Claim Yelp and Bing Places, and set up Bing Webmaster Tools (SEO tab)",
+"Google Business Profile: services, prices, the LGBTQ+ friendly setting, new photos",
+"Venue page intros for Boettcher Mansion, Headwaters Center and Evergreen Lake House",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 ]
 },
 {
@@ -73,10 +97,22 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Post “2027 dates are open” on Instagram, Facebook and your Google profile. Engagement season starts now.",
+"text": "Post “2027 dates are open” on your home page, Instagram, Facebook and your Google profile. Engagement season starts now.",
+"key": null,
+"fill": ""
+},
+{
+"text": "WPJA Spotlight entries due Tue 15 Dec",
 "key": null,
 "fill": ""
 }
+],
+"web": [
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 ]
 },
 {
@@ -94,7 +130,19 @@ window.BB_WEEKS=[
 "text": "Optional: Table Mountain Meetings & Events (new)",
 "key": "venue_new",
 "fill": "Table Mountain Meetings & Events"
+},
+{
+"text": "WPJA Diamond Awards (engagement): pick your images this week, due Thu 31 Dec (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
+],
+"web": [
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 ]
 },
 {
@@ -112,7 +160,19 @@ window.BB_WEEKS=[
 "text": "Holiday thank-you notes to planners too",
 "key": "holiday",
 "fill": ""
+},
+{
+"text": "WPJA Diamond Awards (engagement) entries due Thu 31 Dec",
+"key": null,
+"fill": ""
 }
+],
+"web": [
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 ]
 },
 {
@@ -130,7 +190,19 @@ window.BB_WEEKS=[
 "text": "Monthly check (1 Jan)",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Spotlight: pick your images this week, due Fri 15 Jan (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
+],
+"web": [
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 ]
 },
 {
@@ -153,7 +225,19 @@ window.BB_WEEKS=[
 "text": "Ask the Golden Wedding Show for its 2027 date",
 "key": "show_ask",
 "fill": ""
+},
+{
+"text": "WPJA Spotlight entries due Fri 15 Jan",
+"key": null,
+"fill": ""
 }
+],
+"web": [
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 ]
 },
 {
@@ -176,7 +260,19 @@ window.BB_WEEKS=[
 "text": "Optional: Mighty Argo (new)",
 "key": "venue_new",
 "fill": "Mighty Argo"
+},
+{
+"text": "WPJA Diamond Awards (engagement): pick your images this week, due Sun 31 Jan (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
+],
+"web": [
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
+"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
 ]
 },
 {
@@ -189,7 +285,16 @@ window.BB_WEEKS=[
 "plannerKey": "planner_collab",
 "ig": "Trial Reel: a wedding day in 30 seconds",
 "blog": "The second Boettcher Mansion wedding from this year",
-"also": []
+"also": [
+{
+"text": "WPJA Diamond Awards (engagement) entries due Sun 31 Jan",
+"key": null,
+"fill": ""
+}
+],
+"web": [
+"Run the Squarespace SEO checker. If posts still need alt text or more words, keep going. If not, the website hour is done."
+]
 },
 {
 "start": "2027-02-01",
@@ -212,7 +317,8 @@ window.BB_WEEKS=[
 "key": "warm",
 "fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-02-08",
@@ -229,8 +335,14 @@ window.BB_WEEKS=[
 "text": "Monthly check (1 Feb)",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Spotlight: pick your images this week, due Mon 15 Feb (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-02-15",
@@ -252,8 +364,19 @@ window.BB_WEEKS=[
 "text": "Optional: The Manor House (new)",
 "key": "venue_new",
 "fill": "The Manor House"
+},
+{
+"text": "WPJA Spotlight entries due Mon 15 Feb",
+"key": null,
+"fill": ""
+},
+{
+"text": "WPJA Diamond Awards (engagement): pick your images this week, due Sun 28 Feb (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-02-22",
@@ -270,8 +393,14 @@ window.BB_WEEKS=[
 "text": "Anniversary emails to spring 2026 couples",
 "key": "anniversary",
 "fill": ""
+},
+{
+"text": "WPJA Diamond Awards (engagement) entries due Sun 28 Feb",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-03-01",
@@ -294,7 +423,8 @@ window.BB_WEEKS=[
 "key": null,
 "fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-03-08",
@@ -311,8 +441,14 @@ window.BB_WEEKS=[
 "text": "Monthly check (1 Mar)",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Spotlight: pick your images this week, due Mon 15 Mar (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-03-15",
@@ -329,8 +465,14 @@ window.BB_WEEKS=[
 "text": "Optional: Red Rocks Park",
 "key": "venue_new",
 "fill": "Red Rocks Park"
+},
+{
+"text": "WPJA Spotlight entries due Mon 15 Mar",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-03-22",
@@ -347,8 +489,14 @@ window.BB_WEEKS=[
 "text": "Set spring mini session dates",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Diamond Awards (engagement): pick your images this week, due Wed 31 Mar (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-03-29",
@@ -365,8 +513,14 @@ window.BB_WEEKS=[
 "text": "Pack for the showcase (Clients tab checklist)",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Diamond Awards (engagement) entries due Wed 31 Mar",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-04-05",
@@ -388,8 +542,14 @@ window.BB_WEEKS=[
 "text": "Monthly check (1 Apr)",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Spotlight: pick your images this week, due Thu 15 Apr (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-04-12",
@@ -406,8 +566,14 @@ window.BB_WEEKS=[
 "text": "Optional: Willow Ridge Manor (new)",
 "key": "venue_new",
 "fill": "Willow Ridge Manor"
+},
+{
+"text": "WPJA Spotlight entries due Thu 15 Apr",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-04-19",
@@ -424,8 +590,14 @@ window.BB_WEEKS=[
 "text": "Warm contacts: Denver Botanic Gardens, Blackstone, the library",
 "key": "warm",
 "fill": ""
+},
+{
+"text": "WPJA Diamond Awards (engagement): pick your images this week, due Fri 30 Apr (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-04-26",
@@ -437,7 +609,14 @@ window.BB_WEEKS=[
 "plannerKey": "planner_note",
 "ig": "A Baldoria on the Water wedding",
 "blog": "",
-"also": []
+"also": [
+{
+"text": "WPJA Diamond Awards (engagement) entries due Fri 30 Apr",
+"key": null,
+"fill": ""
+}
+],
+"web": []
 },
 {
 "start": "2027-05-03",
@@ -454,8 +633,14 @@ window.BB_WEEKS=[
 "text": "Monthly check (1 May)",
 "key": null,
 "fill": ""
+},
+{
+"text": "WPJA Spotlight: pick your images this week, due Sat 15 May (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-05-10",
@@ -477,8 +662,14 @@ window.BB_WEEKS=[
 "text": "Optional: Christies of Genesee open house",
 "key": "venue_new",
 "fill": "Christies of Genesee"
+},
+{
+"text": "WPJA Spotlight entries due Sat 15 May",
+"key": null,
+"fill": ""
 }
-]
+],
+"web": []
 },
 {
 "start": "2027-05-17",
@@ -490,7 +681,8 @@ window.BB_WEEKS=[
 "plannerKey": "planner_note",
 "ig": "Love in Colorado: your LGBTQ+ weddings",
 "blog": "Love in Colorado: your LGBTQ+ weddings",
-"also": []
+"also": [],
+"web": []
 },
 {
 "start": "2027-05-24",
@@ -502,7 +694,14 @@ window.BB_WEEKS=[
 "plannerKey": "planner_note",
 "ig": "A caterer collab: setups from three weddings",
 "blog": "",
-"also": []
+"also": [
+{
+"text": "WPJA Diamond Awards (engagement): pick your images this week, due Mon 31 May (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
+}
+],
+"web": []
 },
 {
 "start": "2027-05-31",
@@ -514,6 +713,13 @@ window.BB_WEEKS=[
 "plannerKey": "planner_new",
 "ig": "Your newest real wedding (collab)",
 "blog": "Your newest real wedding",
-"also": []
+"also": [
+{
+"text": "WPJA Diamond Awards (engagement) entries due Mon 31 May",
+"key": null,
+"fill": ""
+}
+],
+"web": []
 }
 ];

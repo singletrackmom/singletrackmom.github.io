@@ -32,9 +32,11 @@
     ];
     var C=(window.BB_CARRY&&window.BB_CARRY.items)||[];
     for(var c=C.length-1;c>=0;c--){items.unshift(['First','Carried over',C[c].text,C[c].help||'index.html',C[c].key||'',C[c].fill||'','']);}
+    var WD=['Monday','Tuesday','Wednesday','Thursday','Friday'],WB=w.web||[];
+    for(var x=WB.length-1;x>=0;x--){items.splice(C.length,0,[WB.length>1?WD[x]:'This week','Website hour',WB[x],'seo.html','','','']);}
     if(w.blog)items.push(['Thursday','Blog post',w.blog,'blog.html','','','']);
-    items.push(['Friday','Fix old posts','Three old blog posts: alt text, SEO title, SEO description.','seo.html','','','']);
-    (w.also||[]).forEach(function(a){items.push(['This week','Also',a.text,'calendar.html',a.key||'',a.fill||'','']);});
+    if(!WB.length)items.push(['Friday','Fix old posts','Three old blog posts: alt text, SEO title, SEO description.','seo.html','','','']);
+    var top=0;(w.also||[]).forEach(function(a){if(/^Monday:/.test(a.text)){items.splice(C.length+top,0,['Monday','First',a.text.replace(/^Monday:\s*/,''),'calendar.html',a.key||'',a.fill||'','']);top++;}else{items.push(['This week','Also',a.text,'calendar.html',a.key||'',a.fill||'','']);}});
     var html=after?'<p>The six-month calendar is finished. Start again from the top of the <a href="calendar.html">Calendar tab</a>.</p>':
       '<p class="small">'+(before?'Starting Monday ':'Week of ')+esc(w.label)+'.</p>';
     html+='<ul class="todo">';
