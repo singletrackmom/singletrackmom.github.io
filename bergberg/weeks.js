@@ -17,6 +17,16 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Monday: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way",
+"key": "yeti",
+"fill": ""
+},
+{
+"text": "Monday: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",
+"key": null,
+"fill": ""
+},
+{
 "text": "Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends",
 "key": "fb_holiday",
 "fill": ""
@@ -24,8 +34,8 @@ window.BB_WEEKS=[
 ],
 "web": [
 "Listings: log in to Zola, The Knot, WPJA, Fearless Photographers and Visit Golden, then run the listings prompt (SEO tab)",
-"Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (Squarespace prompt steps 1 and 2)",
-"Broken links on your website (Squarespace prompt step 5)",
+"Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (website prompt steps 1 and 2)",
+"Broken links on your website (website prompt step 5)",
 "Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)",
 "Contact form: “Your name” and “Your partner’s name,” plus “How did you hear about us?” Then check the ShootProof questionnaire and contract"
 ]
@@ -38,8 +48,8 @@ window.BB_WEEKS=[
 "venueName": "Headwaters Center",
 "planner": "Flora Moon Events",
 "plannerKey": "drafts",
-"ig": "The late-October Evergreen Lake House wedding (collab: planner and venue)",
-"blog": "The late-October Evergreen Lake House wedding",
+"ig": "Catch-up weddings: an Instagram collab post each day, with every vendor (see each day)",
+"blog": "",
 "also": [
 {
 "text": "Send the Gmail drafts",
@@ -57,6 +67,36 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Monday: Catch-up wedding, Douglas County Courthouse, 12 Dec 2025: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Tuesday: Catch-up wedding, Boettcher Mansion, 8 Aug 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Wednesday: Catch-up wedding, Evergreen Lake House, 29 Aug 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Thursday: Catch-up wedding, Boettcher Mansion, 17 Sept 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Friday: Catch-up wedding, Boettcher Mansion, 26 Sept 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Venue planners: Arrowhead Golf Club. Send the wedding team your gallery, ask about their photographer list, and ask Jessica for an intro (Planners tab, Venue Planner Partnerships)",
+"key": null,
+"fill": ""
+},
+{
 "text": "WPJA Spotlight: pick your images this week, due Tue 15 Dec (Calendar tab, WPJA Contests)",
 "key": null,
 "fill": ""
@@ -67,7 +107,7 @@ window.BB_WEEKS=[
 "Claim Yelp and Bing Places, and set up Bing Webmaster Tools (SEO tab)",
 "Google Business Profile: services, prices, the LGBTQ+ friendly setting, new photos",
 "Venue page intros for Boettcher Mansion, Headwaters Center and Evergreen Lake House",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
 ]
 },
 {
@@ -92,17 +132,27 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Monday: Catch-up wedding, Evergreen Lake House, 31 Oct 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Venue planners: two Headwaters Center coordinators from their preferred list, with your Headwaters posts (Planners tab)",
+"key": null,
+"fill": ""
+},
+{
 "text": "WPJA Spotlight entries due Tue 15 Dec",
 "key": null,
 "fill": ""
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
 ]
 },
 {
@@ -114,12 +164,17 @@ window.BB_WEEKS=[
 "planner": "Mag Events",
 "plannerKey": "drafts",
 "ig": "A Headwaters Center wedding (collab: Mag Events)",
-"blog": "A Boettcher Mansion wedding from this year",
+"blog": "",
 "also": [
 {
 "text": "Optional: Table Mountain Meetings & Events (new)",
 "key": "venue_new",
 "fill": "Table Mountain Meetings & Events"
+},
+{
+"text": "Venue planners: the Evergreen Lake House planners and Serendipity, with your Lake House posts (Planners tab)",
+"key": null,
+"fill": ""
 },
 {
 "text": "WPJA Diamond Awards (engagement): pick your images this week, due Thu 31 Dec (Calendar tab, WPJA Contests)",
@@ -128,11 +183,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
 ]
 },
 {
@@ -152,17 +207,22 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Venue planners: ask Baldoria on the Water’s coordinators for a meeting with your album (Planners tab)",
+"key": null,
+"fill": ""
+},
+{
 "text": "WPJA Diamond Awards (engagement) entries due Thu 31 Dec",
 "key": null,
 "fill": ""
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
 ]
 },
 {
@@ -182,17 +242,22 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Venue planners: the next two Headwaters Center coordinators (Planners tab)",
+"key": null,
+"fill": ""
+},
+{
 "text": "WPJA Spotlight: pick your images this week, due Fri 15 Jan (Calendar tab, WPJA Contests)",
 "key": null,
 "fill": ""
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
 ]
 },
 {
@@ -223,11 +288,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
 ]
 },
 {
@@ -258,11 +323,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)",
-"Short posts: make five longer, with Claude (Squarespace prompt step 6)",
-"Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)",
+"Short posts: make five longer, with Claude (website prompt step 6)",
+"Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
 ]
 },
 {
@@ -274,7 +339,7 @@ window.BB_WEEKS=[
 "planner": "TeeLee Floral and Events",
 "plannerKey": "planner_collab",
 "ig": "Trial Reel: a wedding day in 30 seconds",
-"blog": "The second Boettcher Mansion wedding from this year",
+"blog": "Best Places for Wedding Photos in Golden",
 "also": [
 {
 "text": "WPJA Diamond Awards (engagement) entries due Sun 31 Jan",

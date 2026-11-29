@@ -1,14 +1,14 @@
 import json,datetime,html as H
 # Each week: venue (text, script key, venue name), planner (name, key), instagram, blog, also [(text, key or None, fill)]
 W=[
- (("Headwaters Center: brochures and a hello (in your Gmail Drafts)","drafts","Headwaters Center"),("Flora Moon Events","drafts"),"The late-October Evergreen Lake House wedding (collab: planner and venue)","The late-October Evergreen Lake House wedding",[("Send the Gmail drafts",'drafts',""),("Reply to Yeti or Knot with a perk","yeti",""),("Monthly check (1 Dec)",None,"")]),
+ (("Headwaters Center: brochures and a hello (in your Gmail Drafts)","drafts","Headwaters Center"),("Flora Moon Events","drafts"),"Catch-up weddings: an Instagram collab post each day, with every vendor (see each day)","",[("Send the Gmail drafts",'drafts',""),("Reply to Yeti or Knot with a perk","yeti",""),("Monthly check (1 Dec)",None,"")]),
  (("Evergreen Lake House: brochures, spring showcase, display album","drafts","Evergreen Lake House"),("Harper Bond Events","drafts"),"Snowy portraits from past winter weddings","",[("Blackstone Country Club: ask to be on their list","drafts",""),("Post “2027 dates are open” on your home page, Instagram, Facebook and your Google profile. Engagement season starts now.",None,"")]),
- (("Baldoria on the Water: ask for a meeting with your album","venue_meeting","Baldoria on the Water"),("Mag Events","drafts"),"A Headwaters Center wedding (collab: Mag Events)","A Boettcher Mansion wedding from this year",[("Optional: Table Mountain Meetings & Events (new)","venue_new","Table Mountain Meetings & Events")]),
+ (("Baldoria on the Water: ask for a meeting with your album","venue_meeting","Baldoria on the Water"),("Mag Events","drafts"),"A Headwaters Center wedding (collab: Mag Events)","",[("Optional: Table Mountain Meetings & Events (new)","venue_new","Table Mountain Meetings & Events")]),
  (("Holiday thank-you note to all seven venues","holiday",""),("Exquisite Events & Productions","drafts"),"Favorite moments of 2026","",[("Holiday thank-you notes to planners too","holiday","")]),
  (("The Vista at Applewood: brochures and a hello","venue_brochures","The Vista at Applewood"),("Paige Lane Designs","drafts"),"Planning tip: how much time you need for photos","",[("Monthly check (1 Jan)",None,"")]),
  (("Mount Vernon Canyon Club: “It’s Been a While” email, refresh the album","venue_while","Mount Vernon Canyon Club"),("Islagant Co. Events & Design","planner_note"),"A Boettcher Mansion wedding (collab: Harper Bond Events)","Boettcher Mansion Wedding Guide (on your venue page)",[("Ask Baldoria for its next open house","show_ask",""),("Golden Wedding Show: if Yeti or Knot hasn’t answered, follow up on how you can help with the 2027 show","yeti","")]),
  (("The Golden Hotel: “It’s Been a While” email and your Golden Hotel post","venue_while","The Golden Hotel"),("Yeti or Knot Events","planner_collab"),"Best photo spots at Evergreen Lake House, all seasons","",[("Apply for The Wedding Gathering, Denver, 28 Feb","show_ask",""),("Optional: Mighty Argo (new)","venue_new","Mighty Argo")]),
- (("Table Mountain Inn: “It’s Been a While” email and your Table Mountain Inn post","venue_while","Table Mountain Inn"),("TeeLee Floral and Events","planner_collab"),"Trial Reel: a wedding day in 30 seconds","The second Boettcher Mansion wedding from this year",[]),
+ (("Table Mountain Inn: “It’s Been a While” email and your Table Mountain Inn post","venue_while","Table Mountain Inn"),("TeeLee Floral and Events","planner_collab"),"Trial Reel: a wedding day in 30 seconds","Best Places for Wedding Photos in Golden",[]),
  (("Headwaters Center: send your newest post and photos of their space","venue_newpost","Headwaters Center"),("Flora Moon Events","planner_collab"),"A Fossil Trace wedding (collab: TeeLee)","",[("Ask Hudson Gardens about its March showcase","show_ask",""),("Warm contact: the DJ at Quality Mobile Sound","warm","")]),
  (("Evergreen Lake House: newest post, confirm the spring showcase","venue_showcase","Evergreen Lake House"),("KM Flowers & Events","planner_note"),"A Mount Vernon wedding (collab: Exquisite Events)","Headwaters Center Wedding Guide (on your venue page)",[("Monthly check (1 Feb)",None,"")]),
  (("Baldoria on the Water: ask for the next open house date","show_ask","Baldoria on the Water"),("Kaitlin Shea Weddings","planner_note"),"Florals and details from three weddings (collab: florists)","",[("Warm contact: Denver Botanic Gardens follow-up","warm",""),("Optional: The Manor House (new)","venue_new","The Manor House")]),
@@ -30,14 +30,16 @@ W=[
 ]
 W.insert(0,(("Catch-up week: work down the Catch-Up List on the Start page","drafts",""),("Send the planner notes in your Gmail Drafts","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[]))
 W[0][4].insert(0,("Monday: Facebook holiday card mini post in Golden Colorado Neighbors and Friends","fb_holiday",""))
+W[0][4].insert(0,("Monday: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",None,""))
+W[0][4].insert(0,("Monday: Reply to Jessica at Yeti or Knot Events before you write to any couples. Give her the perk for her couples and tell her you’re sending couples her way","yeti",""))
 W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",None,""))
 # Website hour: one hour a day, Monday to Friday, until the website and listings are fixed (Michelle, 29 Nov 2026)
-OLD="Old posts: alt text and SEO title and description, with Claude (Squarespace prompt step 3)"
-LONG="Short posts: make five longer, with Claude (Squarespace prompt step 6)"
+OLD="Old posts: alt text and SEO title and description, with Claude (website prompt step 3)"
+LONG="Short posts: make five longer, with Claude (website prompt step 6)"
 WEB=[
  ["Listings: log in to Zola, The Knot, WPJA, Fearless Photographers and Visit Golden, then run the listings prompt (SEO tab)",
-  "Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (Squarespace prompt steps 1 and 2)",
-  "Broken links on your website (Squarespace prompt step 5)",
+  "Vendor page: take off the four planners and Rhize, add Exquisite Events and Denver Botanic Gardens (website prompt steps 1 and 2)",
+  "Broken links on your website (website prompt step 5)",
   "Headings on the home and packages pages, delete the leftover template pages, run the Squarespace SEO checker (SEO tab)",
   "Contact form: “Your name” and “Your partner’s name,” plus “How did you hear about us?” Then check the ShootProof questionnaire and contract"],
  ["Home, About and contact page words (SEO tab), plus “2027 dates are open” on the home page",
@@ -47,6 +49,12 @@ WEB=[
   OLD],
 ]+[[OLD,LONG,OLD,LONG,OLD] for _ in range(6)]+[
  ["Run the Squarespace SEO checker. If posts still need alt text or more words, keep going. If not, the website hour is done."]]
+# Catch-up weddings: one a day, oldest first, blog post plus Instagram collab (Michelle, 29 Nov 2026)
+CATCH=[(1,"Monday","Douglas County Courthouse, 12 Dec 2025"),(1,"Tuesday","Boettcher Mansion, 8 Aug 2026"),(1,"Wednesday","Evergreen Lake House, 29 Aug 2026"),(1,"Thursday","Boettcher Mansion, 17 Sept 2026"),(1,"Friday","Boettcher Mansion, 26 Sept 2026"),(2,"Monday","Evergreen Lake House, 31 Oct 2026")]
+for wi,day,wed in CATCH:
+    W[wi][4].append((f"{day}: Catch-up wedding, {wed}: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",None,""))
+for wi,t in [(1,"Venue planners: Arrowhead Golf Club. Send the wedding team your gallery, ask about their photographer list, and ask Jessica for an intro (Planners tab, Venue Planner Partnerships)"),(2,"Venue planners: two Headwaters Center coordinators from their preferred list, with your Headwaters posts (Planners tab)"),(3,"Venue planners: the Evergreen Lake House planners and Serendipity, with your Lake House posts (Planners tab)"),(4,"Venue planners: ask Baldoria on the Water’s coordinators for a meeting with your album (Planners tab)"),(5,"Venue planners: the next two Headwaters Center coordinators (Planners tab)")]:
+    W[wi][4].append((t,None,""))
 # WPJA contest deadlines (from WPJA emails and the posted pattern; the weekly check adds new ones as WPJA announces them)
 # Spotlight closes on the 15th each month; Diamond Awards (engagement portraits) close on the last day of each month.
 WPJA=[]
@@ -82,7 +90,9 @@ for i,(v,p,ig,blog,also) in enumerate(W):
     if blog: slots["Thursday"].append(li("Blog post",blog))
     for a_ in also:
         t=a_[0]
-        if t.startswith("Monday:"): slots["Monday"].insert(0,li("First",t[7:].strip(),pop(a_[1],a_[2])))
+        dd=t.split(":")[0]
+        if dd=="Monday" and not t.startswith("Monday: Catch-up"): slots["Monday"].insert(0,li("First",t[7:].strip(),pop(a_[1],a_[2])))
+        elif dd in ("Monday","Tuesday","Wednesday","Thursday","Friday"): slots[dd].append(li("Blog and Instagram",t[len(dd)+1:].strip(),pop(a_[1],a_[2])))
         elif " entries due " in t:
             wd=t.split(" entries due ")[1][:3]; m={"Mon":"Monday","Tue":"Tuesday","Wed":"Wednesday","Thu":"Thursday","Fri":"Friday"}
             slots[m.get(wd,"Weekend")].append(li("WPJA",t.replace("WPJA ",""),pop(a_[1],a_[2])))
