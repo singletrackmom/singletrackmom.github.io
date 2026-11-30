@@ -17,6 +17,11 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
+"text": "Monday: Contract: Before your 1:00 meeting, write up the contract in ShootProof for the 1 May 2027 wedding: date, venue and names filled in, package and price left blank. At the meeting, fill in the package they pick and send it before they leave, with the retainer invoice. Then add the package and price to the 2027 rows in your Wedding client list and change “4 weddings booked” to 5",
+"key": null,
+"fill": ""
+},
+{
 "text": "Monday: Planner: Send your reply to Jessica at Yeti or Knot Events before you write to any couples. It’s in your Gmail Drafts, in her “Recommended Vendor List” thread. Pick the perk in the brackets (an extra hour or a parent album), delete the other, and send",
 "key": "drafts",
 "fill": ""
