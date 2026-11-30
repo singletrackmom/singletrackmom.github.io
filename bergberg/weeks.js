@@ -27,7 +27,12 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Wednesday: Facebook: Holiday card mini post in Golden Colorado Neighbors and Friends",
+"text": "Monday: Booking page: Before the Facebook post, make a booking page in Google Calendar, signed in to your Berg Berg Gmail: 20 minutes, Saturday 5 December only, four start times (2:30, 3:00, 3:30 and 4:00), one family per time. Send each family a $250 invoice in ShootProof when they book, due before Saturday (Instagram tab, Holiday Minis)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Monday: Facebook: Post the holiday minis in Golden Colorado Neighbors and Friends today. The group only allows business posts on Mondays, so this is the only chance before Saturday. Copy the post under “See the message,” add your booking page link, and post it with two or three of your best family photos, winter or holiday ones if you have them (Instagram tab, Holiday Minis)",
 "key": "fb_holiday",
 "fill": ""
 },
@@ -71,6 +76,11 @@ window.BB_WEEKS=[
 "ig": "Catch-up weddings: an Instagram collab post each day, with every vendor (see each day)",
 "blog": "",
 "also": [
+{
+"text": "Monday: Holiday minis: Send each mini family five or six edited favorites today, so they have time to order cards. Then ask each family for a Google review (Instagram tab, Holiday Minis)",
+"key": null,
+"fill": ""
+},
 {
 "text": "Send the Gmail drafts. It’s in your Gmail Drafts",
 "key": "drafts",
