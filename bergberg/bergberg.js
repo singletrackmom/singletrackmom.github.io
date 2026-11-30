@@ -87,9 +87,9 @@
       var em=hasD?'':row(d+'drafts','Drafts','Open your <a href="https://mail.google.com/mail/u/0/#drafts">Gmail Drafts</a> and send any that are ready.','',15),emM=hasD?0:15;
       email.forEach(function(j){var m=MIN[j[0][1]]||30;emM+=m;em+=jobRow(j[0],j[1],m);});
       block('Email and quick jobs',45,em);
-      function brk(){out+='<p class="small blk">'+clock(t)+' to '+clock(t+15)+' · Break. Stand up, get water, no phone scrolling.</p>';t+=15;}
+      function brk(){out+='<p class="small blk">'+clock(t)+' to '+clock(t+15)+' · Break. Stand up and get some water.</p>';t+=15;}
       brk();
-      if(ed)block('Editing',180,row(d+'edit','Editing','Edit the photo shoot from Saturday 28 November. Phone away, one gallery at a time, until the block ends.','',180));
+      if(ed)block('Editing',180,row(d+'edit','Editing','Edit the photo shoot from Saturday 28 November. Work through one gallery at a time until the block ends.','',180));
       var wr='';
       if(web.length){web.sort(function(x,y){return (x[0][1]==='Website')-(y[0][1]==='Website');});web.forEach(function(j,k){wr+=jobRow(j[0],j[1],k===0?(web.length>1?WM-45:WM):45);});}
       else wr=row(d+'web','Website','Blogs first: post the next wedding on the <a href="blog.html#what-to-write-first">Blog tab</a>. Then the website prompt on this page.','',WM);
