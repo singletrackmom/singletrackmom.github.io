@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Job Search Agent Builder</title>
+<title>Render · Job Search Agent</title>
 <meta name="description" content="Answer the questions and your job search agent builds itself. Copy it into your AI tool, check the results, and refine it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,9 @@ button[aria-pressed=false]{background:#fff;color:var(--plum);border-color:var(--
 .meter{font-size:.82rem;color:var(--muted)}
 .after{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.2rem}
 .after ol{padding-left:1.2rem}
+main ul,main ol{margin-left:0;padding-left:1.25rem;list-style-position:outside}
+main ul{list-style-type:disc}
+main li{padding-left:0}
 .examples{font-size:.88rem;color:var(--muted)}
 .examples li{margin:.15rem 0}
 footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1rem;font-size:.84rem;color:var(--muted)}
@@ -90,8 +93,8 @@ footer p{margin:0 0 .4rem}
 <main id="main">
 <div class="wrap">
 <div class="intro">
-<h1>Job Search Agent Builder</h1>
-<p class="eyebrow">Career tools</p>
+<h1>Render</h1>
+<p class="eyebrow">Job search agent</p>
 <p class="lead">Answer the questions and your agent writes itself as you type. Every answer becomes part of the instructions, so you can see exactly what your agent will do and change anything you want.</p>
 </div>
 
@@ -118,7 +121,7 @@ footer p{margin:0 0 .4rem}
 <p class="why">The job you want, where, and on what terms. Specific answers find jobs you can apply to.</p>
 <label for="titles">Job titles you are targeting <span class="hint">Up to three, for example: junior graphic designer, production artist, 2D animator</span></label>
 <input type="text" id="titles">
-<label for="daily">What do you want to do every day in that job? <span class="hint">One sentence</span></label>
+<label for="daily">What kinds of projects do you want to work on? <span class="hint">Optional. For example: social media content, packaging, explainer videos, event photography</span></label>
 <input type="text" id="daily">
 <label for="specialty">Your specialty <span class="hint">For example: branding, packaging, motion graphics, character animation, product photography</span></label>
 <input type="text" id="specialty">
@@ -153,34 +156,16 @@ footer p{margin:0 0 .4rem}
 <textarea id="resume" rows="5" data-ai></textarea>
 <label for="skills">Your three strongest skills, including software</label>
 <input type="text" id="skills">
-<label for="projects">Three portfolio projects that best fit this job</label>
-<textarea id="projects" rows="2"></textarea>
-<label for="gaps">Gaps you already know you have for this job</label>
-<textarea id="gaps" rows="2"></textarea>
 </fieldset>
 
 <fieldset>
 <legend><h2><span class="num">3</span>Sources</h2></legend>
-<p class="why">Where to look. Every board and company you list should be one you opened and checked yourself.</p>
-<div class="helper" data-ai>
-<p><b>Not sure which job boards fit?</b> Copy this question into your AI tool, then open every board it suggests and keep only the real, active ones.</p>
-<p class="q" id="boardQ"></p>
-<button type="button" class="small ghost" data-copy="boardQ">Copy question</button>
-</div>
-<div class="helper" data-hand hidden>
-<p><b>Not sure which job boards fit?</b> Start with GCC Career Services, the professional association for your field, and the job board on its website. Open each one and keep only the boards that list jobs like yours.</p>
-</div>
-<label for="boards">Job boards to search <span class="hint">One per line, with a reason it fits</span></label>
-<textarea id="boards" rows="3"></textarea>
-<div class="helper" data-ai>
-<p><b>No target companies yet?</b> Copy this question, then check each careers page yourself.</p>
-<p class="q" id="coQ"></p>
-<button type="button" class="small ghost" data-copy="coQ">Copy question</button>
-</div>
-<label for="targets">Target companies, studios, or agencies <span class="hint">Up to five</span></label>
+<p class="why" data-ai>Your agent finds the job boards and companies for you and lists every source it searched, with links, so you can check them. Add any you already know.</p>
+<p class="why" data-hand hidden>Where you look. Start with GCC Career Services, the professional association for your field, and its job board. Keep only the boards that list jobs like yours.</p>
+<label for="boards">Job boards <span class="hint" data-ai>Optional. Any boards you already use</span><span class="hint" data-hand hidden>One per line</span></label>
+<textarea id="boards" rows="2"></textarea>
+<label for="targets">Companies, studios, or agencies you would love to work for <span class="hint">Optional</span></label>
 <textarea id="targets" rows="2"></textarea>
-<label for="avoid">Sites to never use <span class="hint">For example: sites that charge you to apply or repost old listings</span></label>
-<input type="text" id="avoid">
 </fieldset>
 
 <fieldset>
@@ -197,7 +182,7 @@ footer p{margin:0 0 .4rem}
 
 <fieldset>
 <legend><h2><span class="num">5</span>Report</h2></legend>
-<p class="why">What the results look like. Stars rate your chance of getting an interview, not how much you like the job.</p>
+<p class="why">Your agent ranks every job with stars for your chance of getting an interview, not how much you like the job. It shows three stars and up, with jobs closing soonest first when stars tie.</p>
 <div class="fixed">
 <b>Star scale</b>
 <ul>
@@ -207,23 +192,15 @@ footer p{margin:0 0 .4rem}
 <li>★★ A stretch: you are missing a required skill or the years of experience.</li>
 <li>★ Not a fit.</li>
 </ul></div>
-<label for="minstars">Lowest star rating to show</label>
-<select id="minstars"><option value="3">Three stars and up</option><option value="4">Four stars and up</option><option value="2">Two stars and up</option></select>
-<label for="count">Number of jobs in each report</label>
-<select id="count"><option>10</option><option>5</option><option>15</option></select>
-<label for="tie">When jobs have the same stars, list first</label>
-<select id="tie"><option value="the closest to home">The closest to home</option><option value="remote jobs">Remote jobs</option><option value="the newest postings">The newest postings</option><option value="jobs closing soonest">Jobs closing soonest</option></select>
 </fieldset>
 
 <fieldset>
 <legend><h2><span class="num">6</span>Schedule</h2></legend>
-<p class="why">How often it runs. The free school versions of Copilot and Gemini do not run on a schedule, so most people set a calendar reminder to run it.</p>
+<p class="why">How often you run it. Your results appear in the AI chat each time you run it, so copy every report into one job search log document. The free school versions of Copilot and Gemini do not run on a schedule, so set a calendar reminder.</p>
 <label for="freq">How often</label>
 <select id="freq"><option value="weekly">Weekly</option><option value="twice a week">Twice a week</option><option value="daily">Daily</option></select>
 <label for="when">Day and time <span class="hint">For example: Mondays at 8 a.m.</span></label>
 <input type="text" id="when">
-<label for="where">Where the results go <span class="hint">For example: a calendar reminder to run it, a phone notification, a document you open each week</span></label>
-<input type="text" id="where">
 </fieldset>
 
 <fieldset>
@@ -261,8 +238,10 @@ footer p{margin:0 0 .4rem}
 <h2 id="afterT">After you run it</h2>
 <ol>
 <li><b>Check the top five.</b> Open each job on the employer’s own website and label it open, closed, fee to apply, could not find, or looks like a scam. Do you agree with the stars?</li>
+<li><b>Answer the gap check.</b> Your agent lists the gaps between your resume and the jobs, then asks about each one. If you have experience that is not on your resume, say so and update your resume. If you do not, keep the “Skills to build” list for your professional development plan.</li>
+<li><b>Prepare for the interview.</b> Pick the job you most want. Your agent gives you eight likely interview questions, each tied to a line in the posting, with what a strong answer should include. Practice your answers out loud.</li>
 <li><b>Refine.</b> Add at least two refinements in the box above, copy your agent again, and run it again.</li>
-<li><b>Save it.</b> Keep your final agent somewhere you can find it after graduation. It works in any AI tool.</li>
+<li><b>Save it.</b> Start a job search log document. Paste your final agent at the top and every report below it, newest first. Next time, paste your earlier reports into the chat so the agent skips jobs you have already seen. The agent works in any AI tool after graduation.</li>
 <li><b>Schedule it.</b> Set a repeating calendar reminder to run it, or schedule it in a paid AI plan that runs tasks on a schedule.</li>
 </ol>
 </section>
@@ -298,7 +277,7 @@ footer p{margin:0 0 .4rem}
 <script>
 (function(){
 var mode='ai';
-var ids=['titles','daily','specialty','city','commute','pay','deal','resume','skills','projects','gaps','boards','targets','avoid','rule','minstars','count','tie','freq','when','where','refine'];
+var ids=['titles','daily','specialty','city','commute','pay','deal','resume','skills','boards','targets','rule','freq','when','refine'];
 var KEY='jobAgentBuilder.v1';
 function $(id){return document.getElementById(id)}
 function val(id){var e=$(id);return e?e.value.trim():''}
@@ -316,32 +295,33 @@ var lv=checked('level'),wk=checked('work');
 var levelTxt=f(list(lv),'level'), workTxt=f(list(wk),'remote, hybrid, or on site');
 var loc=f(val('city'),'city')+', within '+f(val('commute'),'commute distance');
 var pay=val('pay');
-var ms=val('minstars'),stars={'2':'two','3':'three','4':'four'}[ms];
+var stars='three';
 var refine=val('refine');
 var out='';
 if(mode==='ai'){
-out+='You are my job search agent. Find '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'. In this job I want to '+f(val('daily'),'what you want to do every day')+'. My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
-out+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information')+'\nMy strongest skills: '+f(val('skills'),'skills')+'\nMy best portfolio projects for this job: '+f(oneLine(val('projects')),'projects')+'\nMy known gaps: '+f(oneLine(val('gaps')),'gaps')+'\n\n';
-out+=k('SOURCES')+'\nSearch these job boards: '+f(oneLine(val('boards')),'job boards')+(val('targets')?'\nCheck these careers pages every time: '+esc(oneLine(val('targets'))):'')+(val('avoid')?'\nNever use: '+esc(val('avoid')):'')+'\n\n';
+out+='You are my job search agent. Find '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'.'+(val('daily')?' I want to work on projects like '+esc(val('daily'))+'.':'')+' My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
+out+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information')+'\nMy strongest skills: '+f(val('skills'),'skills')+'\n\n';
+out+=k('SOURCES')+'\nFind the sources most likely to list these jobs: general job boards, boards for my field, local boards for my area, and company careers pages. Also find up to five companies, studios, or agencies in my area or hiring remotely that hire for these roles, and check their careers pages.'+(val('boards')?'\nAlso search these boards: '+esc(oneLine(val('boards'))):'')+(val('targets')?'\nAlways check these careers pages: '+esc(oneLine(val('targets'))):'')+'\nNever use sites that charge job seekers to apply or that repost old or copied listings.'+'\nAt the top of the report, list every source you searched, with its link and one line on why it fits, so I can check them.\n\n';
 out+=k('DEALBREAKERS')+'\nNever include: '+f(oneLine(val('deal')),'dealbreakers')+'\n\n';
 out+=k('VERIFICATION RULES')+'\n1. Confirm every posting on the employer’s own website or careers page.\n2. Remove any posting that is closed, expired, or more than 30 days old.\n3. Remove any posting that charges a fee to apply or asks for payment, banking, or identification information.\n4. '+f(oneLine(val('rule')),'your own rule')+'\nIf you cannot verify a posting, list it under “Could not verify,” never in the ranked list.\n\n';
 out+=k('STARS')+'\nRate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\nShow only jobs rated '+stars+' stars or higher.\n\n';
-out+=k('REPORT')+'\nGive me up to '+esc(val('count'))+' jobs, ranked best chance first. When jobs have the same stars, list '+esc(val('tie'))+' first. For each job show:\n• Rank and stars\n• Job title and employer\n• Location and work type\n• Pay, if posted\n• Date posted and closing date, if posted\n• Link to the posting on the employer’s site\n• A two-sentence summary of the job\n• One line on why it fits me and one line on my biggest gap\n\n';
-out+=k('SCHEDULE')+'\nI will run this '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. Results go to: '+f(val('where'),'where the results go')+'. Do not repeat jobs from earlier reports unless they close within seven days.';
+out+=k('REPORT')+'\nFind every job you can that matches, up to 50, ranked best chance first. If they do not all fit in one reply, stop after a full job and tell me to ask for the next set. When jobs have the same stars, list the job that closes soonest first. For each job show:\n• Rank and stars\n• Job title and employer\n• Location and work type\n• Pay, if posted\n• Date posted and closing date, if posted\n• Link to the posting on the employer’s site\n• A two-sentence summary of the job\n• One line on why it fits me\n• My gaps: every required or preferred qualification my resume does not show\n\n';
+out+=k('GAP CHECK')+'\nAfter the report, list every gap you found, starting with the gaps that appear in the most jobs. Then ask me about each gap, one at a time: do I have experience, coursework, or a project that fills it but is not on my resume yet? If I do, re-rate the stars for the jobs it affects and suggest one resume line that shows it. If I do not, add it to a list called “Skills to build” that I can use for my professional development plan.\n\n';
+out+=k('INTERVIEW PREP')+'\nAfter the gap check, ask me which job I most want to apply for. For that job, give me eight interview questions an interviewer for this role would likely ask, based only on that posting. Start with “Tell me about yourself,” and remind me that the answer is about my experience and fit for this job, not my personal life. For each question:\n• Quote the line in the posting it comes from\n• Say what type of question it is: behavioral, process, skills, or fit\n• List what a strong answer should include, without writing the answer for me\nUse professional process questions, such as “Walk me through your process for…,” not software trivia. For behavioral questions, remind me to answer with STAR: Situation, Task, Action, Result.\n\n';
+out+=k('SCHEDULE')+'\nI will run this '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. Format each report so I can copy it into my job search log document: put the date of the run at the top, and keep the same layout every time. When I paste in my earlier reports, do not repeat those jobs unless they close within seven days.';
 }else{
-out+=k('MY JOB SEARCH PLAN')+'\nI am looking for '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'. In this job I want to '+f(val('daily'),'what you want to do every day')+'. My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
-out+=k('WHAT I BRING')+'\nStrongest skills: '+f(val('skills'),'skills')+'\nBest portfolio projects for this job: '+f(oneLine(val('projects')),'projects')+'\nKnown gaps: '+f(oneLine(val('gaps')),'gaps')+'\n\n';
-out+=k('WHERE I SEARCH, IN THIS ORDER')+(val('targets')?'\nFirst, these careers pages: '+esc(oneLine(val('targets'))):'')+'\nJob boards: '+f(oneLine(val('boards')),'job boards')+(val('avoid')?'\nI never use: '+esc(val('avoid')):'')+'\nI skip any job that is: '+f(oneLine(val('deal')),'dealbreakers')+'\n\n';
+out+=k('MY JOB SEARCH PLAN')+'\nI am looking for '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'.'+(val('daily')?' I want to work on projects like '+esc(val('daily'))+'.':'')+' My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
+out+=k('WHAT I BRING')+'\nStrongest skills: '+f(val('skills'),'skills')+'\nMy resume: the final version from this class\n\n';
+out+=k('WHERE I SEARCH, IN THIS ORDER')+(val('targets')?'\nFirst, these careers pages: '+esc(oneLine(val('targets'))):'')+'\nJob boards: '+f(oneLine(val('boards')),'job boards')+'\nI never use sites that charge to apply or repost old or copied listings.'+'\nI skip any job that is: '+f(oneLine(val('deal')),'dealbreakers')+'\n\n';
 out+=k('VERIFICATION CHECKLIST FOR EVERY JOB')+'\n☐ Open on the employer’s own website or careers page\n☐ Posted within the last 30 days and not closed\n☐ No fee to apply and no request for payment, banking, or identification information\n☐ '+f(oneLine(val('rule')),'your own rule')+'\n\n';
-out+=k('MY TRACKER')+'\nI track up to '+esc(val('count'))+' jobs at a time, rated '+stars+' stars or higher, ranked best chance first. When jobs have the same stars, I list '+esc(val('tie'))+' first. Columns:\nRank | Stars | Title and employer | Location and work type | Pay | Posted and closes | Link | Two-sentence summary | Why it fits | Biggest gap | Verified\n\nStars rate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\n\n';
-out+=k('SCHEDULE')+'\nI search '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. I keep the plan and tracker in: '+f(val('where'),'where you keep them')+'. Each time, I remove closed jobs and add new ones.';
+out+=k('MY TRACKER')+'\nI track every job I find, rated '+stars+' stars or higher, ranked best chance first. When jobs have the same stars, I list the job that closes soonest first. Columns:\nRank | Stars | Title and employer | Location and work type | Pay | Posted and closes | Link | Two-sentence summary | Why it fits | Gaps my resume does not show | Verified\n\nStars rate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\n\n';
+out+=k('GAP CHECK')+'\nAfter each search, I list every gap from my tracker, starting with the gaps that appear in the most jobs. For each one, I ask myself: do I have experience, coursework, or a project that fills it but is not on my resume yet? If I do, I add it to my resume and re-rate the stars. If I do not, I add it to my “Skills to build” list for my professional development plan.\n\n';
+out+=k('INTERVIEW PREP')+'\nFor the job I most want, I write eight questions the interviewer would likely ask, starting with “Tell me about yourself.” I tie each question to a line in the posting and note what a strong answer should include. I answer behavioral questions with STAR: Situation, Task, Action, Result.\n\n';
+out+=k('SCHEDULE')+'\nI search '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. I keep this plan and my tracker in one job search log document. Each time, I date the search, remove closed jobs, and add new ones.';
 }
 if(refine){out+='\n\n'+k(mode==='ai'?'CHANGES AFTER MY FIRST RUN':'CHANGES AFTER MY FIRST SEARCH')+'\n'+refine.split(/\n+/).map(function(x){return '• '+esc(x.trim())}).join('\n');}
 $('prompt').innerHTML=out;
 $('meter').textContent=filled+' of '+total+' required answers filled in'+(filled<total?'. Highlighted brackets still need an answer.':'.');
-var t=val('titles')||'[job titles]',l=list(lv)||'[level]',c=val('city')||'[city]',w=list(wk)||'[remote, hybrid, or on site]',s=val('specialty')||'[specialty]';
-$('boardQ').textContent='“I am looking for '+l+' jobs as a '+t+' in '+c+', '+w+'. My specialty is '+s+'. Which job boards and websites are most likely to list these jobs? Include general boards, boards for my field, and local boards. For each one, tell me why it fits and give me its web address.”';
-$('coQ').textContent='“Suggest five companies, studios, or agencies in '+c+' or remote that hire '+t+'. Give me each one’s careers page.”';
 save();
 }
 function save(){try{var d={mode:mode,c:{}};ids.forEach(function(i){d[i]=$(i).value});document.querySelectorAll('input[type=checkbox]').forEach(function(x){d.c[x.name+':'+x.value]=x.checked});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
