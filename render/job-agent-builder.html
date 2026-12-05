@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Job Search Agent Builder</title>
+<meta name="description" content="Answer the questions and your job search agent builds itself. Copy it into your AI tool, check the results, and refine it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+:root{--ink:#26221f;--muted:#5f5652;--rule:#e5ddd1;--plum:#7a5080;--plum-dark:#653f6b;--lav:#f7f4f8;--lav-line:#d9c9e0;--sage-text:#456546;--sage-bg:#eef3ee;--gold-text:#75592c;--gold-bg:#fbf6ee;--rose-text:#94395a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;color:var(--ink);background:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;border:2px solid var(--plum);z-index:9}
+h1,h2,h3{font-family:'Lora',serif;font-weight:600;line-height:1.25;margin:0}
+h1{font-size:1.9rem;margin-bottom:.4rem}
+h2{font-size:1.25rem;margin:0 0 .2rem}
+h3{font-size:1rem;margin:1rem 0 .3rem}
+p{margin:0 0 .8rem}
+a{color:var(--plum)}
+.lead{color:var(--muted);font-size:1.05rem;max-width:720px}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-text);margin:0 0 .3rem}
+.steps{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.4rem;padding:0;list-style:none}
+.steps li{flex:1 1 150px;background:var(--lav);border:1px solid var(--lav-line);border-radius:8px;padding:.55rem .75rem;font-size:.86rem;line-height:1.35}
+.steps b{display:block;font-family:'Lora',serif;font-size:.95rem}
+.path{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:0 0 1.4rem}
+.path span{font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.out{position:static!important;max-height:none!important}}
+fieldset{border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem 1.1rem;margin:0 0 1.1rem}
+legend{padding:0 .4rem}
+.num{display:inline-block;background:var(--plum);color:#fff;font-size:.72rem;font-weight:700;border-radius:4px;padding:.1rem .45rem;margin-right:.35rem;vertical-align:2px}
+.why{font-size:.85rem;color:var(--muted);margin:.2rem 0 .4rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:.85rem 0 .25rem}
+.hint{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:.93rem;color:var(--ink);background:#fff;border:1px solid #8f7a99;border-radius:6px;padding:.5rem .6rem}
+textarea{resize:vertical;min-height:4.2rem}
+.checks{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.2rem 0 0}
+.checks label{display:flex;align-items:center;gap:.35rem;font-weight:400;margin:0;font-size:.9rem}
+.fixed{background:var(--lav);border:1px solid var(--lav-line);border-radius:8px;padding:.6rem .8rem;font-size:.88rem;margin:.4rem 0}
+.fixed ul{margin:.2rem 0 0;padding-left:1.1rem}
+.helper{background:var(--gold-bg);border:1px solid #e6d6bd;border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;font-size:.88rem}
+.helper p{margin:0 0 .4rem}
+.helper .q{font-style:italic}
+button{font:inherit;font-size:.88rem;font-weight:600;color:#fff;background:var(--plum);border:1px solid var(--plum);border-radius:6px;padding:.5rem .95rem;cursor:pointer}
+button:hover{background:var(--plum-dark)}
+button.ghost{background:#fff;color:var(--plum);border-color:var(--lav-line)}
+button.ghost:hover{background:var(--lav)}
+button.small{font-size:.8rem;padding:.3rem .65rem}
+button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+button[aria-pressed=false]{background:#fff;color:var(--plum);border-color:var(--lav-line)}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.out{position:sticky;top:1rem;max-height:calc(100vh - 2rem);display:flex;flex-direction:column;border:2px solid var(--plum);border-radius:10px;background:#fff}
+.out-head{padding:.8rem 1rem;border-bottom:1px solid var(--lav-line);background:var(--lav);border-radius:8px 8px 0 0}
+.out-head p{margin:.2rem 0 .5rem;font-size:.84rem;color:var(--muted)}
+.bar{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.status{font-size:.82rem;color:var(--sage-text);font-weight:600}
+#prompt{padding:1rem;overflow:auto;white-space:pre-wrap;font-size:.86rem;line-height:1.55;margin:0;font-family:'DM Sans',system-ui,sans-serif}
+#prompt .k{font-weight:700;color:var(--plum)}
+#prompt .blank{background:var(--gold-bg);color:var(--gold-text);border-radius:3px;padding:0 .2rem}
+.meter{font-size:.82rem;color:var(--muted)}
+.after{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.2rem}
+.after ol{padding-left:1.2rem}
+.examples{font-size:.88rem;color:var(--muted)}
+.examples li{margin:.15rem 0}
+footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1rem;font-size:.84rem;color:var(--muted)}
+footer p{margin:0 0 .4rem}
+[hidden]{display:none!important}
+@media print{.no-print,.layout>form,.steps,.path,.after,footer,.lead,h1,.eyebrow{display:none!important}.layout{display:block}.out{position:static;border:0;max-height:none}.out-head{display:none}#prompt{overflow:visible;font-size:11pt}#prompt .blank{background:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="site-bar">
+    <a class="site-name" href="/">Michelle Blomberg</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+<div class="intro">
+<h1>Job Search Agent Builder</h1>
+<p class="eyebrow">Career tools</p>
+<p class="lead">Answer the questions and your agent writes itself as you type. Every answer becomes part of the instructions, so you can see exactly what your agent will do and change anything you want.</p>
+</div>
+
+<ol class="steps" aria-label="How it works">
+<li><b>1. Answer</b>Fill in the six parts.</li>
+<li><b>2. Copy</b>Copy your agent and paste it into your AI tool.</li>
+<li><b>3. Check</b>Open the top five jobs yourself.</li>
+<li><b>4. Refine</b>Change your answers or add a refinement, then run it again.</li>
+<li><b>5. Schedule</b>Set a reminder, or schedule it if your tool can.</li>
+</ol>
+
+<div class="path no-print" role="group" aria-label="Choose your path">
+<span>Choose your path:</span>
+<button type="button" id="pathAI" aria-pressed="true">Build an AI agent</button>
+<button type="button" id="pathHand" aria-pressed="false">Search by hand</button>
+</div>
+<p class="why no-print" id="pathNote">The AI path writes instructions for an AI tool such as Microsoft Copilot. The by-hand path writes a search plan and a tracker you follow yourself. Both use the same six parts.</p>
+
+<div class="layout">
+<form id="form" autocomplete="off" onsubmit="return false">
+
+<fieldset>
+<legend><h2><span class="num">1</span>Goal</h2></legend>
+<p class="why">The job you want, where, and on what terms. Specific answers find jobs you can apply to.</p>
+<label for="titles">Job titles you are targeting <span class="hint">Up to three, for example: junior graphic designer, production artist, 2D animator</span></label>
+<input type="text" id="titles">
+<label for="daily">What do you want to do every day in that job? <span class="hint">One sentence</span></label>
+<input type="text" id="daily">
+<label for="specialty">Your specialty <span class="hint">For example: branding, packaging, motion graphics, character animation, product photography</span></label>
+<input type="text" id="specialty">
+<label id="levelL">Level</label>
+<div class="checks" role="group" aria-labelledby="levelL">
+<label><input type="checkbox" name="level" value="internship">Internship</label>
+<label><input type="checkbox" name="level" value="entry-level">Entry level</label>
+<label><input type="checkbox" name="level" value="freelance or contract">Freelance or contract</label>
+<label><input type="checkbox" name="level" value="part-time">Part time</label>
+<label><input type="checkbox" name="level" value="full-time">Full time</label>
+</div>
+<label for="city">City or area</label>
+<input type="text" id="city">
+<label for="commute">How far will you commute? <span class="hint">For example: 30 minutes, 20 miles</span></label>
+<input type="text" id="commute">
+<label id="workL">Work type</label>
+<div class="checks" role="group" aria-labelledby="workL">
+<label><input type="checkbox" name="work" value="remote">Remote</label>
+<label><input type="checkbox" name="work" value="hybrid">Hybrid</label>
+<label><input type="checkbox" name="work" value="on site">On site</label>
+</div>
+<label for="pay">Lowest pay you would accept <span class="hint">Optional. Hourly or yearly, for example: $20 an hour</span></label>
+<input type="text" id="pay">
+<label for="deal">Dealbreakers <span class="hint">At least two, for example: unpaid, commission only, required relocation, years of experience you do not have</span></label>
+<textarea id="deal" rows="2"></textarea>
+</fieldset>
+
+<fieldset>
+<legend><h2><span class="num">2</span>About you</h2></legend>
+<p class="why">This is how the agent judges your chances. Never include your name, email, or phone number.</p>
+<label for="resume" data-ai>Your resume <span class="hint">Paste the placeholder version with no name or contact information</span></label>
+<textarea id="resume" rows="5" data-ai></textarea>
+<label for="skills">Your three strongest skills, including software</label>
+<input type="text" id="skills">
+<label for="projects">Three portfolio projects that best fit this job</label>
+<textarea id="projects" rows="2"></textarea>
+<label for="gaps">Gaps you already know you have for this job</label>
+<textarea id="gaps" rows="2"></textarea>
+</fieldset>
+
+<fieldset>
+<legend><h2><span class="num">3</span>Sources</h2></legend>
+<p class="why">Where to look. Every board and company you list should be one you opened and checked yourself.</p>
+<div class="helper" data-ai>
+<p><b>Not sure which job boards fit?</b> Copy this question into your AI tool, then open every board it suggests and keep only the real, active ones.</p>
+<p class="q" id="boardQ"></p>
+<button type="button" class="small ghost" data-copy="boardQ">Copy question</button>
+</div>
+<div class="helper" data-hand hidden>
+<p><b>Not sure which job boards fit?</b> Start with GCC Career Services, the professional association for your field, and the job board on its website. Open each one and keep only the boards that list jobs like yours.</p>
+</div>
+<label for="boards">Job boards to search <span class="hint">One per line, with a reason it fits</span></label>
+<textarea id="boards" rows="3"></textarea>
+<div class="helper" data-ai>
+<p><b>No target companies yet?</b> Copy this question, then check each careers page yourself.</p>
+<p class="q" id="coQ"></p>
+<button type="button" class="small ghost" data-copy="coQ">Copy question</button>
+</div>
+<label for="targets">Target companies, studios, or agencies <span class="hint">Up to five</span></label>
+<textarea id="targets" rows="2"></textarea>
+<label for="avoid">Sites to never use <span class="hint">For example: sites that charge you to apply or repost old listings</span></label>
+<input type="text" id="avoid">
+</fieldset>
+
+<fieldset>
+<legend><h2><span class="num">4</span>Verification rules</h2></legend>
+<p class="why">How to prove each posting is real and still open. These three rules are required.</p>
+<div class="fixed"><ul>
+<li>Confirm every posting on the employer’s own website or careers page.</li>
+<li>Remove any posting that is closed, expired, or more than 30 days old.</li>
+<li>Remove any posting that charges a fee to apply or asks for payment, banking, or identification information.</li>
+</ul></div>
+<label for="rule">Add at least one rule of your own <span class="hint">Base it on what went wrong when you searched by hand this semester</span></label>
+<textarea id="rule" rows="2"></textarea>
+</fieldset>
+
+<fieldset>
+<legend><h2><span class="num">5</span>Report</h2></legend>
+<p class="why">What the results look like. Stars rate your chance of getting an interview, not how much you like the job.</p>
+<div class="fixed">
+<b>Star scale</b>
+<ul>
+<li>★★★★★ You meet every required qualification and most preferred ones.</li>
+<li>★★★★ You meet every required qualification, with one small gap.</li>
+<li>★★★ You meet the required qualifications on paper, with one real gap.</li>
+<li>★★ A stretch: you are missing a required skill or the years of experience.</li>
+<li>★ Not a fit.</li>
+</ul></div>
+<label for="minstars">Lowest star rating to show</label>
+<select id="minstars"><option value="3">Three stars and up</option><option value="4">Four stars and up</option><option value="2">Two stars and up</option></select>
+<label for="count">Number of jobs in each report</label>
+<select id="count"><option>10</option><option>5</option><option>15</option></select>
+<label for="tie">When jobs have the same stars, list first</label>
+<select id="tie"><option value="the closest to home">The closest to home</option><option value="remote jobs">Remote jobs</option><option value="the newest postings">The newest postings</option><option value="jobs closing soonest">Jobs closing soonest</option></select>
+</fieldset>
+
+<fieldset>
+<legend><h2><span class="num">6</span>Schedule</h2></legend>
+<p class="why">How often it runs. The free school versions of Copilot and Gemini do not run on a schedule, so most people set a calendar reminder to run it.</p>
+<label for="freq">How often</label>
+<select id="freq"><option value="weekly">Weekly</option><option value="twice a week">Twice a week</option><option value="daily">Daily</option></select>
+<label for="when">Day and time <span class="hint">For example: Mondays at 8 a.m.</span></label>
+<input type="text" id="when">
+<label for="where">Where the results go <span class="hint">For example: a calendar reminder to run it, a phone notification, a document you open each week</span></label>
+<input type="text" id="where">
+</fieldset>
+
+<fieldset>
+<legend><h2><span class="num">+</span>Refine after your first run</h2></legend>
+<p class="why">Run your agent, check the results, then write what to change. Your changes are added to the end of your agent. You can also change any answer above.</p>
+<ul class="examples">
+<li>Remove any job you could not open on the employer’s site.</li>
+<li>Show only the title, stars, and link first, with the details below.</li>
+<li>Put jobs closing this week at the top.</li>
+<li>Shorten each summary to one sentence.</li>
+</ul>
+<label for="refine">Your refinements <span class="hint">One per line, in your own words</span></label>
+<textarea id="refine" rows="3"></textarea>
+</fieldset>
+
+<div class="no-print bar"><button type="button" class="ghost small" id="clear">Clear all answers</button><span class="why" style="margin:0">Your answers stay only in this browser. Nothing is sent anywhere.</span></div>
+</form>
+
+<aside class="out" aria-labelledby="outT">
+<div class="out-head">
+<h2 id="outT">Your agent</h2>
+<p id="outNote">Copy everything below and paste it into your AI tool.</p>
+<div class="bar no-print">
+<button type="button" id="copy">Copy agent</button>
+<button type="button" class="ghost" id="print">Print</button>
+<span class="status" id="status" role="status" aria-live="polite"></span>
+</div>
+<p class="meter" id="meter"></p>
+</div>
+<pre id="prompt" tabindex="0" aria-label="Your agent instructions"></pre>
+</aside>
+</div>
+
+<section class="after no-print" aria-labelledby="afterT">
+<h2 id="afterT">After you run it</h2>
+<ol>
+<li><b>Check the top five.</b> Open each job on the employer’s own website and label it open, closed, fee to apply, could not find, or looks like a scam. Do you agree with the stars?</li>
+<li><b>Refine.</b> Add at least two refinements in the box above, copy your agent again, and run it again.</li>
+<li><b>Save it.</b> Keep your final agent somewhere you can find it after graduation. It works in any AI tool.</li>
+<li><b>Schedule it.</b> Set a repeating calendar reminder to run it, or schedule it in a paid AI plan that runs tasks on a schedule.</li>
+</ol>
+</section>
+
+<footer>
+<p><b>Goal:</b> help students design a job search agent they understand, own, and can keep improving. <b>Audience:</b> career course students in any discipline. <b>Process:</b> students answer six parts of a proven agent pattern, check the results by hand, and refine.</p>
+</footer>
+</div>
+</main>
+
+
+<!-- LOCKED FOOTER. Sits OUTSIDE main so its left edge lines up. Nothing else in it. -->
+<footer class="sitefoot">
+<div class="foot-links"><a href="/#work">Work</a><a href="/about.html">About</a><a href="#" class="mailme">Email</a><a href="#">Top &uarr;</a></div>
+<div style="margin-top:0.5rem;font-size:0.8rem">&copy; 2026 Michelle Blomberg. All rights reserved.</div>
+</footer>
+<script>
+(function(){
+  var u=['michelleblomberg','gmail','com'];
+  function mmToast(el,msg){var t=document.createElement('span');t.textContent=msg;t.setAttribute('role','status');t.style.cssText='margin-left:.5rem;font-size:.8rem;color:#456546;font-weight:600;white-space:nowrap';el.insertAdjacentElement('afterend',t);setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},2600);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('.mailme');
+    if(!a) return;
+    e.preventDefault();
+    var email=u[0]+String.fromCharCode(64)+u[1]+'.'+u[2];
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(function(){mmToast(a,'Copied '+email);},function(){});}
+    var gm='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to='+encodeURIComponent(email);
+    var w=window.open(gm,'_blank','noopener'); if(!w){ try{window.location.href='mai'+'lto:'+email;}catch(_){}}
+  });
+})();
+</script>
+
+<script>
+(function(){
+var mode='ai';
+var ids=['titles','daily','specialty','city','commute','pay','deal','resume','skills','projects','gaps','boards','targets','avoid','rule','minstars','count','tie','freq','when','where','refine'];
+var KEY='jobAgentBuilder.v1';
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():''}
+function checked(n){return Array.prototype.slice.call(document.querySelectorAll('input[name='+n+']:checked')).map(function(x){return x.value})}
+function list(a){if(a.length<2)return a.join('');return a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function oneLine(s){return s.replace(/\s*\n+\s*/g,'; ')}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var filled=0,total=0;
+function f(v,ph,req){if(req!==false)total++;if(v){if(req!==false)filled++;return esc(v)}return '<span class="blank">['+ph+']</span>'}
+function k(s){return '<span class="k">'+s+'</span>'}
+
+function build(){
+filled=0;total=0;
+var lv=checked('level'),wk=checked('work');
+var levelTxt=f(list(lv),'level'), workTxt=f(list(wk),'remote, hybrid, or on site');
+var loc=f(val('city'),'city')+', within '+f(val('commute'),'commute distance');
+var pay=val('pay');
+var ms=val('minstars'),stars={'2':'two','3':'three','4':'four'}[ms];
+var refine=val('refine');
+var out='';
+if(mode==='ai'){
+out+='You are my job search agent. Find '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'. In this job I want to '+f(val('daily'),'what you want to do every day')+'. My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
+out+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information')+'\nMy strongest skills: '+f(val('skills'),'skills')+'\nMy best portfolio projects for this job: '+f(oneLine(val('projects')),'projects')+'\nMy known gaps: '+f(oneLine(val('gaps')),'gaps')+'\n\n';
+out+=k('SOURCES')+'\nSearch these job boards: '+f(oneLine(val('boards')),'job boards')+(val('targets')?'\nCheck these careers pages every time: '+esc(oneLine(val('targets'))):'')+(val('avoid')?'\nNever use: '+esc(val('avoid')):'')+'\n\n';
+out+=k('DEALBREAKERS')+'\nNever include: '+f(oneLine(val('deal')),'dealbreakers')+'\n\n';
+out+=k('VERIFICATION RULES')+'\n1. Confirm every posting on the employer’s own website or careers page.\n2. Remove any posting that is closed, expired, or more than 30 days old.\n3. Remove any posting that charges a fee to apply or asks for payment, banking, or identification information.\n4. '+f(oneLine(val('rule')),'your own rule')+'\nIf you cannot verify a posting, list it under “Could not verify,” never in the ranked list.\n\n';
+out+=k('STARS')+'\nRate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\nShow only jobs rated '+stars+' stars or higher.\n\n';
+out+=k('REPORT')+'\nGive me up to '+esc(val('count'))+' jobs, ranked best chance first. When jobs have the same stars, list '+esc(val('tie'))+' first. For each job show:\n• Rank and stars\n• Job title and employer\n• Location and work type\n• Pay, if posted\n• Date posted and closing date, if posted\n• Link to the posting on the employer’s site\n• A two-sentence summary of the job\n• One line on why it fits me and one line on my biggest gap\n\n';
+out+=k('SCHEDULE')+'\nI will run this '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. Results go to: '+f(val('where'),'where the results go')+'. Do not repeat jobs from earlier reports unless they close within seven days.';
+}else{
+out+=k('MY JOB SEARCH PLAN')+'\nI am looking for '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'. In this job I want to '+f(val('daily'),'what you want to do every day')+'. My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
+out+=k('WHAT I BRING')+'\nStrongest skills: '+f(val('skills'),'skills')+'\nBest portfolio projects for this job: '+f(oneLine(val('projects')),'projects')+'\nKnown gaps: '+f(oneLine(val('gaps')),'gaps')+'\n\n';
+out+=k('WHERE I SEARCH, IN THIS ORDER')+(val('targets')?'\nFirst, these careers pages: '+esc(oneLine(val('targets'))):'')+'\nJob boards: '+f(oneLine(val('boards')),'job boards')+(val('avoid')?'\nI never use: '+esc(val('avoid')):'')+'\nI skip any job that is: '+f(oneLine(val('deal')),'dealbreakers')+'\n\n';
+out+=k('VERIFICATION CHECKLIST FOR EVERY JOB')+'\n☐ Open on the employer’s own website or careers page\n☐ Posted within the last 30 days and not closed\n☐ No fee to apply and no request for payment, banking, or identification information\n☐ '+f(oneLine(val('rule')),'your own rule')+'\n\n';
+out+=k('MY TRACKER')+'\nI track up to '+esc(val('count'))+' jobs at a time, rated '+stars+' stars or higher, ranked best chance first. When jobs have the same stars, I list '+esc(val('tie'))+' first. Columns:\nRank | Stars | Title and employer | Location and work type | Pay | Posted and closes | Link | Two-sentence summary | Why it fits | Biggest gap | Verified\n\nStars rate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\n\n';
+out+=k('SCHEDULE')+'\nI search '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. I keep the plan and tracker in: '+f(val('where'),'where you keep them')+'. Each time, I remove closed jobs and add new ones.';
+}
+if(refine){out+='\n\n'+k(mode==='ai'?'CHANGES AFTER MY FIRST RUN':'CHANGES AFTER MY FIRST SEARCH')+'\n'+refine.split(/\n+/).map(function(x){return '• '+esc(x.trim())}).join('\n');}
+$('prompt').innerHTML=out;
+$('meter').textContent=filled+' of '+total+' required answers filled in'+(filled<total?'. Highlighted brackets still need an answer.':'.');
+var t=val('titles')||'[job titles]',l=list(lv)||'[level]',c=val('city')||'[city]',w=list(wk)||'[remote, hybrid, or on site]',s=val('specialty')||'[specialty]';
+$('boardQ').textContent='“I am looking for '+l+' jobs as a '+t+' in '+c+', '+w+'. My specialty is '+s+'. Which job boards and websites are most likely to list these jobs? Include general boards, boards for my field, and local boards. For each one, tell me why it fits and give me its web address.”';
+$('coQ').textContent='“Suggest five companies, studios, or agencies in '+c+' or remote that hire '+t+'. Give me each one’s careers page.”';
+save();
+}
+function save(){try{var d={mode:mode,c:{}};ids.forEach(function(i){d[i]=$(i).value});document.querySelectorAll('input[type=checkbox]').forEach(function(x){d.c[x.name+':'+x.value]=x.checked});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;ids.forEach(function(i){if(d[i]!=null)$(i).value=d[i]});document.querySelectorAll('input[type=checkbox]').forEach(function(x){x.checked=!!(d.c&&d.c[x.name+':'+x.value])});if(d.mode)setMode(d.mode,true)}catch(e){}}
+function setMode(m,quiet){mode=m;$('pathAI').setAttribute('aria-pressed',m==='ai');$('pathHand').setAttribute('aria-pressed',m!=='ai');
+document.querySelectorAll('[data-ai]').forEach(function(e){e.hidden=m!=='ai'});document.querySelectorAll('[data-hand]').forEach(function(e){e.hidden=m==='ai'});
+$('outT').textContent=m==='ai'?'Your agent':'Your search plan';$('copy').textContent=m==='ai'?'Copy agent':'Copy plan';
+$('outNote').textContent=m==='ai'?'Copy everything below and paste it into your AI tool.':'Print this plan or copy it into a document. Follow it each time you search.';
+if(!quiet)build();}
+function copyText(text,btn){var done=function(){$('status').textContent='Copied.';setTimeout(function(){$('status').textContent=''},2500)};
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,function(){fallback(text);done()})}else{fallback(text);done()}}
+function fallback(text){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t)}
+document.getElementById('form').addEventListener('input',build);
+document.getElementById('form').addEventListener('change',build);
+$('pathAI').addEventListener('click',function(){setMode('ai')});
+$('pathHand').addEventListener('click',function(){setMode('hand')});
+$('copy').addEventListener('click',function(){copyText($('prompt').textContent)});
+$('print').addEventListener('click',function(){window.print()});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText($(b.getAttribute('data-copy')).textContent.replace(/^“|”$/g,''))})});
+$('clear').addEventListener('click',function(){ids.forEach(function(i){var e=$(i);if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});document.querySelectorAll('input[type=checkbox]').forEach(function(x){x.checked=false});try{localStorage.removeItem(KEY)}catch(e){}build()});
+load();build();
+})();
+</script>
+</body>
+</html>
