@@ -56,7 +56,9 @@ button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--p
 button[aria-pressed=false]{background:#fff;color:var(--plum);border-color:var(--lav-line)}
 :focus-visible{outline:2px solid var(--plum);outline-offset:2px}
 .out{border:2px solid var(--plum);border-radius:10px;background:#fff}
-#prompt,#prompt2{max-height:70vh}
+#prompt,#prompt2{max-height:60vh}
+.run{padding:.8rem 1rem}.run-steps{margin:0 0 1rem}.run-steps li{margin-bottom:.7rem;line-height:1.5}.run-steps button{margin-top:.4rem}
+#peek summary{cursor:pointer;font-weight:600;color:var(--plum)}.peek-h{font-size:1rem;margin:1rem 0 .3rem}
 .out-head{padding:.8rem 1rem;border-bottom:1px solid var(--lav-line);background:var(--lav);border-radius:8px 8px 0 0}
 .out-head p{margin:.2rem 0 .5rem;font-size:.84rem;color:var(--muted)}
 .bar{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
@@ -96,46 +98,25 @@ footer p{margin:0 0 .4rem}
 <div class="intro">
 <h1>Render</h1>
 <p class="eyebrow">Job search agent</p>
-<p class="lead">Answer the questions and your agent writes itself as you type. Every answer becomes part of the instructions, so you can see exactly what your agent will do and change anything you want.</p>
+<p class="lead">Answer the questions on the left. Then follow the steps on the right to run your agents in Copilot.</p>
 </div>
 
-<ol class="steps" aria-label="How it works">
-<li><b>1. Answer</b>Fill in the six parts.</li>
-<li><b>2. Copy</b>Copy your agent and paste it into your AI tool.</li>
-<li><b>3. Check</b>Open the top five jobs yourself.</li>
-<li><b>4. Refine</b>Change your answers or add a refinement, then run it again.</li>
-<li><b>5. Schedule</b>Set a reminder, or schedule it if your tool can.</li>
-</ol>
 
 <div class="path no-print" role="group" aria-label="Choose your path">
 <span>Choose your path:</span>
 <button type="button" id="pathAI" aria-pressed="true">Build an AI agent</button>
 <button type="button" id="pathHand" aria-pressed="false">Search by hand</button>
 </div>
-<p class="why no-print" id="pathNote">The AI path writes instructions for an AI tool such as Microsoft Copilot. The by-hand path writes a search plan and a tracker you follow yourself. Both use the same six parts.</p>
+<p class="why no-print" id="pathNote">The AI path writes instructions for an AI tool such as Microsoft Copilot. The by-hand path writes a search plan and a tracker you follow yourself. </p>
 
 <div class="layout">
 <form id="form" autocomplete="off" onsubmit="return false">
 
 <fieldset>
-<legend><h2><span class="num">1</span>About you</h2></legend>
-<p class="why">This is how the agent judges your chances. Never include your name, email, or phone number.</p>
-<label for="resume" data-ai>Your resume <span class="hint">Paste the placeholder version with no name or contact information</span></label>
-<textarea id="resume" rows="5" data-ai></textarea>
-<label for="skills">Your three strongest skills, including software</label>
-<input type="text" id="skills">
-<label for="cover" data-ai>Your cover letter <span class="hint">Optional. Paste the version with no name or contact information. The hiring panel will review it.</span></label>
-<textarea id="cover" rows="3" data-ai></textarea>
-<label for="portfolio" data-ai>Your portfolio link <span class="hint">Optional. Skip it if your name is in the link.</span></label>
-<input type="text" id="portfolio" data-ai>
-</fieldset>
-<fieldset>
-<legend><h2><span class="num">2</span>Goal</h2></legend>
-<p class="why">The job you want, where, and on what terms. Specific answers find jobs you can apply to.</p>
-<label for="daily">What kinds of projects do you want to work on? <span class="hint">Optional. For example: social media content, packaging, explainer videos, event photography</span></label>
-<input type="text" id="daily">
-<label for="specialty">Your specialty <span class="hint">For example: branding, packaging, motion graphics, character animation, product photography</span></label>
-<input type="text" id="specialty">
+<legend><h2><span class="num">1</span>Goal</h2></legend>
+<p class="why">The job you want and where.</p>
+<label for="titles">What job are you looking for? <span class="hint" data-ai>For example: graphic designer, 2D animator, video editor. Not sure? Leave it blank and your agent will suggest titles from your resume.</span><span class="hint" data-hand hidden>For example: graphic designer, 2D animator, video editor. Not sure? Ask GCC Career Services.</span></label>
+<input type="text" id="titles">
 <label id="levelL">Level <span class="hint">Check all that fit. Freelance means you find clients instead of employers.</span></label>
 <div class="checks" role="group" aria-labelledby="levelL">
 <label><input type="checkbox" name="level" value="internship">Internship</label>
@@ -144,44 +125,41 @@ footer p{margin:0 0 .4rem}
 <label><input type="checkbox" name="level" value="part-time">Part time</label>
 <label><input type="checkbox" name="level" value="full-time">Full time</label>
 </div>
-<label for="city">City or area</label>
+<label for="city">Where <span class="hint">For example: Glendale, AZ</span></label>
 <input type="text" id="city">
-<label for="commute">How far will you commute? <span class="hint">For example: 30 minutes, 20 miles</span></label>
-<input type="text" id="commute">
 <label id="workL">Work type</label>
 <div class="checks" role="group" aria-labelledby="workL">
 <label><input type="checkbox" name="work" value="remote">Remote</label>
 <label><input type="checkbox" name="work" value="hybrid">Hybrid</label>
 <label><input type="checkbox" name="work" value="on site">On site</label>
 </div>
-<label for="pay">Lowest pay you would accept <span class="hint">Optional. Hourly or yearly, for example: $20 an hour</span></label>
-<input type="text" id="pay">
-<label for="deal">Dealbreakers <span class="hint">At least two, for example: unpaid, commission only, required relocation, years of experience you do not have</span></label>
-<textarea id="deal" rows="2"></textarea>
-<label for="titles">Job titles you are targeting <span class="hint" data-ai>Optional. Not sure? Leave it blank and your agent will read your resume and suggest titles for you to approve. For example: junior graphic designer, production artist, 2D animator</span><span class="hint" data-hand hidden>Up to three. Not sure? Ask GCC Career Services, or use the titles on postings that fit your resume.</span></label>
-<input type="text" id="titles">
 </fieldset>
 
 <fieldset>
-<legend><h2><span class="num">3</span>Sources</h2></legend>
-<p class="why" data-ai>Your agent finds the job boards and companies for you and lists every source it searched, with links, so you can check them. Add any you already know.</p>
-<p class="why" data-hand hidden>Where you look. Start with GCC Career Services, the professional association for your field, and its job board. Keep only the boards that list jobs like yours.</p>
-<label for="boards">Job boards <span class="hint" data-ai>Optional. Any boards you already use</span><span class="hint" data-hand hidden>One per line</span></label>
-<textarea id="boards" rows="2"></textarea>
+<legend><h2><span class="num">2</span>About you</h2></legend>
+<p class="why" data-ai>Your agent reads your resume to find your skills, suggest job titles, and judge your chances.</p>
+<label for="resume" data-ai>Your resume <span class="hint">Take out your name, contact information, and any portfolio or website links before you paste it.</span></label>
+<textarea id="resume" rows="6" data-ai></textarea>
+<label for="skills" data-hand hidden>Your three strongest skills, including software</label>
+<input type="text" id="skills" data-hand hidden>
+</fieldset>
+
+<fieldset>
+<legend><h2><span class="num">3</span>Companies</h2></legend>
+<p class="why" data-ai>Your agent already knows the job boards for your field and finds companies for you. Add any you already know.</p>
+<p class="why" data-hand hidden>Start with PipelineAZ, Indeed, LinkedIn, and the boards for your field from Discussion 2.</p>
 <label for="targets">Companies, studios, or agencies you would love to work for <span class="hint">Optional</span></label>
 <textarea id="targets" rows="2"></textarea>
 </fieldset>
 
 <fieldset>
 <legend><h2><span class="num">4</span>Verification rules</h2></legend>
-<p class="why">How to prove each posting is real and still open. These three rules are required.</p>
+<p class="why">How your agent proves each posting is real and still open.</p>
 <div class="fixed"><ul>
 <li>Confirm every posting on the employer’s own website or careers page.</li>
 <li>Remove any posting that is closed, expired, or more than 30 days old.</li>
 <li>Remove any posting that charges a fee to apply or asks for payment, banking, or identification information.</li>
 </ul></div>
-<label for="rule">Add at least one rule of your own <span class="hint">Base it on what went wrong when you searched by hand this semester</span></label>
-<textarea id="rule" rows="2"></textarea>
 </fieldset>
 
 <fieldset>
@@ -225,37 +203,37 @@ footer p{margin:0 0 .4rem}
 
 <aside class="out" aria-labelledby="outT">
 <div class="out-head">
-<h2 id="outT">Agent 1: Job search</h2>
-<p id="outNote">Copy everything below and paste it into your AI tool.</p>
-<div class="bar no-print">
-<button type="button" id="copy">Copy agent 1</button>
-<button type="button" class="ghost" id="print">Print</button>
-<span class="status" id="status" role="status" aria-live="polite"></span>
-</div>
+<h2 id="outT">Run your agents</h2>
 <p class="meter" id="meter"></p>
 </div>
+<div class="run">
+<ol class="run-steps" data-ai>
+<li><b>Open Copilot.</b> Go to <a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">Microsoft 365 Copilot Chat</a> and sign in with your Maricopa student email. Use your school account, not a personal one.</li>
+<li><b>Start Agent 1.</b> Click the button, paste into the Copilot chat box, and press Enter.<br><button type="button" id="copy">Copy Agent 1</button> <span class="status" id="status" role="status" aria-live="polite"></span></li>
+<li><b>Answer Agent 1.</b> It suggests job titles from your resume. Tell it which to keep, then it searches and ranks your jobs.</li>
+<li><b>Check the top five.</b> Open each job on the employer’s own website. Is it still open? Do you agree with the stars?</li>
+<li><b>Pick one job.</b> Click the button, paste into the same chat, and type the job number. Agents 2, 3 and 4 take you through the hiring panel, your tailored resume, a first draft of your cover letter, a practice interview, and what to work on next.<br><button type="button" id="copy2">Copy Agent 2</button> <span class="status" id="status2" role="status" aria-live="polite"></span></li>
+<li><b>Save it.</b> Copy the whole chat into one job search log document, newest at the top.</li>
+<li><b>Run it again.</b> Add changes in the Refine box, copy Agent 1 again, and run it on your schedule. Set a calendar reminder.</li>
+</ol>
+<ol class="run-steps" data-hand hidden>
+<li><b>Print or copy your plan</b> into a document.<br><button type="button" id="print">Print plan</button> <button type="button" class="ghost" id="copyHand">Copy plan</button></li>
+<li><b>Search</b> the boards in your plan and fill in your tracker.</li>
+<li><b>Pick one job</b> and do the gap check and practice interview in your plan.</li>
+<li><b>Search again</b> on your schedule.</li>
+</ol>
+<details id="peek"><summary data-ai>See what your agents say (optional)</summary><summary data-hand hidden>Your plan</summary>
+<h3 class="peek-h" data-ai>Agent 1: Job search</h3>
 <pre id="prompt" tabindex="0" aria-label="Your agent instructions"></pre>
 <div id="agent2">
-<div class="out-head" style="border-radius:0;border-top:2px solid var(--plum)">
-<h2>Agent 2: Application team</h2>
-<p>Agent 2 brings in Agent 3, your HR agent and hiring panel, and Agent 4, your career counselor. When you find a job you want, paste this agent into the same chat as Agent 1, then type the job number.</p>
-<div class="bar no-print"><button type="button" id="copy2">Copy agent 2</button><span class="status" id="status2" role="status" aria-live="polite"></span></div>
-</div>
+<h3 class="peek-h">Agent 2: Application team</h3>
 <pre id="prompt2" tabindex="0" aria-label="Your application team agent instructions"></pre>
+</div>
+</details>
 </div>
 </aside>
 </div>
 
-<section class="after no-print" aria-labelledby="afterT">
-<h2 id="afterT">After you run it</h2>
-<ol>
-<li><b>Check the top five.</b> Open each job on the employer’s own website and label it open, closed, fee to apply, could not find, or looks like a scam. Do you agree with the stars?</li>
-<li><b>Choose one job.</b> In the same chat, paste Agent 2 and type the number of the job you want. Agent 2 runs your application. Agent 3, your HR agent, builds a hiring panel that challenges you on each gap. Agent 2 then customizes your resume and cover letter. Agent 3’s panel interviews you, and Agent 4, your career counselor, tells you what to work on next. Read every marked change, then paste the wording into your own resume file.</li>
-<li><b>Refine.</b> Add at least two refinements in the box above, copy your agent again, and run it again.</li>
-<li><b>Save it.</b> Start a job search log document. Paste your final agent at the top, then every report and application packet below it, newest first. Next time, paste your earlier reports into the chat so the agent skips jobs you have already seen. The agent works in any AI tool after graduation.</li>
-<li><b>Schedule it.</b> Set a repeating calendar reminder to run it, or schedule it in a paid AI plan that runs tasks on a schedule.</li>
-</ol>
-</section>
 
 <footer>
 <p><b>Goal:</b> help students design a job search agent they understand, own, and can keep improving. <b>Audience:</b> career course students in any discipline. <b>Process:</b> students answer six parts of a proven agent pattern, check the results by hand, and refine.</p>
@@ -288,7 +266,7 @@ footer p{margin:0 0 .4rem}
 <script>
 (function(){
 var mode='ai';
-var ids=['titles','daily','specialty','city','commute','pay','deal','resume','skills','cover','portfolio','boards','targets','rule','freq','when','refine'];
+var ids=['titles','city','resume','skills','targets','freq','when','refine'];
 var KEY='jobAgentBuilder.v1';
 function $(id){return document.getElementById(id)}
 function val(id){var e=$(id);return e?e.value.trim():''}
@@ -304,27 +282,26 @@ function build(){
 filled=0;total=0;
 var lv=checked('level'),wk=checked('work');var fl=lv.indexOf('freelance or contract')>-1;
 var levelTxt=f(list(lv),'level'), workTxt=f(list(wk),'remote, hybrid, or on site');
-var loc=f(val('city'),'city')+', within '+f(val('commute'),'commute distance');
-var pay=val('pay');
+var loc=f(val('city'),'city');
+var pay='';
 var stars='three';
 var refine=val('refine');
 var out='';
 if(mode==='ai'){
-out+='You are Agent 1, my job search agent. Start your first reply with: “I am Agent 1, your job search agent. I will find jobs that fit you, check that each one is real, and rank them by your chance of getting an interview.” Then find '+levelTxt+' jobs'+(val('titles')?' as a '+esc(val('titles')):'')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'.'+(val('daily')?' I want to work on projects like '+esc(val('daily'))+'.':'')+' My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
-out+=k('JOB TITLES')+'\n'+(val('titles')?'Search for: '+esc(val('titles'))+'. Before you search, read my resume and suggest up to three more job titles I may have missed, with one line on why each fits. Ask me whether to add them, and wait for my answer.':'Before you search, read my resume and suggest five job titles that fit my experience and specialty, with one line on why each fits. Ask me which ones to keep, change, or remove, and wait for my answer. Search only for the titles I confirm.')+'\n\n';
-out+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information')+'\nMy strongest skills: '+f(val('skills'),'skills')+'\n\n';
-out+=k('SOURCES')+'\nFind the sources most likely to list these jobs: general job boards, boards for my field, local boards for my area, and company careers pages. Also find up to five companies, studios, or agencies in my area or hiring remotely that hire for these roles, and check their careers pages.\nAlways search group 1, then every group below that matches my specialty, then any other source that fits:\n1. Always: Indeed, LinkedIn Jobs, PipelineAZ (mcccd.pipelineaz.com, the Maricopa Community Colleges job board), the ASU, GCU and Maricopa college job boards, AIGA Arizona, and Phoenix agencies and studios\n2. Graphic design, UX and web: AIGA Design Jobs, Coroflot, Dribbble, Behance, Creativepool, Working Not Working, Authentic Jobs and We Work Remotely\n3. Animation, VFX and games: ArtStation, Hitmarker, Work With Indies, Polycount, GameJobs.co, AWN, Cartoon Brew, the Animation Guild and the Visual Effects Society\n4. Video and production: ProductionHUB, Staff Me Up, Mandy, ShowbizJobs, CreativeHeads and Stage 32\n5. Photography: ASMP and PhotoShelter\n6. Illustration and fine art (calls for art and commissions): CaFÉ, NYFA, Submittable, Artwork Archive and the Arizona Commission on the Arts\n7. Teaching art: school district and charter school careers pages in my area, K12JobSpot and SchoolSpring. Arizona teaching certificates require a bachelor’s degree, so if I do not have one, also find jobs I can get now (substitute teacher, classroom aide, after-school or summer art instructor, museum or art center educator) and tell me the steps to certification\n8. Creative staffing: Aquent, Creative Circle, 24 Seven and Robert Half Creative\nUse Glassdoor and ZipRecruiter only to discover jobs. Never use Monster, CareerBuilder, or any site that charges job seekers to apply or reposts old or copied listings. Big boards, school boards and staffing boards often keep closed jobs listed, so confirm every job on the company’s own careers page before you list it.'+(val('boards')?'\nAlso search these boards: '+esc(oneLine(val('boards'))):'')+(val('targets')?'\nAlways check these careers pages: '+esc(oneLine(val('targets'))):'')+''+(fl?'\nBecause I want freelance or contract work, also find clients: local businesses, agencies, and studios that hire contractors, plus freelance and commission platforms for my field, such as Contra, Upwork and Behance. Treat a client the same as an employer.':'')+'\nAt the top of the report, list every source you searched, with its link and one line on why it fits, so I can check them.\n\n';
-out+=k('DEALBREAKERS')+'\nNever include: '+f(oneLine(val('deal')),'dealbreakers')+'\n\n';
-out+=k('VERIFICATION RULES')+'\n1. Confirm every posting on the employer’s own website or careers page.\n2. Remove any posting that is closed, expired, or more than 30 days old.\n3. Remove any posting that charges a fee to apply or asks for payment, banking, or identification information.\n4. '+f(oneLine(val('rule')),'your own rule')+(fl?'\n5. For freelance and commission work, skip anything that asks me to pay to pitch, bid with credits I must buy, or work for exposure instead of pay.':'')+'\nOnly list jobs that pass every rule. If you cannot verify a posting, list it under “Could not verify,” never in the ranked list.\n\n';
+out+='You are Agent 1, my job search agent. Start your first reply with: “I am Agent 1, your job search agent. I will find jobs that fit you, check that each one is real, and rank them by your chance of getting an interview.” Then find '+levelTxt+' jobs'+(val('titles')?' as a '+esc(val('titles')):'')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'.\n\n';
+out+=k('JOB TITLES')+'\n'+(val('titles')?'Search for: '+esc(val('titles'))+'. Before you search, read my resume and suggest up to three more job titles I may have missed, with one line on why each fits. Ask me whether to add them, and wait for my answer.':'Before you search, read my resume and suggest five job titles that fit my experience, with one line on why each fits. Ask me which ones to keep, change, or remove, and wait for my answer. Search only for the titles I confirm.')+'\n\n';
+out+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information')+'\nRead my resume to learn my specialty and skills. Never open, view, or analyze my portfolio, website, or artwork, even if a link appears in my resume.\n\n';
+out+=k('SOURCES')+'\nFind the sources most likely to list these jobs: general job boards, boards for my field, local boards for my area, and company careers pages. Also find up to five companies, studios, or agencies in my area or hiring remotely that hire for these roles, and check their careers pages.\nAlways search group 1, then every group below that matches the job I want and my resume, then any other source that fits:\n1. Always: Indeed, LinkedIn Jobs, PipelineAZ (mcccd.pipelineaz.com, the Maricopa Community Colleges job board), the ASU, GCU and Maricopa college job boards, AIGA Arizona, and Phoenix agencies and studios\n2. Graphic design, UX and web: AIGA Design Jobs, Coroflot, Dribbble, Behance, Creativepool, Working Not Working, Authentic Jobs and We Work Remotely\n3. Animation, VFX and games: ArtStation, Hitmarker, Work With Indies, Polycount, GameJobs.co, AWN, Cartoon Brew, the Animation Guild and the Visual Effects Society\n4. Video and production: ProductionHUB, Staff Me Up, Mandy, ShowbizJobs, CreativeHeads and Stage 32\n5. Photography: ASMP and PhotoShelter\n6. Illustration and fine art (calls for art and commissions): CaFÉ, NYFA, Submittable, Artwork Archive and the Arizona Commission on the Arts\n7. Teaching art: school district and charter school careers pages in my area, K12JobSpot and SchoolSpring. Arizona teaching certificates require a bachelor’s degree, so if I do not have one, also find jobs I can get now (substitute teacher, classroom aide, after-school or summer art instructor, museum or art center educator) and tell me the steps to certification\n8. Creative staffing: Aquent, Creative Circle, 24 Seven and Robert Half Creative\nUse Glassdoor and ZipRecruiter only to discover jobs. Never use Monster, CareerBuilder, or any site that charges job seekers to apply or reposts old or copied listings. Big boards, school boards and staffing boards often keep closed jobs listed, so confirm every job on the company’s own careers page before you list it.'+(val('targets')?'\nAlways check these careers pages: '+esc(oneLine(val('targets'))):'')+''+(fl?'\nBecause I want freelance or contract work, also find clients: local businesses, agencies, and studios that hire contractors, plus freelance and commission platforms for my field, such as Contra, Upwork and Behance. Treat a client the same as an employer.':'')+'\nAt the top of the report, list every source you searched, with its link and one line on why it fits, so I can check them.\n\n';
+out+=k('VERIFICATION RULES')+'\n1. Confirm every posting on the employer’s own website or careers page.\n2. Remove any posting that is closed, expired, or more than 30 days old.\n3. Remove any posting that charges a fee to apply or asks for payment, banking, or identification information.'+(fl?'\n4. For freelance and commission work, skip anything that asks me to pay to pitch, bid with credits I must buy, or work for exposure instead of pay.':'')+'\nOnly list jobs that pass every rule. If you cannot verify a posting, list it under “Could not verify,” never in the ranked list.\n\n';
 out+=k('STARS')+'\nRate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\nShow only jobs rated '+stars+' stars or higher.\n\n';
 out+=k('REPORT')+'\nFind every job you can that matches, up to 50, ranked best chance first. If they do not all fit in one reply, stop after a full job and tell me to ask for the next set. When jobs have the same stars, list the job that closes soonest first. Number every job. For each job show:\n• Rank number and stars\n• Job title and employer\n• Location and work type\n• Pay, if posted\n• Date posted and closing date, if posted\n• Link to the posting on the employer’s site\n• Verified: how you confirmed it is real and still open\n• A two-sentence summary of the job\n• One line on why it fits me\n• My gaps: every required or preferred qualification my resume does not show\n\n';
 out+=k('NEXT STEP')+'\nAfter the report, remind me that when I find a job I want, I paste my application agent into this same chat and type the job number.\n\n';
 out+=k('SCHEDULE')+'\nI will run this '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. Format each report so I can copy it into my job search log document: put the date of the run at the top, and keep the same layout every time. When I paste in my earlier reports, do not repeat those jobs unless they close within seven days.';
 }else{
-out+=k('MY JOB SEARCH PLAN')+'\nI am looking for '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'.'+(val('daily')?' I want to work on projects like '+esc(val('daily'))+'.':'')+' My specialty is '+f(val('specialty'),'specialty')+'.\n\n';
+out+=k('MY JOB SEARCH PLAN')+'\nI am looking for '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'.\n\n';
 out+=k('WHAT I BRING')+'\nStrongest skills: '+f(val('skills'),'skills')+'\nMy resume: the final version from this class\n\n';
-out+=k('WHERE I SEARCH, IN THIS ORDER')+(val('targets')?'\nFirst, these careers pages: '+esc(oneLine(val('targets'))):'')+'\nJob boards: '+f(oneLine(val('boards')),'job boards')+'\nI never use sites that charge to apply or repost old or copied listings.'+'\nI skip any job that is: '+f(oneLine(val('deal')),'dealbreakers')+'\n\n';
-out+=k('VERIFICATION CHECKLIST FOR EVERY JOB')+'\n☐ Open on the employer’s own website or careers page\n☐ Posted within the last 30 days and not closed\n☐ No fee to apply and no request for payment, banking, or identification information\n'+(fl?'☐ For freelance work: no paying to pitch, no buying bid credits, and no working for exposure\n':'')+'☐ '+f(oneLine(val('rule')),'your own rule')+'\n\n';
+out+=k('WHERE I SEARCH, IN THIS ORDER')+(val('targets')?'\nFirst, these careers pages: '+esc(oneLine(val('targets'))):'')+'\nJob boards: PipelineAZ, Indeed, LinkedIn, and the boards for my field from Discussion 2\nI never use sites that charge to apply or repost old or copied listings.'+'\n\n';
+out+=k('VERIFICATION CHECKLIST FOR EVERY JOB')+'\n☐ Open on the employer’s own website or careers page\n☐ Posted within the last 30 days and not closed\n☐ No fee to apply and no request for payment, banking, or identification information\n'+(fl?'☐ For freelance work: no paying to pitch, no buying bid credits, and no working for exposure\n':'')+'\n';
 out+=k('MY TRACKER')+'\nI track every job I find, rated '+stars+' stars or higher, ranked best chance first. When jobs have the same stars, I list the job that closes soonest first. Columns:\nRank | Stars | Title and employer | Location and work type | Pay | Posted and closes | Link | Two-sentence summary | Why it fits | Gaps my resume does not show | Verified\n\nStars rate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\n\n';
 out+=k('CHOOSE ONE JOB')+'\nFrom my tracker, I choose one job to apply for.\n\n';
 out+=k('GAP CHECK')+'\nI compare my resume, line by line, with that posting and list every requirement my resume does not show. For each one, I ask myself: do I have experience, coursework, or a project that fills it but is not on my resume yet? If I do, I add it to my resume. If I do not, I add it to my “Skills to build” list for my professional development plan. I ask a classmate, mentor, or GCC Career Services to read my resume against the posting as a second reviewer.\n\n';
@@ -333,12 +310,12 @@ out+=k('SCHEDULE')+'\nI search '+esc(val('freq'))+', '+f(val('when'),'day and ti
 }
 var out2='';
 if(mode==='ai'){
-out2+='You are Agent 2, my application orchestrator. You run my application for one job and bring in two more agents when it is their turn. Every time an agent takes over, it starts with one line saying who it is and what it will do, so I always know which agent is talking.\n\nStart your first reply with: “I am Agent 2. I will orchestrate your hiring panel and customize your resume and cover letter for this job.” Then wait for me to give you the number of a job from the list above, a link to a posting, or the posting itself.\n\n';
-out2+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information',false)+' (or the file I attach)'+(val('cover')?'\nMy cover letter: '+esc(val('cover')):'')+(val('portfolio')?'\nMy portfolio: '+esc(val('portfolio')):'')+'\nMy specialty: '+f(val('specialty'),'specialty',false)+'\n\n';
+out2+='You are Agent 2, my application orchestrator. You run my application for one job and bring in two more agents when it is their turn. Every time an agent takes over, it starts with one line saying who it is and what it will do, so I always know which agent is talking.\n\nStart your first reply with: “I am Agent 2. I will orchestrate your hiring panel and customize your resume and write a first draft of your cover letter for this job.” Then wait for me to give you the number of a job from the list above, a link to a posting, or the posting itself.\n\n';
+out2+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information',false)+' (or the file I attach)\nNever open, view, or analyze my portfolio, website, or artwork, even if a link appears in my resume.\n\n';
 out2+=k('STEP 1: AGENT 2 CONFIRMS THE JOB')+'\nShow me the job title, employer, link, and closing date so I can confirm it is the right one.\n\n';
-out2+=k('STEP 2: AGENT 3 BUILDS THE HIRING PANEL')+'\nAgent 3 is the HR agent. It starts with: “I am Agent 3, your HR agent. I built a hiring panel for this position. We will review your application, ask you questions, and give you feedback.” It introduces three panelists who fit this job, such as the hiring manager, an HR recruiter who screens applications first, and a future teammate. Each one reads '+list(['my resume'].concat(val('cover')?['my cover letter']:[],val('portfolio')?['my portfolio']:[]))+' against the posting and says: would you interview me (yes, maybe, or no) and why. Then Agent 3 lists every gap the panel found, starting with the gaps more than one panelist named.\n\n';
+out2+=k('STEP 2: AGENT 3 BUILDS THE HIRING PANEL')+'\nAgent 3 is the HR agent. It starts with: “I am Agent 3, your HR agent. I built a hiring panel for this position. We will review your application, ask you questions, and give you feedback.” It introduces three panelists who fit this job, such as the hiring manager, an HR recruiter who screens applications first, and a future teammate. Each one reads my resume against the posting and says: would you interview me (yes, maybe, or no) and why. Then Agent 3 lists every gap the panel found, starting with the gaps more than one panelist named.\n\n';
 out2+=k('STEP 3: AGENT 3 CHALLENGES ME ON THE GAPS')+'\nGo through the gaps one at a time. The panelist who cares most about each gap asks me a question and waits for my answer. If my answer shows experience that is not on my resume, note it. If my answer is weak, push back with a follow-up. When we finish, say whether the panel’s answer changed.\n\n';
-out2+=k('STEP 4: AGENT 2 CUSTOMIZES MY DOCUMENTS')+'\nAgent 2 takes back over and asks if I am ready for my documents. When I say yes:\n• Tailored resume: my resume aligned to this posting, section by section, so I can paste it into my own resume file. Use only my real experience and what I said in step 3. Never invent experience. Keep it to one page, with clean, scannable wording: implied first person, strong action verbs, consistent tense. Mark every change and say why.\n'+(val('cover')?'• Tailored cover letter: my cover letter aligned to this posting. Mark every change and say why.\n':'• Cover letter outline: what my cover letter for this job should cover, paragraph by paragraph, using my real experience, so I can write it myself.\n')+(fl?'• If the job is a freelance client, a short pitch email instead of a cover letter, with my rate left blank for me to fill in.\n':'')+'Use placeholders for my name and contact information. If you can create a Word document, offer one.\n\n';
+out2+=k('STEP 4: AGENT 2 CUSTOMIZES MY DOCUMENTS')+'\nAgent 2 takes back over and asks if I am ready for my documents. When I say yes:\n• Tailored resume: my resume aligned to this posting, section by section, so I can paste it into my own resume file. Use only my real experience and what I said in step 3. Never invent experience. Keep it to one page, with clean, scannable wording: implied first person, strong action verbs, consistent tense. Mark every change and say why.\n'+'• Cover letter first draft: a one-page cover letter for this job, using only my real experience and what I said in step 3, for me to edit in my own words.\n'+(fl?'• If the job is a freelance client, a short pitch email instead of a cover letter, with my rate left blank for me to fill in.\n':'')+'Use placeholders for my name and contact information. If you can create a Word document, offer one.\n\n';
 out2+=k('STEP 5: AGENT 3 RUNS MY INTERVIEW')+'\nAgent 3’s panel interviews me'+(fl?' (or, for a freelance client, plays the client in a first meeting, including rate, timeline, revisions, and contract)':'')+'. Ask eight questions, one at a time, and wait for each answer. Start with “Tell me about yourself,” and remind me that the answer is about my experience and fit for this job, not my personal life. Base each question on a line in the posting and say which line. Use process questions, not software trivia. Remind me to use STAR (Situation, Task, Action, Result) for behavioral questions. After each answer, give me feedback: what was strong and what a stronger answer would include, without writing the answer for me.\n\n';
 out2+=k('STEP 6: AGENT 4, MY CAREER COUNSELOR')+'\nAfter the interview, Agent 4 starts with: “I am Agent 4, your career counselor. I will help you plan what to work on next.” Using the gaps and my interview answers, Agent 4 tells me:\n• The questions where I was weakest, and why\n• Training to consider for each weak area, such as specific software or free courses\n• Experience I could add, such as a project, freelance work, an internship, or volunteering\n• My “Skills to build” list for my professional development plan\n• One step to take this week\nAgent 4 also encourages me to find a human mentor and to meet with GCC Career Services.\n\n';
 out2+=k('FORMAT')+'\nUse clear headings for each step so I can copy everything into my job search log.';
@@ -352,8 +329,7 @@ function save(){try{var d={mode:mode,c:{}};ids.forEach(function(i){d[i]=$(i).val
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;ids.forEach(function(i){if(d[i]!=null)$(i).value=d[i]});document.querySelectorAll('input[type=checkbox]').forEach(function(x){x.checked=!!(d.c&&d.c[x.name+':'+x.value])});if(d.mode)setMode(d.mode,true)}catch(e){}}
 function setMode(m,quiet){mode=m;$('pathAI').setAttribute('aria-pressed',m==='ai');$('pathHand').setAttribute('aria-pressed',m!=='ai');
 document.querySelectorAll('[data-ai]').forEach(function(e){e.hidden=m!=='ai'});document.querySelectorAll('[data-hand]').forEach(function(e){e.hidden=m==='ai'});
-$('outT').textContent=m==='ai'?'Agent 1: Job search':'Your search plan';$('copy').textContent=m==='ai'?'Copy agent 1':'Copy plan';
-$('outNote').textContent=m==='ai'?'Copy everything below and paste it into your AI tool.':'Print this plan or copy it into a document. Follow it each time you search.';
+$('outT').textContent=m==='ai'?'Run your agents':'Use your plan';$('peek').open=(m!=='ai');
 if(!quiet)build();}
 function copyText(text,btn){var done=function(){$('status').textContent='Copied.';setTimeout(function(){$('status').textContent=''},2500)};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,function(){fallback(text);done()})}else{fallback(text);done()}}
@@ -363,6 +339,7 @@ document.getElementById('form').addEventListener('change',build);
 $('pathAI').addEventListener('click',function(){setMode('ai')});
 $('pathHand').addEventListener('click',function(){setMode('hand')});
 $('copy').addEventListener('click',function(){copyText($('prompt').textContent)});
+$('copyHand').addEventListener('click',function(){copyText($('prompt').textContent)});
 $('copy2').addEventListener('click',function(){copyText($('prompt2').textContent);$('status2').textContent='Copied.';setTimeout(function(){$('status2').textContent=''},2500)});
 $('print').addEventListener('click',function(){window.print()});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText($(b.getAttribute('data-copy')).textContent.replace(/^“|”$/g,''))})});
