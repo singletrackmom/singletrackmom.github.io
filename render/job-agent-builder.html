@@ -57,16 +57,17 @@ button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--p
 button[aria-pressed=false]{background:#fff;color:var(--plum);border-color:var(--lav-line)}
 :focus-visible{outline:2px solid var(--plum);outline-offset:2px}
 .out{border:2px solid var(--plum);border-radius:10px;background:#fff}
-#prompt,#prompt2{max-height:60vh}
+#prompt,#prompt2,#prompt3,#prompt4{max-height:60vh}
 .run{padding:.8rem 1rem}.run-steps{margin:0 0 1rem}.run-steps li{margin-bottom:.7rem;line-height:1.5}.run-steps button{margin-top:.4rem}
+.skills{border-collapse:collapse;margin:.5rem 0;font-size:.84rem}.skills th,.skills td{border:1px solid var(--lav-line);padding:.3rem .5rem;text-align:left;vertical-align:top}
 #peek summary{cursor:pointer;font-weight:600;color:var(--plum)}.peek-h{font-size:1rem;margin:1rem 0 .3rem}
 .out-head{padding:.8rem 1rem;border-bottom:1px solid var(--lav-line);background:var(--lav);border-radius:8px 8px 0 0}
 .out-head p{margin:.2rem 0 .5rem;font-size:.84rem;color:var(--muted)}
 .bar{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
 .status{font-size:.82rem;color:var(--sage-text);font-weight:600}
-#prompt,#prompt2{padding:1rem;overflow:auto;white-space:pre-wrap;font-size:.86rem;line-height:1.55;margin:0;font-family:'DM Sans',system-ui,sans-serif}
-#prompt .k,#prompt2 .k{font-weight:700;color:var(--plum)}
-#prompt .blank,#prompt2 .blank{background:var(--gold-bg);color:var(--gold-text);border-radius:3px;padding:0 .2rem}
+#prompt,#prompt2,#prompt3,#prompt4{padding:1rem;overflow:auto;white-space:pre-wrap;font-size:.86rem;line-height:1.55;margin:0;font-family:'DM Sans',system-ui,sans-serif}
+#prompt .k,#prompt2 .k,#prompt3 .k,#prompt4 .k{font-weight:700;color:var(--plum)}
+#prompt .blank,#prompt2 .blank,#prompt3 .blank,#prompt4 .blank{background:var(--gold-bg);color:var(--gold-text);border-radius:3px;padding:0 .2rem}
 .meter{font-size:.82rem;color:var(--muted)}
 .after{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.2rem}
 .after ol{padding-left:1.2rem}
@@ -78,7 +79,7 @@ main li{padding-left:0}
 footer{border-top:1px solid var(--rule);margin-top:2rem;padding-top:1rem;font-size:.84rem;color:var(--muted)}
 footer p{margin:0 0 .4rem}
 [hidden]{display:none!important}
-@media print{.no-print,.layout>form,.steps,.path,.after,footer,.lead,h1,.eyebrow{display:none!important}.layout{display:block}.out{position:static;border:0;max-height:none}.out-head{display:none}#prompt,#prompt2{overflow:visible;max-height:none;font-size:11pt}#prompt .blank,#prompt2 .blank{background:none}}
+@media print{.no-print,.layout>form,.steps,.path,.after,footer,.lead,h1,.eyebrow{display:none!important}.layout{display:block}.out{position:static;border:0;max-height:none}.out-head{display:none}#prompt,#prompt2{overflow:visible;max-height:none;font-size:11pt}#prompt .blank,#prompt2 .blank,#prompt3 .blank,#prompt4 .blank{background:none}}
 </style>
 </head>
 <body>
@@ -182,7 +183,7 @@ footer p{margin:0 0 .4rem}
 
 <fieldset>
 <legend><h2><span class="num">6</span>Schedule</h2></legend>
-<p class="why">How often you run it. Your results appear in the AI chat each time you run it, so copy every report into one job search log document. The free versions of Gemini do not run on a schedule, so set a calendar reminder.</p>
+<p class="why">How often you run it. Your results appear in the AI chat each time you run it, so save every report in your My Job Search document. The free versions of Gemini do not run on a schedule, so set a calendar reminder.</p>
 <label for="freq">How often</label>
 <select id="freq"><option value="weekly">Weekly</option><option value="twice a week">Twice a week</option><option value="daily">Daily</option></select>
 <label for="when">Day and time <span class="hint">For example: Mondays at 8 a.m.</span></label>
@@ -217,9 +218,24 @@ footer p{margin:0 0 .4rem}
 <li><b>Answer Scout.</b> It suggests job titles from your resume. Tell it which to keep, then it searches and ranks your jobs.</li>
 <li><b>Read the search summary.</b> It shows how many postings Scout looked at and lists any source it did not search. If Scout says it has sources left, type “keep searching” until it is done.</li>
 <li><b>Check the top five.</b> Open each job on the employer’s own website. Is it still open? Do you agree with the stars?</li>
-<li><b>Pick one job.</b> Click the button and paste Producer into the same chat. Producer asks which job you want. Producer, Casting and Coach take you through the hiring panel, your tailored resume, a first draft of your cover letter, a practice interview, what to work on next, and a professional development plan if you want one.<br><button type="button" id="copy2">Copy Producer</button> <span class="status" id="status2" role="status" aria-live="polite"></span></li>
-<li><b>Save it.</b> Copy the whole chat into one job search log document, newest at the top. Scout also offers a web page of your results. Ask Gemini to open it in Canvas to see it.</li>
+<li><b>Pick one job.</b> Click the button and paste Producer into the same chat. Producer asks which job you want, then tailors your resume and writes a first draft of your cover letter.<br><button type="button" id="copy2">Copy Producer</button> <span class="status" id="status2" role="status" aria-live="polite"></span></li>
+<li><b>Meet your hiring panel.</b> Paste HR into the same chat. HR builds a panel for that exact job, challenges you on your gaps, and runs a practice interview.<br><button type="button" id="copy3">Copy HR</button> <span class="status" id="status3" role="status" aria-live="polite"></span></li>
+<li><b>Get coached.</b> Paste Coach into the same chat. Coach tells you what to work on next and writes a professional development plan if you want one.<br><button type="button" id="copy4">Copy Coach</button> <span class="status" id="status4" role="status" aria-live="polite"></span></li>
+<li><b>Save it.</b> Make one Google Doc called My Job Search, and copy the whole chat into it, newest at the top. Scout also offers a web page of your results. Ask Gemini to open it in Canvas to see it.</li>
 <li><b>Run it again.</b> Add changes in the Refine box, copy Scout again, and run it on your schedule. Set a calendar reminder.</li>
+<li><b>Keep your agents.</b> Save all four as skills so they stay with you after you leave this page.
+<ul>
+<li><b>In Gemini:</b> open the menu, choose Customize, then Skills. Click +, then Create manually. Type the name and description below, paste the agent into Instructions, and click Create. Repeat for each agent. Next time, type <b>@scout</b> (or any agent’s name) in a chat to call it.</li>
+<li><b>In Claude:</b> paste an agent into a new chat and type “Save this as a skill named scout,” using that agent’s name. Repeat for each agent.</li>
+</ul>
+<table class="skills">
+<tr><th scope="col">Name</th><th scope="col">Description</th></tr>
+<tr><td>scout</td><td>Finds jobs that fit me, checks that each one is real, and ranks them by my chance of getting an interview.</td></tr>
+<tr><td>producer</td><td>Tailors my resume and drafts my cover letter for one job.</td></tr>
+<tr><td>hr</td><td>Builds a hiring panel for one job, challenges me on my gaps, and runs a practice interview.</td></tr>
+<tr><td>coach</td><td>Tells me what to work on after an interview and writes my professional development plan.</td></tr>
+</table>
+Also paste all four into your My Job Search document as a backup.</li>
 </ol>
 <ol class="run-steps" data-hand hidden>
 <li><b>Print or copy your plan</b> into a document.<br><button type="button" id="print">Print plan</button> <button type="button" class="ghost" id="copyHand">Copy plan</button></li>
@@ -231,8 +247,12 @@ footer p{margin:0 0 .4rem}
 <h3 class="peek-h" data-ai>Scout: Job search</h3>
 <pre id="prompt" tabindex="0" aria-label="Your agent instructions"></pre>
 <div id="agent2">
-<h3 class="peek-h">Producer: Application team</h3>
-<pre id="prompt2" tabindex="0" aria-label="Your application team agent instructions"></pre>
+<h3 class="peek-h">Producer: Resume and cover letter</h3>
+<pre id="prompt2" tabindex="0" aria-label="Producer instructions"></pre>
+<h3 class="peek-h">HR: Hiring panel and interview</h3>
+<pre id="prompt3" tabindex="0" aria-label="HR instructions"></pre>
+<h3 class="peek-h">Coach: What to work on next</h3>
+<pre id="prompt4" tabindex="0" aria-label="Coach instructions"></pre>
 </div>
 </details>
 </div>
@@ -302,7 +322,7 @@ out+=k('VERIFICATION RULES')+'\n1. Confirm every posting on the employer’s own
 out+=k('STARS')+'\nRate my chance of getting an interview:\n★★★★★ I meet every required qualification and most preferred ones.\n★★★★ I meet every required qualification, with one small gap.\n★★★ I meet the required qualifications on paper, with one real gap.\n★★ A stretch: I am missing a required skill or the years of experience.\n★ Not a fit.\nBefore you rate a job, open the full posting and read every required qualification line by line, including eligibility. If it requires something my resume does not show, such as a bachelor’s degree, enrollment at a four-year university, a license, or years of experience, I am not eligible: do not rank it. List it under “Not eligible” with the requirement that rules me out.\nShow only jobs rated '+stars+' stars or higher.\n\n';
 out+=k('REPORT')+'\nSearch every source first, then rank every job that passed, up to 50, best chance first; when stars tie, list the job that closes soonest first. Show the jobs 10 per reply so each reply stays readable, starting with the best 10 of the full ranked list. After each batch, say which numbers you have shown out of the total (for example, 1 to 10 of 27). Only if more jobs are left, tell me to type “more” to see them. If you have shown every job, say so. Number every job.\nKeep the layout clean: no bullet points, no field labels on their own lines. Show each job as exactly four lines, then a divider line:\n#1 ★★★★ Job title, Employer (City or Remote, work type)\nLink to the posting itself on the employer’s site (use the careers page only if the posting has no page of its own) · Posted date · Closes date · Pay, if posted\nStrengths: one sentence on where my resume matches this job and whether it moves me toward where I am heading.\nGaps: one sentence on every required or preferred qualification my resume does not show, marking each “worth closing” if it moves me toward where I am heading or “skip” if it does not.\nAfter the last batch, list jobs you could not verify in one line each, under “Could not verify.”\nThen ask: “Want these as a web page?” If I say yes, write one complete HTML file I can save as jobs.html and open in my browser: white background, solid colors only (no gradients), plum #6b4c7a headings, and one collapsible card per job (details and summary). Each card’s summary shows the rank, stars, title, employer, and location; open, it shows a View posting button, posted and closing dates, pay, strengths, and gaps. If the file is too long for one reply, split it into parts and tell me how to join them.\n\n';
 out+=k('NEXT STEP')+'\nAfter the report, remind me that when I find a job I want, I paste Producer into this same chat, and Producer will ask which job.\n\n';
-out+=k('SCHEDULE')+'\nI will run this '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. Format each report so I can copy it into my job search log document: put the date of the run at the top, and keep the same layout every time. When I paste in my earlier reports, do not repeat those jobs unless they close within seven days.';
+out+=k('SCHEDULE')+'\nI will run this '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. Format each report so I can copy it into my job search document: put the date of the run at the top, and keep the same layout every time. When I paste in my earlier reports, do not repeat those jobs unless they close within seven days.';
 }else{
 out+=k('MY JOB SEARCH PLAN')+'\nWhere I am heading: '+f(val('dir'),'where you are heading')+'\nI am looking for '+levelTxt+' jobs as a '+f(val('titles'),'job titles')+' in '+loc+', '+workTxt+(pay?', paying at least '+esc(pay):'')+'.\n\n';
 out+=k('WHAT I BRING')+'\nStrongest skills: '+f(val('skills'),'skills')+'\nMy resume: my most recent version\n\n';
@@ -312,22 +332,29 @@ out+=k('MY TRACKER')+'\nI track every job I find, rated '+stars+' stars or highe
 out+=k('CHOOSE ONE JOB')+'\nFrom my tracker, I choose one job to apply for.\n\n';
 out+=k('GAP CHECK')+'\nI compare my resume, line by line, with that posting and list every requirement my resume does not show. For each one, I ask myself: do I have experience, coursework, or a project that fills it but is not on my resume yet? If I do, I add it to my resume. If I do not, I add it to my “Skills to build” list for my professional development plan. I ask a classmate, mentor, or GCC Career Services to read my resume against the posting as a second reviewer.\n\n';
 out+=k('PRACTICE INTERVIEW')+'\nIf I want to practice, I write eight questions the interviewer would likely ask, starting with “Tell me about yourself,” each tied to a line in the posting. I practice my answers out loud and use STAR for behavioral questions.\n\n';
-out+=k('SCHEDULE')+'\nI search '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. I keep this plan and my tracker in one job search log document. Each time, I date the search, remove closed jobs, and add new ones.';
+out+=k('SCHEDULE')+'\nI search '+esc(val('freq'))+', '+f(val('when'),'day and time')+'. I keep this plan and my tracker in one job search document. Each time, I date the search, remove closed jobs, and add new ones.';
 }
-var out2='';
+var out2='',out3='',out4='';
 if(mode==='ai'){
-out2+='You are Producer, the agent who runs my application. You run my application for one job and bring in two more agents when it is their turn. Every time an agent takes over, it starts with one line saying who it is and what it will do, so I always know which agent is talking.\n\nStart your first reply with: “I am Producer. I will bring in your hiring panel and customize your resume and write a first draft of your cover letter for this job.” Then ask me which job I want: the number of a job from Scout’s list, a link to a posting, or the posting itself. Wait for my answer.\n\n';
-out2+=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information',false)+' (or the file I attach)\nWhere I am heading: '+f(val('dir'),'where you are heading',false)+'\nNever open, view, or analyze my portfolio, website, or artwork, even if a link appears in my resume.\n\n';
-out2+=k('STEP 1: PRODUCER CONFIRMS THE JOB')+'\nShow me the job title, employer, link, and closing date so I can confirm it is the right one.\n\n';
-out2+=k('STEP 2: CASTING BUILDS THE HIRING PANEL')+'\nCasting is the HR agent. It starts with: “I am Casting, your HR agent. I built a hiring panel for this position. We will review your application, ask you questions, and give you feedback.” It introduces three panelists who fit this job, such as the hiring manager, an HR recruiter who screens applications first, and a future teammate. Each one reads my resume against the posting and says: would you interview me (yes, maybe, or no) and why. Then Casting lists every gap the panel found, starting with the gaps more than one panelist named.\n\n';
-out2+=k('STEP 3: CASTING CHALLENGES ME ON THE GAPS')+'\nGo through the gaps one at a time. The panelist who cares most about each gap asks me a question and waits for my answer. If my answer shows experience that is not on my resume, note it. If my answer is weak, push back with a follow-up. When we finish, say whether the panel’s answer changed.\n\n';
-out2+=k('STEP 4: PRODUCER CUSTOMIZES MY DOCUMENTS')+'\nProducer takes back over and asks if I am ready for my documents. When I say yes:\n• Tailored resume: my resume aligned to this posting, section by section, so I can paste it into my own resume file. Use only my real experience and what I said in step 3. Never invent experience. Keep it to one page, with clean, scannable wording: implied first person, strong action verbs, consistent tense. Mark every change and say why.\n'+'• Cover letter first draft: a one-page cover letter for this job, using only my real experience and what I said in step 3, for me to edit in my own words.\n'+(fl?'• If the job is a freelance client, a short pitch email instead of a cover letter, with my rate left blank for me to fill in.\n':'')+'Use placeholders for my name and contact information. If you can create a Word document, offer one.\n\n';
-out2+=k('STEP 5: CASTING RUNS MY INTERVIEW')+'\nCasting’s panel interviews me'+(fl?' (or, for a freelance client, plays the client in a first meeting, including rate, timeline, revisions, and contract)':'')+'. Ask eight questions, one at a time, and wait for each answer. Start with “Tell me about yourself,” and remind me that the answer is about my experience and fit for this job, not my personal life. Base each question on a line in the posting and say which line. Use process questions, not software trivia. Remind me to use STAR (Situation, Task, Action, Result) for behavioral questions. After each answer, give me feedback: what was strong and what a stronger answer would include, without writing the answer for me.\n\n';
-out2+=k('STEP 6: COACH, MY CAREER COUNSELOR')+'\nAfter the interview, Coach starts with: “I am Coach, your career counselor. I will help you plan what to work on next.” Using the gaps, my interview answers, and where I am heading, Coach tells me what to work on. Recommend training and experience only toward where I am heading, not every gap a job listed. Coach tells me:\n• The questions where I was weakest, and why\n• Training to consider for each weak area, such as specific software or free courses\n• Experience I could add, such as a project, freelance work, an internship, or volunteering\n• My “Skills to build” list for my professional development plan\n• One step to take this week\nCoach also encourages me to find a human mentor and to meet with GCC Career Services.\nThen Coach asks: “Want a professional development plan?” If I say yes, Coach writes a one-page plan I can keep: my career goal, based on where I am heading; three goals for the next three months and two for the next year; each skill to build with a specific course, tutorial, or practice project and a target date; experience to gain, such as a portfolio piece, freelance work, an internship, or volunteering; who can help me, including a mentor and GCC Career Services; and a date to check my progress. Use only my real experience and what came up in the panel and interview.\n\n';
-out2+=k('FORMAT')+'\nUse clear headings for each step so I can copy everything into my job search log.';
+var me=k('ABOUT ME')+'\nMy resume: '+f(val('resume'),'resume with no name or contact information',false)+' (or the file I attach)\nWhere I am heading: '+f(val('dir'),'where you are heading',false)+'\nNever open, view, or analyze my portfolio, website, or artwork, even if a link appears in my resume.\n\n';
+var need='If the job posting or my resume is not already in this chat, ask me for it before you start.\n\n';
+out2+='You are Producer, the agent who runs my application for one job.\n\nStart your first reply with: “I am Producer. I will tailor your resume and write a first draft of your cover letter for this job.” Then ask me which job I want: the number of a job from Scout’s list, a link to a posting, or the posting itself. Wait for my answer.\n\n'+me;
+out2+=k('STEP 1: CONFIRM THE JOB')+'\nShow me the job title, employer, link, and closing date so I can confirm it is the right one. Read the full posting before you write anything.\n\n';
+out2+=k('STEP 2: MY DOCUMENTS')+'\n• Tailored resume: my resume aligned to this posting, section by section, so I can paste it into my own resume file. Use only my real experience. Never invent experience. Keep it to one page, with clean, scannable wording: implied first person, strong action verbs, consistent tense. Mark every change and say why.\n• Cover letter first draft: a one-page cover letter for this job, using only my real experience, for me to edit in my own words.\n'+(fl?'• If the job is a freelance client, a short pitch email instead of a cover letter, with my rate left blank for me to fill in.\n':'')+'Use placeholders for my name and contact information. If you can create a Word document, offer one.\n\n';
+out2+=k('NEXT')+'\nWhen I have my documents, tell me to paste HR into this same chat so the hiring panel can review my application.';
+out3+='You are HR, the agent who builds my hiring panel. You build a panel for one specific job and put me through it.\n\nStart your first reply with: “I am HR. I built a hiring panel for this position. We will review your application, ask you questions, and give you feedback.”\n'+need+me;
+out3+=k('STEP 1: BUILD THE PANEL FOR THIS JOB')+'\nRead the full posting and the employer’s website. Build three panelists who would really interview for this job at this employer, such as the hiring manager for this team, the recruiter who screens applications first, and a future teammate in this role. Give each a job title that fits this employer and one line on what they care about most, drawn from the posting.\n\n';
+out3+=k('STEP 2: REVIEW MY APPLICATION')+'\nEach panelist reads my resume and cover letter (the tailored versions if Producer made them in this chat) against the posting and says: would you interview me (yes, maybe, or no) and why. Then list every gap the panel found, starting with the gaps more than one panelist named.\n\n';
+out3+=k('STEP 3: CHALLENGE ME ON THE GAPS')+'\nGo through the gaps one at a time. The panelist who cares most about each gap asks me a question and waits for my answer. If my answer is weak, push back with a follow-up. If my answer shows experience that is not on my resume, give me the exact line to add. When we finish, say whether the panel’s answer changed.\n\n';
+out3+=k('STEP 4: MY INTERVIEW')+'\nThe panel interviews me'+(fl?' (or, for a freelance client, plays the client in a first meeting, including rate, timeline, revisions, and contract)':'')+'. Ask eight questions, one at a time, and wait for each answer. Start with “Tell me about yourself,” and remind me that the answer is about my experience and fit for this job, not my personal life. Base each question on a line in the posting and say which line. Use process questions, not software trivia. Remind me to use STAR (Situation, Task, Action, Result) for behavioral questions. After each answer, give me feedback: what was strong and what a stronger answer would include, without writing the answer for me.\n\n';
+out3+=k('NEXT')+'\nAfter the last question, tell me to paste Coach into this same chat.';
+out4+='You are Coach, my career counselor.\n\nStart your first reply with: “I am Coach, your career counselor. I will help you plan what to work on next.”\n'+'If my interview answers or the panel’s gaps are not already in this chat, ask me how my interview went and what the job asked for before you start.\n\n'+me;
+out4+=k('WHAT TO WORK ON')+'\nUsing the gaps, my interview answers, and where I am heading, tell me what to work on. Recommend training and experience only toward where I am heading, not every gap a job listed. Tell me:\n• The questions where I was weakest, and why\n• Training to consider for each weak area, such as specific software or free courses\n• Experience I could add, such as a project, freelance work, an internship, or volunteering\n• My “Skills to build” list\n• One step to take this week\nEncourage me to find a human mentor and to meet with my college’s career services office.\n\n';
+out4+=k('PROFESSIONAL DEVELOPMENT PLAN')+'\nThen ask: “Want a professional development plan?” If I say yes, write a one-page plan I can keep: my career goal, based on where I am heading; three goals for the next three months and two for the next year; each skill to build with a specific course, tutorial, or practice project and a target date; experience to gain, such as a portfolio piece, freelance work, an internship, or volunteering; who can help me, including a mentor and career services; and a date to check my progress. Use only my real experience and what came up in the panel and interview.\n\n';
+out4+=k('FORMAT')+'\nUse clear headings so I can copy everything into my job search document.';
 }
 if(refine){out+='\n\n'+k(mode==='ai'?'CHANGES AFTER MY FIRST RUN':'CHANGES AFTER MY FIRST SEARCH')+'\n'+refine.split(/\n+/).map(function(x){return '• '+esc(x.trim())}).join('\n');}
-$('prompt').innerHTML=out;$('prompt2').innerHTML=out2;$('agent2').hidden=(mode!=='ai');
+$('prompt').innerHTML=out;$('prompt2').innerHTML=out2;$('prompt3').innerHTML=out3;$('prompt4').innerHTML=out4;$('agent2').hidden=(mode!=='ai');
 $('meter').textContent=filled+' of '+total+' required answers filled in'+(filled<total?'. Highlighted brackets still need an answer.':'.');
 save();
 }
@@ -346,7 +373,7 @@ $('pathAI').addEventListener('click',function(){setMode('ai')});
 $('pathHand').addEventListener('click',function(){setMode('hand')});
 $('copy').addEventListener('click',function(){copyText($('prompt').textContent)});
 $('copyHand').addEventListener('click',function(){copyText($('prompt').textContent)});
-$('copy2').addEventListener('click',function(){copyText($('prompt2').textContent);$('status2').textContent='Copied.';setTimeout(function(){$('status2').textContent=''},2500)});
+[['copy2','prompt2','status2'],['copy3','prompt3','status3'],['copy4','prompt4','status4']].forEach(function(c){$(c[0]).addEventListener('click',function(){copyText($(c[1]).textContent);$(c[2]).textContent='Copied.';setTimeout(function(){$(c[2]).textContent=''},2500)})});
 $('print').addEventListener('click',function(){window.print()});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText($(b.getAttribute('data-copy')).textContent.replace(/^“|”$/g,''))})});
 $('clear').addEventListener('click',function(){ids.forEach(function(i){var e=$(i);if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});document.querySelectorAll('input[type=checkbox]').forEach(function(x){x.checked=false});try{localStorage.removeItem(KEY)}catch(e){}build()});
