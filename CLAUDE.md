@@ -54,10 +54,10 @@ Read the CV (`~/Documents/Claude/JobSearch/cv.html`, private, never in the repo)
 
 | Project | Label |
 |---|---|
-| Render | Pilot (in phases), starting with resume alignment; full tool once the district turns on student Gemini. No AI service behind it, no names collected |
+| Render | Pilot in phases: the job search agent builder is live as AVC 248 extra credit; the full agent sequence (Scout, Producer, HR, Coach, Mentor) pilots in spring. No AI service, no names collected. The first version (dashboard) was a prototype, never used in a class |
 | CopaMigo | Pilot, in the DMA Discord. Claude API. 24+ service areas, 100+ verified links |
-| Dial Your Course v1 | Pilot in DMA; three faculty testing (14 Nov 2026) |
-| Dial Your Course v2 | In development, three faculty testing (model-assisted review, designed to run in the instructor’s own Gemini account) |
+| Dial Your Course v1 | Pilot in the Digital Media Arts department and the campus AI community of practice. Never “three faculty testing” |
+| Dial Your Course v2 | In development: the authentic assessment generator (flags graded work a model could complete, drafts an authentic replacement the instructor approves; runs in the instructor’s own AI account). Lead with it everywhere |
 | Syllabus Checker | In use in Art and Humanities |
 | AI Opportunity Pipeline | Built, not yet launched; off résumés unless the job is about intake |
 | Student Journey Barriers Study | In progress, phase one complete, no published findings |
