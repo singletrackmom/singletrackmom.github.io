@@ -1,6 +1,9 @@
 /* Written by the weekly check. Unfinished jobs from last week go here and show first in This Week.
    Each item: text (what to do), help (page link), key (optional message pop-out), fill (optional venue name). */
-window.BB_CARRY={updated:"2026-11-29",items:[
-{text:"Monday at 1 pm: video meeting with the new inquiry from 24 November, in your Gmail (the Calendly email). Take 15 minutes before it to read their notes and open your packages page. Use “Couple Meetings” on the Clients tab.",help:"clients.html",key:"",fill:""},
-{text:"Order the wedding album that couple is waiting on. You emailed them on 22 November about the cover. Order it as soon as they say yes. No answer by Wednesday? Send one short nudge.",help:"clients.html",key:"",fill:""}
+window.BB_CARRY={updated:"2026-12-06",items:[
+{text:"New inquiry: Friday 11 December at 5:30 pm, an in-person meeting at Mountain Toad Brewery in Golden. It’s the new inquiry from 6 December, in your Gmail (the Calendly email): a February 2027 wedding at Mount Vernon Canyon Club. That’s soon, so on Thursday, write up the contract in ShootProof with the date and venue filled in. Bring your Mount Vernon photos and an album. Use “Couple Meetings” on the Clients tab.",help:"clients.html",key:"",fill:""},
+{text:"Monday: answer the album couple. They said yes to the cover on 4 December and asked if the album color is walnut. Tell them the color, or send a photo of walnut. Order the album as soon as they say yes.",help:"clients.html",key:"",fill:""},
+{text:"Monday: renew your WPJA membership. It ended 9 November, and WPJA sent a reminder on 3 December. You need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link).",help:"calendar.html",key:"",fill:""},
+{text:"Monday: send your reply to Jessica at Yeti or Knot Events. It’s still in your Gmail Drafts, in her “Recommended Vendor List” thread. Pick the perk in the brackets, delete the other, and send.",help:"index.html",key:"yeti",fill:""},
+{text:"Send the 16 notes still in your Gmail Drafts, a few a day. Monday: Mag Events and Evergreen Lake House. Tuesday: Headwaters Center, Mount Vernon and The Vista. Wednesday: Flora Moon, Paige Lane and Exquisite. Thursday: Harper Bond, Quality Mobile Sound, Denver Botanic Gardens and Blackstone. Friday: Dronespire, Blue Spruce and the two second shooter notes.",help:"index.html",key:"drafts",fill:""}
 ]};

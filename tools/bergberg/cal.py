@@ -2,10 +2,10 @@ import re
 import json,datetime,html as H
 # Each week: venue (text, script key, venue name), planner (name, key), instagram, blog, also [(text, key or None, fill)]
 W=[
- (("Headwaters Center: brochures and a hello (in your Gmail Drafts)","drafts","Headwaters Center"),("Flora Moon Events","drafts"),"Catch-up weddings: an Instagram collab post each day, with every vendor (see each day)","",[("Send the Gmail drafts",'drafts',""),("Reply to Yeti or Knot with a perk","yeti",""),("Monthly check (1 Dec)",None,"")]),
- (("Evergreen Lake House: brochures and the spring showcase","drafts","Evergreen Lake House"),("Harper Bond Events","drafts"),"Snowy portraits from past winter weddings","",[("Blackstone Country Club: ask to be on their list","drafts",""),("Post “2027 dates are open” on your home page, Instagram, Facebook and your Google profile. Engagement season starts now.",None,"")]),
- (("Baldoria on the Water: ask for a meeting with your album","venue_meeting","Baldoria on the Water"),("Mag Events","drafts"),"A Headwaters Center wedding (collab: Mag Events)","",[("Optional: Table Mountain Meetings & Events (new)","venue_new","Table Mountain Meetings & Events")]),
- (("Holiday thank-you note to your top venues","holiday",""),("Exquisite Events & Productions","drafts"),"Favorite moments of 2026","",[("Holiday thank-you notes to planners too","holiday","")]),
+ (("Headwaters Center: brochures and a hello (in your Gmail Drafts)","drafts","Headwaters Center"),("Flora Moon Events","drafts"),"Nothing new this week. The catch-up wedding posts start 14 December.","",[("Monthly check (1 Dec)",None,"")]),
+ (("Evergreen Lake House: brochures and the spring showcase","drafts","Evergreen Lake House"),("Harper Bond Events","drafts"),"Snowy portraits from past winter weddings","",[("Post “2027 dates are open” on your home page, Instagram, Facebook and your Google profile. Engagement season starts now.",None,"")]),
+ (("Baldoria on the Water: ask for a meeting with your album","venue_meeting","Baldoria on the Water"),("Mag Events","drafts"),"A Headwaters Center wedding (collab: Mag Events)","",[]),
+ (("Holiday thank-you note to your top venues","holiday",""),("Exquisite Events & Productions","drafts"),"Favorite moments of 2026","",[("Holiday thank-you notes to planners too","holiday",""),("Optional: Table Mountain Meetings & Events (new)","venue_new","Table Mountain Meetings & Events")]),
  (("The Vista at Applewood: ask when the tastings are, and offer to bring your marketing kit and set out your canvas","applewood_tasting","The Vista at Applewood"),("Paige Lane Designs","drafts"),"Planning tip: how much time you need for photos","",[("Monthly check (1 Jan)",None,"")]),
  (("Mount Vernon Canyon Club: ask when the tastings are, and offer to bring your marketing kit","mv_tasting","Mount Vernon Canyon Club"),("Islagant Co. Events & Design","planner_note"),"A Boettcher Mansion wedding (collab: Harper Bond Events)","Evergreen Lake House Wedding Guide (on your venue page)",[("Ask Baldoria for its next open house","show_ask",""),("Golden Wedding Show: if Yeti or Knot hasn’t answered, follow up on how you can help with the 2027 show","yeti","")]),
  (("The Golden Hotel: “It’s Been a While” email and your Golden Hotel post","venue_while","The Golden Hotel"),("Yeti or Knot Events","planner_collab"),"Best photo spots at Evergreen Lake House, all seasons","",[("Apply for The Wedding Gathering, Denver, 28 Feb","show_ask",""),("Optional: Mighty Argo (new)","venue_new","Mighty Argo")]),
@@ -32,7 +32,7 @@ W=[
 W.insert(0,(("Catch-up week: work down the Catch-Up List on the Start page","drafts",""),("Send the planner drafts to Flora Moon Events, Paige Lane Designs and Exquisite Events & Productions","drafts"),"Nothing new. Delete and repost the Baldoria post if you haven’t yet.","",[]))
 W[0][4].insert(0,("Monday: Facebook: Post the holiday minis in Golden Colorado Neighbors and Friends today. The group only allows business posts on Mondays, so this is the only chance before Saturday. Copy the post under “See the message,” add your booking page link, and post it with two or three of your best family photos, winter or holiday ones if you have them (Instagram tab, Holiday Minis)","fb_holiday",""))
 W[0][4].insert(0,("Monday: Booking page: Before the Facebook post, make a booking page in Google Calendar, signed in to your Berg Berg Gmail: 20 minutes, Saturday 5 December only, four start times (2:30, 3:00, 3:30 and 4:00), one family per time. Send each family a $250 invoice in ShootProof when they book, due before Saturday (Instagram tab, Holiday Minis)",None,""))
-W[1][4].insert(0,("Monday: Holiday minis: Send each mini family five or six edited favorites today, so they have time to order cards. Then ask each family for a Google review (Instagram tab, Holiday Minis)",None,""))
+W[1][4].insert(0,("Monday: Holiday minis: If you shot holiday minis on Saturday, send each family five or six edited favorites today, so they have time to order cards. Then ask each family for a Google review (Instagram tab, Holiday Minis)",None,""))
 W[0][4].insert(0,("Thursday: Couples: Send vendor picks to every couple you’ve booked. For couples with no planner, recommend Yeti or Knot Events and tell them about your partnership and her perk (Clients tab, After They Book)",None,""))
 W[0][4].insert(0,("Monday: Planner: Send your reply to Jessica at Yeti or Knot Events before you write to any couples. It’s in your Gmail Drafts, in her “Recommended Vendor List” thread. Pick the perk in the brackets (an extra hour or a parent album), delete the other, and send","drafts",""))
 W[0][4].insert(0,("Monday: renew your WPJA membership first. It expired 9 November, and you need it to keep your top 10 in Colorado (Calendar tab, WPJA Contests, has the link)",None,""))
@@ -54,10 +54,10 @@ WEB=[
 ]+[[OLD,LONG,OLD,LONG,OLD] for _ in range(6)]+[
  ["Run the Squarespace SEO checker. If posts still need alt text or more words, keep going. If not, the website hour is done."]]
 # Catch-up weddings: one a day, oldest first, blog post plus Instagram collab (Michelle, 29 Nov 2026)
-CATCH=[(1,"Monday","Douglas County Courthouse, 12 Dec 2025"),(1,"Tuesday","Boettcher Mansion, 8 Aug 2026"),(1,"Wednesday","Evergreen Lake House, 29 Aug 2026"),(1,"Thursday","Boettcher Mansion, 17 Sept 2026"),(1,"Friday","Boettcher Mansion, 26 Sept 2026"),(2,"Monday","Evergreen Lake House, 31 Oct 2026")]
+CATCH=[(2,"Monday","Douglas County Courthouse, 12 Dec 2025"),(2,"Tuesday","Boettcher Mansion, 8 Aug 2026"),(2,"Wednesday","Evergreen Lake House, 29 Aug 2026"),(2,"Thursday","Boettcher Mansion, 17 Sept 2026"),(2,"Friday","Boettcher Mansion, 26 Sept 2026"),(3,"Monday","Evergreen Lake House, 31 Oct 2026")]
 for wi,day,wed in CATCH:
     W[wi][4].append((f"{day}: Catch-up wedding, {wed}: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",None,""))
-for wi,t in [(1,"Venue planners: Arrowhead Golf Club. Send the wedding team your gallery, ask about their photographer list, and ask Jessica for an intro (Planners tab, Venue Planner Partnerships)"),(2,"Venue planners: two Headwaters Center coordinators from their preferred list, with your Headwaters posts (Planners tab)"),(3,"Venue planners: the Evergreen Lake House planners and Serendipity, with your Lake House posts (Planners tab)"),(4,"Venue planners: ask Baldoria on the Water’s coordinators for a meeting with your album (Planners tab)"),(5,"Venue planners: the next two Headwaters Center coordinators (Planners tab)")]:
+for wi,t in [(2,"Venue planners: Arrowhead Golf Club. Send the wedding team your gallery, ask about their photographer list, and ask Jessica for an intro (Planners tab, Venue Planner Partnerships)"),(3,"Venue planners: two Headwaters Center coordinators from their preferred list, with your Headwaters posts (Planners tab)"),(4,"Venue planners: the Evergreen Lake House planners and Serendipity, with your Lake House posts (Planners tab)"),(5,"Venue planners: ask Baldoria on the Water’s coordinators for a meeting with your album (Planners tab)"),(6,"Venue planners: the next two Headwaters Center coordinators (Planners tab)")]:
     W[wi][4].append((t,None,""))
 for w in W:
     if w[3].startswith("Evergreen Lake House Wedding Guide"):
@@ -113,6 +113,8 @@ WEBPLAIN={
  "Run the Squarespace SEO checker. If posts still need alt text or more words, keep going. If not, the website hour is done.":
    "Run Squarespace’s SEO checklist (“Where to Click in Squarespace”). If posts still need photo descriptions or more words, keep going with steps 3 and 6 of the website prompt. If not, the website work is done",
 }
+# 6 Dec 2026 check: no website jobs done in the week of 30 Nov, so the list starts again on 7 Dec
+WEB=[WEB[0]]+WEB
 WEB=[[WEBPLAIN.get(t,t) for t in wk] for wk in WEB]
 def plain_also(t):
     m=re.match(r"^Monthly check \((.*)\)$",t)
