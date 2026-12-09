@@ -16,3 +16,4 @@ Free photos from Unsplash (Unsplash License), added 30 Oct 2026.
 - lms-adoption.jpg: https://images.unsplash.com/photo-1704440305758-4adae3af55ed
 - ridgeline.jpg: https://images.unsplash.com/photo-1586071921485-4c493567232c
 - cybersecurity.jpg (and cybersecurity/course-hero.jpg, cybersecurity/og.png): https://unsplash.com/photos/64YrPKiguAE (Unsplash License, added 25 Nov 2026)
+- gemini-adoption.jpg (and adoption/gemini-adoption/og.png): https://www.pexels.com/photo/students-studying-on-laptop-outdoors-together-7972949/ by George Pak (Pexels License, added 8 Dec 2026)
