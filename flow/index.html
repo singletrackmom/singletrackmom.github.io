@@ -11,78 +11,300 @@
 <meta name="theme-color" content="#7a5080">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Find Your Flow</title>
-<script>
-(function(){
-  // Each edition shows on its date and stays until the next date arrives.
-  // To add a new letter: append [YYYY-MM-DD, file] in date order, and update the noscript + manual link below to the newest.
-  var sched=[
-    ["2026-06-26","vol-13.html"],
-    ["2026-06-27","vol-14.html"],
-    ["2026-06-28","vol-15.html"],
-    ["2026-06-29","vol-16.html"],
-    ["2026-06-30","vol-17.html"],
-    ["2026-07-01","vol-18.html"],
-    ["2026-07-02","vol-19.html"],
-    ["2026-07-03","vol-20.html"],
-    ["2026-07-04","vol-21.html"],
-    ["2026-07-05","vol-23.html"],
-    ["2026-07-06","vol-24.html"],
-    ["2026-07-07","vol-25.html"],
-    ["2026-07-09","vol-26.html"],
-    ["2026-07-10","vol-27.html"],
-    ["2026-10-17","vol-28.html"],
-    ["2026-10-26","vol-30.html"],
-    ["2026-11-02","vol-31.html"],
-    ["2026-11-09","vol-32.html"],
-    ["2026-11-16","vol-33.html"],
-    ["2026-11-23","vol-34.html"],
-    ["2026-11-30","vol-35.html"],
-    ["2026-12-07","vol-36.html"],
-    ["2026-12-08","vol-37.html"]
-  ];
-  var n=new Date();
-  var t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
-  var pick=sched[0][1];
-  for(var i=0;i<sched.length;i++){ if(sched[i][0]<=t){ pick=sched[i][1]; } }
-  window.location.replace(pick);
-})();
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=vol-37.html"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#ece3da;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#635862;}
-.c{max-width:430px;margin:0 auto;padding:64px 24px;text-align:center;}
-.c a{color:#5b3a5b;font-weight:600;}
+  :root{--plum:#5b3a5b;--sage:#5f7257;--sage-dark:#3c5a37;--gold-text:#75592c;
+    --cream:#faf6f1;--ink:#3f3340;--muted:#6b5f66;--line:#efe5ec;
+    --serif:'Lora',serif;--sans:'DM Sans','Helvetica Neue',Arial,sans-serif;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#ece3da;font-family:var(--sans);color:var(--ink);line-height:1.5;}
+  .wrap{max-width:430px;margin:0 auto;background:var(--cream);padding-bottom:4px;}
+  .hero{background:var(--plum);padding:26px 22px 22px;color:#fff;}
+  .hero .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#e8c274;margin:0 0 7px;font-weight:600;}
+  .hero h1{color:#fff;font-family:var(--serif);font-weight:600;font-size:26px;margin:0;line-height:1.25;}
+  .hero .tag{font-size:13px;color:#efe2ea;margin:9px 0 0;}
 
-.toolfoot{max-width:1000px;margin:2.5rem auto 0;padding:1.2rem 1.5rem 2.4rem;border-top:1px solid #d9c9e0;font-family:'DM Sans',system-ui,sans-serif;font-size:0.85rem;color:#6d635f;line-height:1.7;text-align:left}
-.toolfoot a{color:#6d635f;text-decoration:none}
-.toolfoot a:hover{color:#7a5080}
-.toolfoot .sep{color:#6d635f;padding:0 0.4rem}
-a:link{color:var(--plum,#7a5080)}/*prose-link-fix*/
-</style>
-<style id="a11y-base">
-/* Accessibility baseline, added in the WCAG 2.1 AA pass */
-.skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#fff;color:#26221f;
-  border:2px solid #7a5080;border-radius:0 0 6px 0;padding:.6rem 1rem;font:600 .95rem/1.2 'DM Sans',system-ui,sans-serif;text-decoration:none}
-.skip-link:focus{left:0}
-:focus-visible{outline:3px solid #7a5080 !important;outline-offset:2px !important;border-radius:2px}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
-    transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 16px 0;}
+  .tile{display:block;background:#fff;border:1px solid var(--line);border-top:4px solid var(--sage);border-radius:12px;padding:12px 10px;text-decoration:none;color:var(--ink);}
+  .tile b{display:block;font-family:var(--serif);font-size:15px;color:var(--plum);margin:0 0 3px;}
+  .tile span{display:block;font-size:11.5px;line-height:1.35;color:var(--muted);}
+  .tile:hover{border-top-color:var(--plum);}
+
+  h2{font-family:var(--serif);font-size:20px;color:var(--plum);margin:30px 22px 4px;scroll-margin-top:12px;}
+  h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-dark);font-weight:700;margin:18px 22px 6px;}
+  .lede{font-size:13px;color:var(--ink);margin:0 22px 8px;line-height:1.55;}
+  .note{font-size:12px;color:var(--muted);margin:6px 22px 0;line-height:1.5;}
+
+  .jobs-links{margin:8px 16px 0;}
+  .jl{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:8px;text-decoration:none;color:var(--ink);}
+  .jl b{display:block;font-size:14.5px;color:#26221f;}
+  .jl span{font-size:12.3px;color:var(--muted);}
+  .jl::after{content:' \203A';}
+
+  table.t{width:calc(100% - 32px);margin:4px 16px 0;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12.3px;}
+  table.t th,table.t td{text-align:left;padding:9px 11px;border-top:1px solid var(--line);vertical-align:top;line-height:1.45;}
+  table.t thead th{background:#efe7ed;color:var(--plum);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;border-top:0;}
+  table.t tbody th{font-weight:600;color:var(--ink);}
+
+  .school{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 16px 8px;overflow:hidden;}
+  .school>summary{list-style:none;cursor:pointer;padding:12px 38px 12px 15px;position:relative;}
+  .school>summary::-webkit-details-marker{display:none;}
+  .school>summary::after{content:'\203A';position:absolute;right:15px;top:12px;font-size:20px;line-height:1;color:var(--sage);transform:rotate(90deg);}
+  .school[open]>summary::after{transform:rotate(-90deg);}
+  .school .nm{display:block;font-size:14.5px;font-weight:600;color:#26221f;}
+  .school .sm{display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+  .school ul{margin:0;padding:0 15px 4px 2.1em;}
+  .school li{font-size:12.6px;line-height:1.5;margin:0 0 7px;padding-left:.15em;}
+  .school .go{display:inline-block;margin:4px 15px 14px;font-size:12.5px;font-weight:600;color:#fff;background:var(--sage);text-decoration:none;padding:8px 13px;border-radius:9px;}
+
+  ul.plain{margin:0 22px;padding-left:1.1em;}
+  ul.plain li{font-size:13px;line-height:1.55;margin:0 0 9px;padding-left:.15em;}
+  ul.plain a,.lede a,.note a,table.t a{color:var(--sage-dark);font-weight:600;}
+
+  .dates{margin:4px 16px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 0;}
+  .dates p{display:grid;grid-template-columns:92px 1fr;gap:10px;margin:0;padding:9px 14px;border-top:1px solid var(--line);font-size:12.6px;line-height:1.45;}
+  .dates p:first-child{border-top:0;}
+  .dates .d{font-weight:700;color:var(--plum);}
+  .dates a{color:var(--sage-dark);font-weight:600;}
+
+  .toolfoot{border-top:1px solid var(--line);margin:30px 22px 0;padding:14px 0 26px;}
+  .toolfoot a{font-size:12.5px;font-weight:600;color:var(--plum);}
+  .copyline{font-size:.78rem;color:var(--muted);margin:.7rem 0 0;}
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#fff;color:#26221f;border:2px solid #7a5080;padding:.6rem 1rem;font:600 .95rem/1.2 'DM Sans',system-ui,sans-serif;text-decoration:none}
+  .skip-link:focus{left:0}
+  :focus-visible{outline:3px solid #7a5080 !important;outline-offset:2px !important;border-radius:2px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="/assets/tool.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <main id="main">
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Find Your Flow</h1>
-<div class="c">
-  <p>Opening today&rsquo;s letter&hellip;</p>
-  <p><a href="vol-37.html">Tap here</a> if it does not open on its own.</p>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Find Your Flow</p>
+    <h1>Your path into imaging</h1>
+    <p class="tag">Jobs, schools, dates and shadowing, all in one place.</p>
+  </div>
+
+  <nav class="tiles" aria-label="Sections">
+    <a class="tile" href="#jobs"><b>Jobs</b><span>Work now and after the MA</span></a>
+    <a class="tile" href="#sonography"><b>Sonography</b><span>Ultrasound programs</span></a>
+    <a class="tile" href="#radiography"><b>Radiography</b><span>X-ray programs</span></a>
+  </nav>
+
+  <h2 id="jobs">Jobs</h2>
+  <div class="jobs-links">
+    <a class="jl" href="jobs.html"><b>Jobs you can get now</b><span>Hospital and clinic front desk, spa, fitness and coffee. Updated every week.</span></a>
+    <a class="jl" href="medical-assistant.html"><b>MA, sonography and radiology jobs</b><span>What opens up with the MA certificate, and what imaging pays.</span></a>
+  </div>
+  <p class="note">A paid MA job counts toward imaging applications. Red Rocks radiography gives points for six or more months of paid, direct patient care, so an MA job by summer 2027 counts for the January 2028 windows.</p>
+
+  <h2 id="classes">Classes you still need</h2>
+  <p class="lede">English, communications and psychology are done. Algebra and A&amp;P come first for both paths, so you don’t have to choose until fall 2027.</p>
+  <table class="t">
+    <thead><tr><th scope="col">Class</th><th scope="col">Sonography</th><th scope="col">Radiography</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">College Algebra (MAT 1340)</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">A&amp;P I and II (BIO 2101, 2102)</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Medical terminology</th><td>If not on your transcript</td><td>If not on your transcript</td></tr>
+      <tr><th scope="row">Physics (PHY 1105)</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">Intro course</th><td>DMS 1001 and RTE 2055</td><td>RTE 1001</td></tr>
+      <tr><th scope="row">Associate degree first</th><td>Yes, at Red Rocks and UCHealth</td><td>No, the program is the degree</td></tr>
+      <tr><th scope="row">Classes left</th><td><b>6 plus a degree</b></td><td><b>4</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Check your transcript for HPR 1038, 1039 or 1040. If medical terminology isn’t there, add one class to each path. Ask an advisor whether your MA classes count toward an associate degree.</p>
+
+  <h2 id="sonography">Sonography</h2>
+  <p class="lede">Ultrasound, no radiation. You move the probe to find the picture, one patient at a time. Every school below picks students by score or by a waitlist.</p>
+
+  <details class="school">
+    <summary><span class="nm">Red Rocks Community College, Arvada</span><span class="sm">Bachelor’s · 9 to 10 seats · apply January 5 to February 28</span></summary>
+    <ul>
+      <li>Classes: DMS 1001, RTE 2055, medical terminology, College Algebra, A&amp;P I and II, English, communications and physics. All of them must be finished when you apply.</li>
+      <li>You also need an associate degree, or 60 college credits. It can still be in progress when you apply.</li>
+      <li>You send a resume, two letters dated in the last two years, a 2 to 3 page essay and shadowing forms.</li>
+      <li>Scored in this order: essay, letters, prerequisite GPA, DMS 1001 grade, paid patient care, shadowing and lab volunteering, allied health degree, community service, languages.</li>
+      <li>Shadowing earns 1 point for every 4 hours, up to 40 hours. The page says shadowing becomes mandatory in 2027.</li>
+      <li>Top scorers get a 4-hour interview, and the interview alone decides. About 40 to 50 percent of those interviewed get a spot.</li>
+      <li>21 months, starting in the fall. About $23,500.</li>
+      <li>Info sessions: January 28 and May 11, 2027, 5 to 6 pm, Arvada campus, Room 8320. No RSVP.</li>
+    </ul>
+    <a class="go" href="https://www.rrcc.edu/academic-programs/diagnostic-medical-sonography" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">UCHealth University of Colorado Hospital</span><span class="sm">Certificate · 12 seats in 2027 · due January 15</span></summary>
+    <ul>
+      <li>Classes: College Algebra, physics, A&amp;P I and II, plus a finished associate degree. The MA certificate alone does not count.</li>
+      <li>40 to 60 people apply. There is a test and an interview.</li>
+      <li>13 months, starting in August. $20,000. Accredited, with 100 percent pass rates in recent posted years.</li>
+      <li>A webinar for future students is on the program page.</li>
+    </ul>
+    <a class="go" href="https://www.uchealth.org/DMSprogram" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">AdventHealth University, Greenwood Village</span><span class="sm">Associate · 10 seats · due January 3</span></summary>
+    <ul>
+      <li>Classes: College Algebra, physics with lab, A&amp;P I and II.</li>
+      <li>An essay, letters and an interview. Students with 12 or more credits at AdventHealth get preference.</li>
+      <li>2 years, starting in summer. About $40,000 at $590 a credit. Accredited, with 100 percent pass rates from 2022 to 2024.</li>
+      <li>Open houses are posted on the program page.</li>
+    </ul>
+    <a class="go" href="https://www.ahu.edu/denver/sonography" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">Concorde Career College, Aurora</span><span class="sm">Private associate · two tests, then a waitlist</span></summary>
+    <ul>
+      <li>No prerequisite classes. You take the Wonderlic and HESI A2 tests, then join a waitlist.</li>
+      <li>About 20 months.</li>
+      <li>Accreditation and pass rates are not posted. Ask to see CAAHEP accreditation before signing anything.</li>
+      <li>Cost is not posted. Similar private programs run about $50,000 to $65,000.</li>
+    </ul>
+    <a class="go" href="https://go.concorde.edu/aurora/programs/diagnostic-medical-sonography/" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">Pima Medical Institute, Denver</span><span class="sm">Private associate · ask about a waitlist</span></summary>
+    <ul>
+      <li>Pima offers a sonography associate degree at its Denver campus.</li>
+      <li>Its entrance tests, waitlist, accreditation and cost are not posted for Denver. Call and ask before you count on it.</li>
+    </ul>
+    <a class="go" href="https://pmi.edu/" target="_blank" rel="noopener">See the school &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">GateWay Community College, Phoenix</span><span class="sm">Associate · 7+ year waitlist</span></summary>
+    <ul>
+      <li>Classes: College Algebra, physics and A&amp;P I and II (BIO 201 and 202), all finished before you join the list. Then the HESI A2 test, with at least 70 percent on anatomy and physiology, and a 3.0 GPA in the prerequisites.</li>
+      <li>The program director says 217 people are on the waitlist, a minimum 7-year wait.</li>
+      <li>21 months once you are in. Accredited, with 83 to 89 percent pass rates.</li>
+      <li>$0 to about $3,000 with the family tuition waiver.</li>
+    </ul>
+    <a class="go" href="https://www.gatewaycc.edu/enroll/diagnostic-medical-sonography-get-started-today" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <h2 id="radiography">Radiography</h2>
+  <p class="lede">X-ray. Shorter exams and more patients a day than sonography, with bigger classes. Fewer classes to get in, and no degree needed first.</p>
+
+  <details class="school">
+    <summary><span class="nm">Red Rocks Community College, Arvada</span><span class="sm">Associate · apply December 15 to January 31</span></summary>
+    <ul>
+      <li>Classes: RTE 1001, medical terminology, English, College Algebra, A&amp;P I and II, and psychology or sociology. They can be in progress when you apply but must be finished by May.</li>
+      <li>Scored out of 100: prerequisite GPA 50, two letters 20, personal statement 10, paid healthcare work 10, shadowing 10.</li>
+      <li>The 10 healthcare points are for six or more months of paid, direct patient care. Letters from healthcare supervisors score higher.</li>
+      <li>Shadowing is 1 point per hour with an X-ray tech, up to 10.</li>
+      <li>Top scorers interview, and the interview alone decides.</li>
+      <li>Five semesters, 79 credits, starting each fall. About $15,600. Clinicals are unpaid and can be up to 100 miles away.</li>
+      <li>Info sessions on Zoom: January 12 and May 4, 2027, 5 to 6 pm. No RSVP.</li>
+    </ul>
+    <a class="go" href="https://www.rrcc.edu/radiologic-technology" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">Community College of Denver</span><span class="sm">Associate · 35 to 38 seats · apply December 1 to February 15</span></summary>
+    <ul>
+      <li>Classes: English, College Algebra (MAT 1240 or 1340), psychology, A&amp;P I and II and RTE 1001. Medical terminology is strongly recommended.</li>
+      <li>You must go to an info session and list the date you went.</li>
+      <li>Scored: GPA 20, patient care or customer service 15, two references 10, essay 10, shadowing 5 (6 hours minimum), plus 5 for RTE 1001 at CCD with a B. Then up to 35 for the interview.</li>
+      <li>22 months full time, or a 27-month evening option. About $18,000. Moving to the Auraria campus in January 2027.</li>
+      <li>Info sessions: January 12 and February 12, 3:30 to 5 pm.</li>
+    </ul>
+    <a class="go" href="https://www.ccd.edu/program/radiologic-technology" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">UCHealth School of Radiologic Technology, Aurora</span><span class="sm">Hospital program · apply August 1 to October 1</span></summary>
+    <ul>
+      <li>Classes: math, English, A&amp;P I and II, psychology, intro to radiology and medical terminology.</li>
+      <li>The top 50 applicants by points interview. Points come from GPA, coursework, work and healthcare experience, and employer references.</li>
+      <li>23 months, ending in an associate degree. No federal student loans, so plan the money first.</li>
+      <li>The next window opens August 2027.</li>
+    </ul>
+    <a class="go" href="https://www.uchealth.org/professionals/education-programs/radiologic-technology-school/" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">AdventHealth University, Greenwood Village</span><span class="sm">Associate · up to 10 seats · due January 3</span></summary>
+    <ul>
+      <li>Starts in summer. Accredited.</li>
+      <li>Some classes are taught online, with clinicals at Denver hospitals.</li>
+      <li>Ask for the prerequisite list and cost before you apply.</li>
+    </ul>
+    <a class="go" href="https://www.ahu.edu/denver/radiography" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">Pima Medical Institute, Denver</span><span class="sm">Private associate · entrance tests</span></summary>
+    <ul>
+      <li>You need at least 20 on the Wonderlic test and 24 on the math test.</li>
+      <li>Accredited. Ask about the wait for a start date and the full cost.</li>
+    </ul>
+    <a class="go" href="https://pmi.edu/" target="_blank" rel="noopener">See the school &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">Concorde Career College, Aurora</span><span class="sm">Private associate · HESI A2 test</span></summary>
+    <ul>
+      <li>About 20 months. You take the HESI A2 test and pass a background check.</li>
+      <li>Ask for accreditation, pass rates and the full cost before signing anything.</li>
+    </ul>
+    <a class="go" href="https://go.concorde.edu/aurora/programs/radiologic-technology" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <details class="school">
+    <summary><span class="nm">GateWay Community College, Phoenix</span><span class="sm">Associate · up to 48 seats · queue</span></summary>
+    <ul>
+      <li>Up to 48 students start each fall, mostly from a general queue.</li>
+      <li>About $9,875 to $13,440.</li>
+      <li>Ask the program how long the queue is right now.</li>
+    </ul>
+    <a class="go" href="https://gatewaycc.edu/medical-radiography" target="_blank" rel="noopener">See the program &rsaquo;</a>
+  </details>
+
+  <h2 id="shadow">Shadowing and clinical time</h2>
+  <p class="lede">Shadow both jobs before you pick. It also earns points at most schools.</p>
+  <ul class="plain">
+    <li><b>Ask directly.</b> Call a hospital imaging department, an OB/GYN office or an imaging clinic: “I’m applying to sonography and radiography programs. Can I shadow a sonographer or an X-ray tech?”</li>
+    <li><b>Bring the right form.</b> Have the tech sign it after every visit. <a href="https://rrcc.edu/sites/default/files/2025-03/DMS-Job-Shadowing-Form.pdf" target="_blank" rel="noopener">Red Rocks sonography form</a> for ultrasound, and the radiography form on the <a href="https://www.rrcc.edu/radiologic-technology" target="_blank" rel="noopener">Red Rocks radiography page</a> for X-ray. Other schools accept them as proof of hours.</li>
+    <li><b>UCHealth.</b> Find a tech or manager to sponsor you, then send the <a href="https://uclive.vsyslive.com/pages/UCHSHADOW" target="_blank" rel="noopener">shadowing form</a> at least a week ahead with your shot records.</li>
+    <li><b>AdventHealth Porter.</b> Volunteers can be placed in imaging, and the hospital lists shadowing options. <a href="https://www.adventhealth.com/locations/hospitals/porter/volunteer-opportunities" target="_blank" rel="noopener">Volunteer and shadowing &rsaquo;</a></li>
+    <li><b>Lutheran Hospital, Wheat Ridge, or Good Samaritan, Lafayette.</b> Hospital volunteering, usually one shift a week. <a href="https://intermountainhealthcare.org/locations/intermountain-health-lutheran-hospital/about/volunteer" target="_blank" rel="noopener">Lutheran &rsaquo;</a> <a href="https://intermountainhealthcare.org/locations/intermountain-health-good-samaritan-hospital/volunteer" target="_blank" rel="noopener">Good Samaritan &rsaquo;</a></li>
+    <li><b>Get scanned.</b> Volunteer as a practice patient in the Red Rocks ultrasound lab. It earns sonography points. <a href="https://www.rrcc.edu/academic-programs/diagnostic-medical-sonography" target="_blank" rel="noopener">Lab sign-up &rsaquo;</a></li>
+    <li><b>Use the MA.</b> Ask for your externship at an imaging, OB/GYN or orthopedic clinic. You work next to the techs, and they can sign your forms.</li>
+    <li><b>Dress for it.</b> No jeans, no gum, phone away. Patient details stay private.</li>
+    <li><b>Write it down that day.</b> Half a page: what you saw, what surprised you, what you could picture yourself doing. Essays and interviews ask why you want this job.</li>
+  </ul>
+
+  <h2 id="dates">Coming up</h2>
+  <p class="lede">Go to info sessions now. Your applications are the winter 2027 to 2028 windows.</p>
+  <div class="dates">
+    <p><span class="d">Now to Jan 31</span><span>Red Rocks radiography application window</span></p>
+    <p><span class="d">Now to Feb 15</span><span>CCD radiography application window</span></p>
+    <p><span class="d">Jan 3</span><span>AdventHealth sonography and radiography due</span></p>
+    <p><span class="d">Jan 5 to Feb 28</span><span>Red Rocks sonography application window</span></p>
+    <p><span class="d">Tue, Jan 12</span><span>CCD radiography info session, 3:30 to 5 pm (required to apply) · Red Rocks radiography info session, Zoom, 5 to 6 pm</span></p>
+    <p><span class="d">Jan 15</span><span>UCHealth sonography due</span></p>
+    <p><span class="d">Thu, Jan 28</span><span>Red Rocks sonography info session, 5 to 6 pm, Arvada campus, Room 8320</span></p>
+    <p><span class="d">Feb 12</span><span>CCD radiography info session, 3:30 to 5 pm</span></p>
+    <p><span class="d">Tue, May 4</span><span>Red Rocks radiography info session, Zoom, 5 to 6 pm</span></p>
+    <p><span class="d">Tue, May 11</span><span>Red Rocks sonography info session, 5 to 6 pm, Arvada campus</span></p>
+    <p><span class="d">Aug 1 to Oct 1</span><span>UCHealth radiography application window</span></p>
+  </div>
+  <p class="note">Checked on each school’s own site in December 2026. Dates change, so check the program page before you go.</p>
+
+  <div class="toolfoot">
+    <a href="archive.html">Past career letters &rsaquo;</a>
+    <p class="copyline">&copy; 2026 Michelle Blomberg. All rights reserved.</p>
+  </div>
 </div>
 </main>
-<footer class="toolfoot" style="max-width:1000px;margin:2.5rem auto 0;padding:1.4rem 1.5rem 2.4rem;border-top:1px solid var(--lav-line,#d9c9e0);font-family:'DM Sans',system-ui,sans-serif;font-size:0.85rem;color:#6d635f;line-height:1.7">
-<a href="/flow/overview.html" style="color:#7a5080;text-decoration:none">&larr; Back to Find Your Flow</a>
-<div style="margin-top:0.4rem;font-size:0.8rem">&copy; 2026 Michelle Blomberg. All rights reserved.</div>
-</footer>
 </body>
 </html>
