@@ -1133,3 +1133,23 @@ Michelle: “the workshop is supposed to be part of the dashboard … i want thi
 - [ ] Raw JavaScript showing in the Launch Plan panel.
 
 - Waiting on Michelle: the name of the resume-matching tool someone mentioned at EDUCAUSE.
+
+---
+
+## My process and why, in my words (12 Dec 2026, for the League session and interviews)
+
+**How it evolved**
+- First I built a professional development dashboard for myself (Cultivate).
+- Then I built job search agents for my family, along with professional development and job exploration agents.
+- Then I built Render v1.0, which did basically everything I'm going to show you, all in one interface.
+- Render v2.0 breaks that into agents students build themselves, because I want students to understand what is happening and know how to build agents. This is a life skill.
+
+**What makes it different from other career tools**
+- The difference between v1.0 (or any career-building tool) and v2.0 is that this process teaches AI skills, and you can do it piece by piece. Each agent has its own job, so if someone hands you a job posting, you only need the resume and cover letter agent.
+- Students do every one of these tasks by hand in my class first. One reason is to learn the skill. The other is to get them to buy into AI.
+
+**Why by hand first**
+- Blind searching on something like Indeed gets you broken links and jobs that don't match what you're really looking for.
+- When you customize your search, go out to multiple search engines, and align it with your goals and target companies, you get a much better result, and quicker. Now students can see the value of having AI help with the process.
+- Most students come into class hating AI or scared of it, because other teachers told them it's cheating. Doing the work first and then having AI help with it sells them on it from their own experience, because they see a better result.
+- That's why I can't start the class with an interface that does all the work for them. The class is about the skills, and about reflecting on the results to see whether they work.
