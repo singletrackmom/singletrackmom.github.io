@@ -1153,3 +1153,21 @@ Michelle: “the workshop is supposed to be part of the dashboard … i want thi
 - When you customize your search, go out to multiple search engines, and align it with your goals and target companies, you get a much better result, and quicker. Now students can see the value of having AI help with the process.
 - Most students come into class hating AI or scared of it, because other teachers told them it's cheating. Doing the work first and then having AI help with it sells them on it from their own experience, because they see a better result.
 - That's why I can't start the class with an interface that does all the work for them. The class is about the skills, and about reflecting on the results to see whether they work.
+
+---
+
+## PRD limitations to carry into the v2.0 PRD (12 Dec 2026)
+
+- **No engine of its own.** Agents run in the student's own AI chat, so results depend on that AI. Free tiers may not browse the web; Scout must say so instead of guessing, and students check jobs by hand on the employer's site.
+- **Verification.** Scout runs in two passes: a quick list marked "Not yet verified," then a check of only the jobs the student picks. If the AI cannot open pages, verification falls to the student.
+- **Files and storage.** Producer and HR create Google Docs, Word or PDF files. Students save them to a My Applications folder in a personal Google Drive or on their computer. If a student has no personal Google account, they use their school account and must copy the folder to a personal account or computer before graduating, because the district closes school accounts after students leave. Students with no Google account at all download Word files.
+- **File creation varies by AI.** If the student's AI cannot create files, the agent gives clean text and steps to paste it into Word or Google Docs.
+- **No tracker.** The My Applications folder, sorted by dated file names, replaces a spreadsheet tracker.
+- **Interview research.** "Who is in the room" uses professional information only (company site, professional profiles), never personal details.
+- **Disciplines.** Scout's source lists are built for creative fields; other disciplines rely on Scout choosing sources for the field and the student reviewing them.
+
+---
+
+## After the fall extra credit closes (Dec 16)
+
+- Sweep and delete the old v1.0 Render pages (Maya and Riley demos, Mesa summit page, interview-panel, hiring-panel, career-counselor, training-plan-agent, job-search-agent, case pages, old tool at /render/). Fix the AVC 248 Canvas links to the Scout and HR pages first.
