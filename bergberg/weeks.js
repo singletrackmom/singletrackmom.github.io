@@ -113,7 +113,7 @@ window.BB_WEEKS=[
 "venueName": "Evergreen Lake House",
 "planner": "Send your note to Harper Bond Events. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
-"ig": "Post a carousel: Snowy portraits from past winter weddings. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"ig": "Catch-up wedding posts are your Instagram this week. Nothing else to post.",
 "blog": "",
 "also": [
 {
@@ -122,27 +122,47 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Monday: Catch-up wedding, Douglas County Courthouse, 12 Dec 2025: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"text": "Tuesday: Catch-up wedding, Douglas County Courthouse, 12 Dec 2025: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
 "key": null,
 "fill": ""
 },
 {
-"text": "Tuesday: Catch-up wedding, Boettcher Mansion, 8 Aug 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"text": "Thursday: Catch-up wedding, Boettcher Mansion, 8 Aug 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
 "key": null,
 "fill": ""
 },
 {
-"text": "Wednesday: Catch-up wedding, Evergreen Lake House, 29 Aug 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"text": "WPJA Spotlight entries due Tue 15 Dec",
+"key": null,
+"fill": ""
+}
+],
+"web": [
+"Listings: sign in to Zola, The Knot, WPJA and Visit Golden in Chrome. Then copy the prompt in “Let Claude Fix Them” and paste it into Claude. Claude updates each listing while you watch and asks before saving",
+"Vendor page: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do steps 1 and 2.” Claude takes four planners and Rhize off your Vendors/Venues page and adds Exquisite Events and Denver Botanic Gardens",
+"Broken links: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 5.” Claude fixes the links listed in “Broken Links on Your Website”",
+"Page cleanup: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Fix the headings on my home and packages pages and find the leftover template pages.” Delete the template pages it finds, then run Squarespace’s SEO checklist (“Where to Click in Squarespace”)",
+"Contact form: in Squarespace, change the form’s bride and groom fields to “Your name” and “Your partner’s name,” and add a question, “How did you hear about us?” Then make the same name change in your ShootProof questionnaire and contract template"
+]
+},
+{
+"start": "2026-12-21",
+"label": "21 Dec",
+"venue": "Baldoria on the Water: ask for a meeting with your album. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
+"venueKey": "venue_meeting",
+"venueName": "Baldoria on the Water",
+"planner": "Send your note to Mag Events. It’s in your Gmail Drafts",
+"plannerKey": "drafts",
+"ig": "Catch-up wedding posts are your Instagram this week. Nothing else to post.",
+"blog": "",
+"also": [
+{
+"text": "Monday: Catch-up wedding, Evergreen Lake House, 29 Aug 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
 "key": null,
 "fill": ""
 },
 {
-"text": "Thursday: Catch-up wedding, Boettcher Mansion, 17 Sept 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
-"key": null,
-"fill": ""
-},
-{
-"text": "Friday: Catch-up wedding, Boettcher Mansion, 26 Sept 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"text": "Wednesday: Catch-up wedding, Boettcher Mansion, 17 Sept 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
 "key": null,
 "fill": ""
 },
@@ -152,7 +172,7 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "WPJA Spotlight entries due Tue 15 Dec",
+"text": "WPJA Diamond Awards (engagement): pick your images this week, due Thu 31 Dec (Calendar tab, WPJA Contests)",
 "key": null,
 "fill": ""
 }
@@ -166,44 +186,9 @@ window.BB_WEEKS=[
 ]
 },
 {
-"start": "2026-12-21",
-"label": "21 Dec",
-"venue": "Baldoria on the Water: ask for a meeting with your album. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
-"venueKey": "venue_meeting",
-"venueName": "Baldoria on the Water",
-"planner": "Send your note to Mag Events. It’s in your Gmail Drafts",
-"plannerKey": "drafts",
-"ig": "Post a carousel: A Headwaters Center wedding (collab: Mag Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
-"blog": "",
-"also": [
-{
-"text": "Monday: Catch-up wedding, Evergreen Lake House, 31 Oct 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
-"key": null,
-"fill": ""
-},
-{
-"text": "Venue planners: two Headwaters Center coordinators from their preferred list, with your Headwaters posts (Planners tab)",
-"key": null,
-"fill": ""
-},
-{
-"text": "WPJA Diamond Awards (engagement): pick your images this week, due Thu 31 Dec (Calendar tab, WPJA Contests)",
-"key": null,
-"fill": ""
-}
-],
-"web": [
-"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
-"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
-"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
-"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
-"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
-]
-},
-{
 "start": "2026-12-28",
 "label": "28 Dec",
-"venue": "Holiday thank-you note to your top venues. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
+"venue": "Holiday thank-you note to your top venues. Baldoria sent you a holiday card on 9 December, so start there. The message is ready under “See the message”: copy it, fill in the [brackets], and email it.",
 "venueKey": "holiday",
 "venueName": "",
 "planner": "Send your note to Exquisite Events & Productions. It’s in your Gmail Drafts",
@@ -217,17 +202,17 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Optional: introduce yourself to Table Mountain Meetings & Events, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)",
-"key": "venue_new",
-"fill": "Table Mountain Meetings & Events"
-},
-{
-"text": "Venue planners: the Evergreen Lake House planners and Serendipity, with your Lake House posts (Planners tab)",
+"text": "Tuesday: Catch-up wedding, Boettcher Mansion, 26 Sept 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
 "key": null,
 "fill": ""
 },
 {
 "text": "WPJA Diamond Awards (engagement) entries due Thu 31 Dec",
+"key": null,
+"fill": ""
+},
+{
+"text": "WPJA Photography Competition v04: pick your images this week, due Wed 6 Jan (Calendar tab, WPJA Contests)",
 "key": null,
 "fill": ""
 }
@@ -248,7 +233,7 @@ window.BB_WEEKS=[
 "venueName": "The Vista at Applewood",
 "planner": "Send your note to Paige Lane Designs. It’s in your Gmail Drafts",
 "plannerKey": "drafts",
-"ig": "Post a carousel: Planning tip: how much time you need for photos. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"ig": "Post a carousel: A Headwaters Center wedding (collab: Mag Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
@@ -257,12 +242,27 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Venue planners: ask Baldoria on the Water’s coordinators for a meeting with your album (Planners tab)",
+"text": "Monday: Catch-up wedding, Evergreen Lake House, 31 Oct 2026: brain dump to Claude, post the blog, then an Instagram carousel that tags every vendor and invites them as collaborators (Blog tab)",
+"key": null,
+"fill": ""
+},
+{
+"text": "Venue planners: two Headwaters Center coordinators from their preferred list, with your Headwaters posts (Planners tab)",
 "key": null,
 "fill": ""
 },
 {
 "text": "WPJA Spotlight: pick your images this week, due Fri 15 Jan (Calendar tab, WPJA Contests)",
+"key": null,
+"fill": ""
+},
+{
+"text": "WPJA Photography Competition v04 entries due Wed 6 Jan",
+"key": null,
+"fill": ""
+},
+{
+"text": "WPJA Artistic Guild v04: pick your images this week, due Wed 13 Jan (Calendar tab, WPJA Contests)",
 "key": null,
 "fill": ""
 }
@@ -297,7 +297,7 @@ window.BB_WEEKS=[
 "fill": ""
 },
 {
-"text": "Venue planners: the next two Headwaters Center coordinators (Planners tab)",
+"text": "Venue planners: the Evergreen Lake House planners and Serendipity, with your Lake House posts (Planners tab)",
 "key": null,
 "fill": ""
 },
@@ -308,6 +308,11 @@ window.BB_WEEKS=[
 },
 {
 "text": "WPJA Spotlight entries due Fri 15 Jan",
+"key": null,
+"fill": ""
+},
+{
+"text": "WPJA Artistic Guild v04 entries due Wed 13 Jan",
 "key": null,
 "fill": ""
 }
@@ -342,6 +347,11 @@ window.BB_WEEKS=[
 "fill": "Mighty Argo"
 },
 {
+"text": "Venue planners: ask Baldoria on the Water’s coordinators for a meeting with your album (Planners tab)",
+"key": null,
+"fill": ""
+},
+{
 "text": "WPJA Diamond Awards (engagement): pick your images this week, due Sun 31 Jan (Calendar tab, WPJA Contests)",
 "key": null,
 "fill": ""
@@ -366,6 +376,11 @@ window.BB_WEEKS=[
 "ig": "Post a carousel: Trial Reel: a wedding day in 30 seconds. Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "Write and post “Best Places for Wedding Photos in Golden.” Brain dump your notes to Claude with the prompt in “Let Claude Write the First Draft,” then follow “How to Write a Post”",
 "also": [
+{
+"text": "Venue planners: the next two Headwaters Center coordinators (Planners tab)",
+"key": null,
+"fill": ""
+},
 {
 "text": "WPJA Diamond Awards (engagement) entries due Sun 31 Jan",
 "key": null,
@@ -403,7 +418,11 @@ window.BB_WEEKS=[
 }
 ],
 "web": [
-"Run Squarespace’s SEO checklist (“Where to Click in Squarespace”). If posts still need photo descriptions or more words, keep going with steps 3 and 6 of the website prompt. If not, the website work is done"
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions",
+"Short blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 6.” Claude adds words to five short posts from “Make Short Posts Longer”",
+"Old blog posts: Sign in to Squarespace, paste the website prompt from the Start page (“The Website Prompt”) into Claude, and say “Do step 3.” Claude fixes three posts from “Fix Old Posts”: the settings, the SEO image and the photo descriptions"
 ]
 },
 {
@@ -428,7 +447,9 @@ window.BB_WEEKS=[
 "fill": ""
 }
 ],
-"web": []
+"web": [
+"Run Squarespace’s SEO checklist (“Where to Click in Squarespace”). If posts still need photo descriptions or more words, keep going with steps 3 and 6 of the website prompt. If not, the website work is done"
+]
 },
 {
 "start": "2027-02-15",
@@ -450,6 +471,11 @@ window.BB_WEEKS=[
 "text": "Optional: introduce yourself to The Manor House, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)",
 "key": "venue_new",
 "fill": "The Manor House"
+},
+{
+"text": "Optional: introduce yourself to Table Mountain Meetings & Events, a venue you haven’t worked with. Send your best post from a similar venue and ask about their photographer list (“New Venues, for Later”)",
+"key": "venue_new",
+"fill": "Table Mountain Meetings & Events"
 },
 {
 "text": "WPJA Spotlight entries due Mon 15 Feb",
@@ -549,7 +575,7 @@ window.BB_WEEKS=[
 "venueName": "Table Mountain Inn",
 "planner": "Send Exquisite Events & Productions a short note with photos of their work. The message is ready under “See the message”: copy it, fill in the [brackets], and email it. Their contact info is on the Planners tab",
 "plannerKey": "planner_collab",
-"ig": "Post a carousel: A Headwaters Center wedding (collab: Mag Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
+"ig": "Post a carousel: A Headwaters Center wedding (collab: Exquisite Events). Pick 8 to 15 photos, write the caption with the “Caption Formula,” and invite the vendors as collaborators (“Collab Posts”)",
 "blog": "",
 "also": [
 {
