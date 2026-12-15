@@ -432,6 +432,11 @@ These ATS slugs return live boards that belong to a different company. Don't sca
 | **Colorado College** | `https://jobs.coloradocollege.edu/jobs/search` | no, slug only |
 | **Adams State** | `https://adams.wd1.myworkdayjobs.com/ASU` | yes, `R###` |
 | **Regis** | `https://regis.wd501.myworkdayjobs.com/RegisUniversity` | yes |
+| **Emeritus** | `https://emeritus.org/careers/` lists jobs; posting links are `https://emeritus.darwinbox.in/ms/candidatev2/main/careers/jobDetails/<job_id>` (open in Chrome) | yes |
+| **Penn Foster Group** | `https://jobs.dayforcehcm.com/pennfostercarrus/PENNFOSTERGROUPCAREERSITE` (open in Chrome) | yes |
+| **AI Fund, DeepLearning.AI, LearnVector** | `https://careers.kula.ai/aifund` | yes |
+| **San Francisco Bay University** | `https://app.trinethire.com/companies/33737-san-francisco-bay-university/jobs` | yes |
+| **Strategic Education (SEI)** | `https://strayer.wd1.myworkdayjobs.com/SEI` | yes |
 | **University of Northern Colorado** (Chrome only) | `https://unco.csod.com/ux/ats/careersite/1/home?c=unco` | yes, numeric |
 | **NAU** Flagstaff | `https://careers.nau.edu/jobs/search` | no, slug only |
 | **Coconino CC** | `https://www.schooljobs.com/careers/coconinocc` | yes, numeric |
