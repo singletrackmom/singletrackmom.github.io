@@ -31,7 +31,7 @@ A role in her lanes (section 3), rated strictly against the posting’s stated m
 4. Instructional design, learning experience design, course production, curriculum and eLearning development, academic and learning technology, online learning. Learning design for a company’s own employees counts only at an allowed employer (section 4), and only when the job is building it, not delivering it.
 5. UX research, service design, product discovery, and AI, conversational and content design.
 6. Product operations and edtech product roles.
-7. Edtech implementation, onboarding and customer success, individual contributor.
+7. Edtech implementation, onboarding and customer success.
 
 ## 4. Dealbreakers, the complete list
 
@@ -41,13 +41,15 @@ Cut the role, whatever else is true, if it has any of these:
 - A developer or software engineering role (writing production code is the job).
 - Selling it herself or a quota. Pre-sales is fine: demos, pilots, proofs of concept and technical answers while a customer decides (Michelle, 8 Nov 2026).
 - The wrong kind of employer (Michelle, 8 Dec 2026). The employer must be a school (college, university, K-12, state higher ed agency), an edtech company, a workforce or education nonprofit, an AI company or a tech company whose product or the role itself is AI (Pax8 counts), or Colorado state or county government. Never a bank, finance or insurance company, law firm, consulting firm, health system, real estate or general corporate employer, even when the title says AI.
-- People management (Michelle, 8 Dec 2026): she wants individual-contributor roles doing AI strategy, building AI tools, building courses and innovation work. Cut any role with direct reports or whose core job is managing a team. Director, Head of and Senior Director titles are a flag: open the posting and cut it if it supervises staff. Program and project manager titles with no direct reports are fine.
 - Contract, fixed-term, temporary or grant-limited.
 - About 25 percent travel or more.
 - A trainer title, or delivering training as the whole job.
-- K-12 required.
+- Preschool and early childhood employers or products (Michelle, 15 Dec 2026). Never list one.
+- K-12 experience required. K-12 employers are fine; higher ed is preferred (section 6).
 - A degree she does not hold, such as a PhD or a CS degree.
 - A stated minimum of recent product management years.
+
+**People management is not a dealbreaker** (Michelle, 15 Dec 2026, supersedes 8 Dec). Manager, director, head-of and associate-director roles are all in, with or without direct reports. Rate them like any other role: a stated minimum of supervisory or leadership years counts under section 5. When the posting says how many people the role supervises, put it in the first bullet of the card.
 
 ## 5. Stars, the only scale
 
@@ -68,7 +70,7 @@ Rate against the stated minimum qualifications. Be strict. Judge her experience 
 
 ## 6. Order on the page
 
-One ranked list, best chance first. Stars come first (her chance of getting in). Inside the same stars, sort by this order (Michelle, 29 Nov 2026, supersedes the 14 Nov “location does not change the order” rule): (1) remote jobs at a school or an edtech company, (2) Colorado jobs at a school or an edtech company, (3) remote jobs at other allowed employers, (4) Colorado jobs at other allowed employers, (5) relocation jobs at a school or in education, (6) other relocation jobs. Inside each group, the fewest and softest gaps first. Pay never changes the order; each card shows location and pay. She will not move for a corporate job that isn’t Google, Anthropic or OpenAI (no move to Washington for Amazon); a relocation role outside those and outside education is at most 4 stars. Rank badges run #1 to #N straight down the page. The one list header shows the total count. Renumber every run.
+One ranked list, best chance first. Stars come first (her chance of getting in). Inside the same stars, sort by this order (Michelle, 29 Nov 2026, supersedes the 14 Nov “location does not change the order” rule): (1) remote jobs at a school or an edtech company, (2) Colorado jobs at a school or an edtech company, (3) remote jobs at other allowed employers, (4) Colorado jobs at other allowed employers, (5) relocation jobs at a school or in education, (6) other relocation jobs. Inside each group, higher ed before K-12 (Michelle, 15 Dec 2026), then the fewest and softest gaps first. Pay never changes the order; each card shows location and pay. She will not move for a corporate job that isn’t Google, Anthropic or OpenAI (no move to Washington for Amazon); a relocation role outside those and outside education is at most 4 stars. Rank badges run #1 to #N straight down the page. The one list header shows the total count. Renumber every run.
 
 ## 7. Sources
 
@@ -81,8 +83,8 @@ The goal is a HUGE net: every Colorado job and every US remote job in her lanes,
 - **Every job alert email since the last run, read in full, before any other Gmail call** (Gmail runs out of quota). Search `from:(jobalerts-noreply@linkedin.com OR higheredjobs OR builtin OR google.com) after:<last run date>` with pageSize 50 and follow every nextPageToken. Open every thread with get_thread and read every job in the body, not only the one in the subject (one digest can hold 40). Some alerts arrive forwarded from her second Gmail. Google Careers alerts follow the Google rule in section 2.
 - Log: “Alerts: <n> emails · <n> jobs listed · <n> rated.”
 
-**Tier 2, broad searches, every run.** These search every employer, not a list.
-- **LinkedIn, signed in.** LinkedIn’s new search ignores location in the URL (14 Nov 2026: a Denver link silently returned Atlanta). Put the place in the words: `https://www.linkedin.com/jobs/search-results/?keywords=<terms>%20jobs%20in%20Denver%2C%20Colorado&f_TPR=r86400` (past 24 hours; r604800 for a week after a missed day). Check that the header shows the right place before reading. Run each lane in section 3 for “Denver, Colorado,” “Boulder, Colorado” and “remote … in United States.” Read pages 1 and 2. Up to about 20 page loads, a few seconds apart; never the jobs-guest API (HTTP 429 locks the account).
+**Tier 2, broad searches, every run.** These search every employer, not a list. Read the Colorado colleges in this tier first, before LinkedIn (Michelle, 15 Dec 2026).
+- **LinkedIn, signed in.** LinkedIn’s new search ignores location in the URL (14 Nov 2026: a Denver link silently returned Atlanta). Put the place in the words: `https://www.linkedin.com/jobs/search-results/?keywords=<terms>%20jobs%20in%20Denver%2C%20Colorado&f_TPR=r86400` (past 24 hours; r604800 for a week after a missed day). Check that the header shows the right place before reading. Run each lane in section 3 for “Denver, Colorado,” “Boulder, Colorado” and “remote … in United States.” Read 25 jobs a page (scroll the list to load them all; add `&start=25`, `&start=50` for the next pages) and keep going until a page adds nothing new, up to page 3 (Michelle, 15 Dec 2026). On Sundays search the past 30 days (f_TPR=r2592000) instead of 24 hours, and add “community college nonprofit,” “academic innovation” and “director of online learning.” Up to about 30 page loads, one tab, several seconds apart; never the jobs-guest API (HTTP 429 locks the account).
 - **Google Jobs**, which pulls LinkedIn, Indeed, ZipRecruiter and employer sites together: `https://www.google.com/search?q=<terms>+jobs+near+Denver,+CO&ibp=htl;jobs`, then the same terms with “remote.” Filter to the past 3 days.
 - **Indeed:** Golden, CO within 35 miles, and remote. If it shows a CAPTCHA, never solve it; it goes on the Skipped line.
 - HigherEdJobs, EDUCAUSE Career Center, Built In Colorado, CU Boulder, CU Taleo and DU (links in TARGET_COMPANIES.md).
@@ -98,13 +100,15 @@ The goal is a HUGE net: every Colorado job and every US remote job in her lanes,
 
 **Nothing is skipped silently.** Every tier 2 source and every source in today’s rotation group either gets a count in the run notes or goes on a “Skipped today” line with the reason (would not load, login, CAPTCHA, ran out of time). **A partial read is a skip:** “24 of 88” goes on the Skipped line too, with the count read.
 
-**Named targets, every run, by name.** Instructure, Google, Apple (jobs.apple.com, “education,” US and remote), BoodleBox, Element451, Playlab, D2L, Bevel, Alchemy, EDUCAUSE, Mines, CU (all campuses), DU and MSU Denver each get their own line in the run notes and the email: “read · <n> open · <n> in lane”, or “NOT READ” with the reason. Every in-lane role at a named target is rated in writing (added, or left off with the reason), never passed over silently.
+**Named targets, every run, by name.** Instructure, Blackboard, Ellucian, Softdocs, Google, Apple (jobs.apple.com, “education,” US and remote), BoodleBox, Element451, Playlab, D2L, Bevel, Alchemy, EDUCAUSE, Mines, CU (all campuses), DU, MSU Denver, CCCS (all 13 colleges), CSU (all campuses and CSU Global) and “Other Colorado colleges” (every other school in the college table plus the not-yet-scripted list, naming any not read) each get their own line in the run notes and the email: “read · <n> open · <n> in lane”, or “NOT READ” with the reason. Every in-lane role at a named target is rated in writing (added, or left off with the reason), never passed over silently.
 
 **Time goes to finding jobs.** Do not re-check every card every day. Once a week (Mondays), prune the board: re-open each card’s posting and remove the closed ones. On other days, re-check cards that close within 7 days and every 4-star and 5-star card, through the board’s JSON feed where there is one (a page that loads is not proof: Rippling, Workday and Taleo show a page for closed jobs). Four of the top cards closed in one afternoon on 14 Nov 2026. Tier 2 sources are read in full before any pruning.
 
 **Search terms:** learning experience designer AI, AI and emerging technologies, AI and innovative technologies, academic innovation, learning innovation, AI literacy, XR learning designer, educational technology accelerator, AI Solutions Manager, AI Enablement Lead, AI Solutions Lead, AI Acceleration, Gemini Adoption Solutions Engineer, AI, artificial intelligence, innovation, AI enablement, AI adoption, digital transformation, faculty development, educational developer, teaching and learning, instructional design, learning experience design, learning designer, course production, curriculum developer, eLearning developer, content producer, AI designer, conversational designer, content designer, academic technology, online learning, UX research, service design, product operations, implementation, customer success, customer education, prototyping, AI prototyping, prototyping and tools, authentic assessment, assessment design, assessment strategist.
 
 **Pay floors** (section 1): $60,000 for Colorado and remote, $80,000 for relocation, by the top of the posted range. Above the floor, never skip a role because the pay looks low; show the band.
+
+**Mines, MSU Denver and the Colorado community colleges (CCCS, all 13).** Top targets with CU (Michelle, 15 Dec 2026). A role she clears the minimums for goes on the board at 3 stars or more with no pay floor; show the pay.
 
 **CU (any campus).** CU’s dependent tuition benefit matters to her (“anything for CU entry,” 10 Nov 2026). A CU role she clears the minimums for goes on the board at 3 stars or more with no pay floor.
 
@@ -113,6 +117,7 @@ The goal is a HUGE net: every Colorado job and every US remote job in her lanes,
 - Anything on the Google Sheet “Applied jobs (Claude reads this)” (file id 1Giv6HSPmQuNcTR-wWqhkQ4in4MzG9pRFzP71HGd9kyc) or its “Not applied” tab. Read both every run.
 - Anything with a folder in the Drive folder “Job Applications (Claude drafts)” (folder id 1tp7P_E0c2hwBNlRN0sZVb1GEAl_lWZHV).
 - A role she has an application-received email for (add it to the sheet if missing).
+- Taken off by Michelle, 15 Dec 2026: Frog Street AI Implementation & Enablement Lead (early childhood). Remove its card on the next run.
 - A role she took off the page herself. When she takes one off, add it to the Not applied tab.
 
 ## 9. Links

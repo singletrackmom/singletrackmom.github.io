@@ -108,7 +108,7 @@ Anthology's portfolio and assessment tools went either to Blackboard Inc. or to 
 
 | Organization | What they do | HQ | Remote/CO | Job board URL | Open AI/UX/LX role now? |
 |---|---|---|---|---|---|
-| BoodleBox | Multi-model AI platform for higher ed | n/c | Remote | https://boodlebox.ai/careers (no ATS; careers@boodlebox.ai) | Not checked |
+| BoodleBox | Multi-model AI platform for higher ed | n/c | Remote | https://careers.boodlebox.ai (moved, found 15 Dec 2026) | Not checked |
 | Playlab | Nonprofit platform for building AI apps for education | n/c | Remote | https://jobs.ashbyhq.com/playlab (verified) | Yes: [Senior Product Manager](https://jobs.ashbyhq.com/playlab/f8b16f4b-408e-4a9f-9a33-93fe05cf644e); [Learning Engineer](https://jobs.ashbyhq.com/playlab/16950f91-8b65-4888-ad59-8d6aa9e7fdcd); [Senior Product Designer](https://jobs.ashbyhq.com/playlab/6b03ad9f-204d-4f88-ad4b-e5e791e67e58); [Product Operations Manager](https://jobs.ashbyhq.com/playlab/6faf5f52-a365-40c0-9644-fdd4183bc772). All Remote |
 | MagicSchool | AI platform for educators | Denver, CO | Remote, Denver base | https://jobs.ashbyhq.com/magicschool (verified) | Yes: [Customer Experience Operations Manager (Remote)](https://jobs.ashbyhq.com/magicschool/8ddc6d9c-f8f5-44a5-9aaa-dbd00bcfb504) |
 | Brisk Teaching | AI teaching assistant Chrome extension | n/c | Remote | https://jobs.ashbyhq.com/brisk-teaching (verified) | None in scope (sales only) |
@@ -298,6 +298,22 @@ Opened in Michelle’s Chrome every run, before anything else in Chrome. Read ev
 - Built In Colorado: https://www.builtincolorado.com/jobs
 - AcademicCareers.com: https://www.academiccareers.com
 
+## Higher-ed additions, every run (tier 1, added 15 Dec 2026)
+
+These were on no scripted list. Read each one every run and log a count.
+
+- Blackboard: https://jobs.jobvite.com/blackboard/jobs (Jobvite, plain HTML, script reads it)
+- Softdocs: https://api.lever.co/v0/postings/softdocs?mode=json
+- Nectir (AI assistants for colleges): https://api.ashbyhq.com/posting-api/job-board/nectir
+- Anthropic: https://boards-api.greenhouse.io/v1/boards/anthropic/jobs (education, learning and enablement terms)
+- OpenAI: https://api.ashbyhq.com/posting-api/job-board/openai (education, learning and enablement terms)
+- Moodle, Gravyty, Complete College America and Kami: https://<company>.bamboohr.com/careers/list (JSON; slugs moodle, gravyty, completecollegeadmin, kami)
+- Everspring and Tyton Partners: https://everspring-inc.breezy.hr/json and https://tyton-partners.breezy.hr/json
+
+## Higher-ed companies with no board found yet (tier 3, group A, added 15 Dec 2026)
+
+Find each careers page in Chrome on the next group A day, record its address here, then read it on every group A day: YuJa, Cidi Labs, GoReact, Labster, Simple Syllabus, Engageli, Class Technologies, Harmonize, VoiceThread, Respondus, Interfolio (Elsevier), Digication, PebblePad, Explorance, Archer Education, Extension Engine, Meazure Learning, Upswing, Articulate, Adobe (education roles), Microsoft (education roles).
+
 ## Rotation group A, edtech and vendor boards (tier 3)
 
 These boards run on systems a script cannot read (iCIMS, ADP, UltiPro, Oracle, Paylocity, Dayforce, Paycom, JazzHR, Pinpoint, plain careers pages). Open each in Chrome on group A days. If one won’t load, put it on the “Skipped today” line.
@@ -320,7 +336,7 @@ These boards run on systems a script cannot read (iCIMS, ADP, UltiPro, Oracle, P
 - Honorlock: https://recruiting.ultipro.com/HON1001HONR/JobBoard/7fa075f6-bea5-4ca8-89d4-1daa62de4051/
 - Coursedog: https://coursedog.pinpointhq.com
 - CourseLeaf (Leepfrog): https://recruiting.paylocity.com/recruiting/jobs/All/17713721-eeb1-49c8-a8fe-8a7ec37f0088/Leepfrog-Technologies-Inc
-- BoodleBox: https://boodlebox.ai/careers (server-rendered list; each role at /careers/<slug>)
+- BoodleBox: https://careers.boodlebox.ai (moved, found 15 Dec 2026; the old boodlebox.ai/careers page is wrong)
 - Grammarly (Grammarly for Education): https://job-boards.greenhouse.io/grammarly (from careers page; API returned 404, so the board may have moved)
 - Collegis Education: https://recruiting.paylocity.com/Recruiting/Jobs/All/a6f635c3-7e30-458d-8cf1-4331d74b15cc/Collegis-LLC
 - McGraw Hill: https://careers.mheducation.com/api/jobs?page=1&limit=100 (JSON)
@@ -415,6 +431,8 @@ These ATS slugs return live boards that belong to a different company. Don't sca
 | **Western Colorado** | `https://western.wd1.myworkdayjobs.com/WESTERN` | yes, `R###` |
 | **Colorado College** | `https://jobs.coloradocollege.edu/jobs/search` | no, slug only |
 | **Adams State** | `https://adams.wd1.myworkdayjobs.com/ASU` | yes, `R###` |
+| **Regis** | `https://regis.wd501.myworkdayjobs.com/RegisUniversity` | yes |
+| **University of Northern Colorado** (Chrome only) | `https://unco.csod.com/ux/ats/careersite/1/home?c=unco` | yes, numeric |
 | **NAU** Flagstaff | `https://careers.nau.edu/jobs/search` | no, slug only |
 | **Coconino CC** | `https://www.schooljobs.com/careers/coconinocc` | yes, numeric |
 
