@@ -296,6 +296,10 @@ Opened in Michelle’s Chrome every run, before anything else in Chrome. Read ev
 - EDUCAUSE Career Center: https://jobs.educause.edu
 - LinkedIn, signed in: follow the LinkedIn recipe in rules section 7 (place written into the search words, Denver, Boulder and US remote, pages 1 and 2). Never call its jobs-guest API in a loop (HTTP 429 locks the account out for hours, 9 and 11 Nov 2026).
 - Built In Colorado: https://www.builtincolorado.com/jobs
+- University of Illinois Urbana-Champaign: https://illinois.csod.com/ux/ats/careersite/1/home?c=illinois&cfdd[0][id]=276&cfdd[0][options][0]=850 (staff filter on, about 56 jobs, 3 pages; Chrome only, never by script). Posting links: https://illinois.csod.com/ux/ats/careersite/1/home/requisition/<number>?c=illinois
+- University of Illinois Office of the CIO (Technology Services, Enterprise AI): https://www.cio.illinois.edu/careers/ (script reads it; often says whether a job can be remote)
+- University of Illinois System Office: https://uisystemoffice.csod.com/ux/ats/careersite/5/home?c=uisystemoffice (Chrome only; has a Remote/Hybrid filter)
+- Maricopa Community Colleges: https://www.maricopa.edu/about/careers/full-time-staff (Chrome; about 105 jobs, 6 pages, click the page numbers). District office jobs show the business unit “Maricopa Community Colleges.”
 - AcademicCareers.com: https://www.academiccareers.com
 
 ## Higher-ed additions, every run (tier 1, added 15 Dec 2026)
@@ -443,4 +447,4 @@ These ATS slugs return live boards that belong to a different company. Don't sca
 
 **Dead, do not use again:** `jobs.colostate.edu`, `careers.csupueblo.edu`, `jobs.mines.edu` (redirects), `coloradomtn.edu/employment`, `aims.edu/about/employment`, `csusystem.edu/careers`, `in.nau.edu/human-resources/careers`.
 
-**Maricopa: `jobs.maricopa.edu` is the WRONG HOST and is unreachable.** The live host is `jobs.erp.maricopa.edu`, PeopleSoft tenant `MCPAHPRD`, `SiteId=1000`. The reliable way in is Maricopa&rsquo;s own server-rendered listing pages, which are not blocked and embed the full job JSON: `https://www.maricopa.edu/about/careers/full-time-staff`, plus `/faculty`, `/adjunct-faculty`, `/part-time`. Paginate with `?page=2`.
+**Maricopa: `jobs.maricopa.edu` is the WRONG HOST and is unreachable.** The live host is `jobs.erp.maricopa.edu`, PeopleSoft tenant `MCPAHPRD`, `SiteId=1000`. The reliable way in is Maricopa&rsquo;s own server-rendered listing pages, which open in Chrome (a script gets a 403, 15 Dec 2026): `https://www.maricopa.edu/about/careers/full-time-staff`, plus `/faculty`, `/adjunct-faculty`, `/part-time`. `?page=2` does nothing; click the page numbers at the bottom. Each title links to its own posting on the live host (`JobOpeningId=<id>&PostingSeq=1`).
