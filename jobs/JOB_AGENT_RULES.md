@@ -72,7 +72,9 @@ Rate against the stated minimum qualifications. Be strict. Judge her experience 
 
 ## 6. Order on the page
 
-One ranked list, best chance first. Stars come first (her chance of getting in). Inside the same stars, sort by this order (Michelle, 29 Nov 2026, supersedes the 14 Nov “location does not change the order” rule): (1) remote jobs at a school or an edtech company, (2) Colorado jobs at a school or an edtech company, (3) remote jobs at other allowed employers, (4) Colorado jobs at other allowed employers, (5) relocation jobs at a school or in education, (6) other relocation jobs. Inside each group, higher ed before K-12 (Michelle, 15 Dec 2026), then the fewest and softest gaps first. Pay never changes the order; each card shows location and pay. The Bay Area limit in section 2 comes first. She will not move for a corporate job that isn’t Google, Anthropic or OpenAI (no move to Washington for Amazon); a relocation role outside those and outside education is at most 4 stars. Rank badges run #1 to #N straight down the page. The one list header shows the total count. Renumber every run.
+Two lists, in this order (Michelle, 15 Dec 2026): **AI JOBS**, then **ALL OTHER JOBS**. A job goes in AI JOBS when AI is the main work: AI is in the title and the duties back it up, or the main duties are designing, rolling out, teaching or governing AI. Using AI as a tool, or just working at an AI company, does not count. AI decides which list a job is in and never changes its stars.
+
+Inside each list, best chance first. Stars come first (her chance of getting in). Inside the same stars, sort by this order (Michelle, 29 Nov 2026, supersedes the 14 Nov “location does not change the order” rule): (1) remote jobs at a school or an edtech company, (2) Colorado jobs at a school or an edtech company, (3) remote jobs at other allowed employers, (4) Colorado jobs at other allowed employers, (5) relocation jobs at a school or in education, (6) other relocation jobs. Inside each group, higher ed before K-12 (Michelle, 15 Dec 2026), then the fewest and softest gaps first. Pay never changes the order; each card shows location and pay. The Bay Area limit in section 2 comes first. She will not move for a corporate job that isn’t Google, Anthropic or OpenAI (no move to Washington for Amazon); a relocation role outside those and outside education is at most 4 stars. Rank badges run #1 to #N straight down the page, through both lists. Each list header shows its own count. Renumber every run.
 
 ## 7. Sources
 
@@ -119,7 +121,7 @@ The goal is a HUGE net: every Colorado job and every US remote job in her lanes,
 - Anything on the Google Sheet “Applied jobs (Claude reads this)” (file id 1Giv6HSPmQuNcTR-wWqhkQ4in4MzG9pRFzP71HGd9kyc) or its “Not applied” tab. Read both every run.
 - Anything with a folder in the Drive folder “Job Applications (Claude drafts)” (folder id 1tp7P_E0c2hwBNlRN0sZVb1GEAl_lWZHV).
 - A role she has an application-received email for (add it to the sheet if missing).
-- Taken off by Michelle, 15 Dec 2026: Frog Street AI Implementation & Enablement Lead (early childhood). Remove its card on the next run.
+- Taken off by Michelle, 15 Dec 2026: Frog Street AI Implementation & Enablement Lead (early childhood). Card removed.
 - A role she took off the page herself. When she takes one off, add it to the Not applied tab.
 
 ## 9. Links
@@ -160,7 +162,7 @@ Subject: “Job search · <Weekday D Month> · <n> new”, or “· no changes�
 
 **Links:** every link is an `<a>` with words (the job title, “Open the full board,” “View the thread”). Never paste a bare URL anywhere in the email. Never a google.com/url redirect; link the real posting URL.
 
-**Hierarchy, top to bottom:** the number of new jobs, big. Then the board button. Then new jobs, best stars first, each title bold and linked. Then closing soon, removed, needs your reply. Then targets. Then the small gray footer. Leave out any section with nothing in it, except Targets.
+**Hierarchy, top to bottom:** the number of new jobs, big. Then the board button. Then new jobs, AI jobs first, then best stars first, each title bold and linked. Then closing soon, removed, needs your reply. Then targets. Then the small gray footer. Leave out any section with nothing in it, except Targets.
 
 **Template.** Fill the {…} slots. Repeat a job block per job. Inline styles only, Arial, the site palette (plum #7a5080, sage #456546, ink #26221f, muted #6d635f, lines #e5ddd1), no gradients, no images.
 
