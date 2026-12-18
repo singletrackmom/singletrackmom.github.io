@@ -47,6 +47,7 @@ Cut the role, whatever else is true, if it has any of these:
 - About 25 percent travel or more.
 - A trainer title, or delivering training as the whole job.
 - Preschool and early childhood employers or products (Michelle, 15 Dec 2026). Never list one.
+- A statement of faith (Michelle, 17 Dec 2026). Never list a job or employer, of any religion, that makes staff sign or affirm a statement of faith, doctrinal statement or religious conduct code. Check the posting and the employer’s hiring page for every religious school before adding it.
 - K-12 experience required. K-12 employers are fine; higher ed is preferred (section 6).
 - A degree she does not hold, such as a PhD or a CS degree.
 - A stated minimum of recent product management years.
@@ -122,6 +123,7 @@ The goal is a HUGE net: every Colorado job and every US remote job in her lanes,
 - Anything with a folder in the Drive folder “Job Applications (Claude drafts)” (folder id 1tp7P_E0c2hwBNlRN0sZVb1GEAl_lWZHV).
 - A role she has an application-received email for (add it to the sheet if missing).
 - Taken off by Michelle, 15 Dec 2026: Frog Street AI Implementation & Enablement Lead (early childhood). Card removed.
+- Taken off by Michelle, 17 Dec 2026: Moody Bible Institute Instructional Designer, Moody Online (statement of faith). Card removed.
 - A role she took off the page herself. When she takes one off, add it to the Not applied tab.
 
 ## 9. Links
