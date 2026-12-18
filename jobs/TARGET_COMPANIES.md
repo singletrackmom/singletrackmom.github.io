@@ -437,6 +437,8 @@ These ATS slugs return live boards that belong to a different company. Don't sca
 | **Adams State** | `https://adams.wd1.myworkdayjobs.com/ASU` | yes, `R###` |
 | **Regis** | `https://regis.wd501.myworkdayjobs.com/RegisUniversity` | yes |
 | **Naropa** (Boulder) | `https://naropa-university.prismhr-hire.com/` (script reads it) | yes, numeric |
+| **RMCAD** (Lakewood) | `https://recruitingbypaycor.com/career/CareerHome.action?clientId=4028f88b2f0a1c35012fb82959a46947` (script reads it) | yes |
+| **Colorado Technical University**, AIU and the rest of Perdoceo | `https://myjobs.adp.com/pec/cx/job-listing`; script: `https://myjobs.adp.com/public/staffing/v1/job-requisitions?$top=20&$skip=0` with the header `orgoid` shown at `https://myjobs.adp.com/public/staffing/v1/career-site/pec`; posting links are `https://myjobs.adp.com/pec/cx/job-details?reqId=<reqId>` | yes, numeric |
 | **Emeritus** | `https://emeritus.org/careers/` lists jobs; posting links are `https://emeritus.darwinbox.in/ms/candidatev2/main/careers/jobDetails/<job_id>` (open in Chrome) | yes |
 | **Penn Foster Group** | `https://jobs.dayforcehcm.com/pennfostercarrus/PENNFOSTERGROUPCAREERSITE` (open in Chrome) | yes |
 | **AI Fund, DeepLearning.AI, LearnVector** | `https://careers.kula.ai/aifund` | yes |
