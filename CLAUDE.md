@@ -64,7 +64,7 @@ Read the CV (`~/Documents/Claude/JobSearch/cv.html`, private, never in the repo)
 | Gemini Access Study | Complete |
 | Gemini Student Adoption | In planning; go-live date set by the District Office. Communication plan, co-led; never “led the rollout” |
 | AI pilot framework | Drafted; under district review, not in use (13 Nov 2026). Off résumés |
-| AI Community of Practice | Active, monthly |
+| AI Community of Practice | Active, every three weeks |
 | Digital Media Discord · jobs feed · family agents | Live · in production · in production |
 | Wayfinder | Finished |
 
