@@ -1,6 +1,6 @@
-# Grading run (12:30pm Arizona, deadline days only)
+# Grading run (one hour after something is due, never daily)
 
-Set by Michelle on 26 Oct 2026. Every deadline in her courses is noon, Arizona time. Changed 27 Oct 2026: the run fires at 12:30pm Arizona only on days when something is due at noon (Monday, Tuesday, Thursday, Friday and Saturday this fall; if nothing was due at noon today, say so in one line and stop). It drafts ONLY the assignments that were due at noon TODAY. Anything submitted by 12:30pm (30 minutes after the deadline) counts as on time and gets a draft, set 14 Nov 2026. Work submitted after that, and older assignments, are skipped; Michelle finds late work by hand. For today’s assignments Claude collects every submission not yet graded, writes a first-pass feedback comment as a Canvas DRAFT on each submission, and gives her direct SpeedGrader links so she only has to review, edit, score the rubric and publish.
+Set by Michelle on 26 Oct 2026, timing changed 26 Dec 2026. Every deadline in her courses is noon, Arizona time. The run fires at 1:00pm Arizona, one hour after the deadline, only on days when an assignment is actually due. It reads the due dates in Canvas and sets its own next run days (see Schedule). It drafts ONLY the assignments that were due at noon TODAY. Anything submitted by 12:30pm (30 minutes after the deadline) counts as on time and gets a draft, set 14 Nov 2026. Work submitted after that, and older assignments, are skipped; Michelle finds late work by hand. For today’s assignments Claude collects every submission not yet graded, writes a first-pass feedback comment as a Canvas DRAFT on each submission, and gives her direct SpeedGrader links so she only has to review, edit, score the rubric and publish.
 
 ## Hard rules
 - DRAFT comments only. Never post or publish a comment students can see. Never enter a score or rubric rating. Never submit grades.
@@ -14,7 +14,16 @@ Set by Michelle on 26 Oct 2026. Every deadline in her courses is noon, Arizona t
 - Never put student names or personal information in any file in the repo.
 - Never run git.
 
-## Courses (Fall 2026)
+## Schedule (every run, right after Canvas opens)
+1. Across her current courses, list every published assignment’s due date from today on. Ignore anything ungraded or with no due date.
+2. Set this task’s own days with the scheduled task tools (find it by name, “Grading drafts”): 1:00pm Arizona on each remaining due date this month, for example `CRON_TZ=America/Phoenix 0 13 22,25,29 1 *`. If today is the last due date this month, use the dates in the next month that has any. Change only the schedule, never the prompt.
+3. If nothing was due at noon today, stop there with one line. No drafts, no calendar event.
+4. If Canvas can’t be read, leave the schedule alone and say so.
+5. If no due dates are left this term, turn the task off and tell Michelle to turn it back on when the next term’s due dates are in Canvas.
+
+## Courses (Fall 2026, finished; Spring 2027 starts 19 Jan 2027)
+On the first spring run, replace this table with her active Spring 2027 teaching courses from Canvas.
+
 | Course | Canvas id |
 |---|---|
 | AVC183 32039 | 1423827 |
@@ -34,13 +43,13 @@ Update this table each semester.
 2. Use the Canvas REST API from the page (fetch with Accept: application/json; strip the while(1); prefix). For each course: GET /api/v1/courses/<c>/assignments?per_page=100, keep due_at in the past and needs_grading_count > 0. For each, GET submissions with include[]=submission_comments&include[]=user and keep those submitted or pending_review with no comment authored by Michelle.
 3. View each submission (text body, attachments in DocViewer via preview_url, zoom out to see the whole page) before writing. Read the assignment description for what it asks.
 4. Create each comment as a draft with GraphQL: POST /api/graphql, header X-CSRF-Token = decodeURIComponent(_csrf_token cookie), mutation createSubmissionComment(input: {submissionId: <submission id>, comment: <text>, draftComment: true}). On the very first one, confirm it saved as a draft (not visible to the student). If you cannot confirm draft status, STOP and report; never fall back to a visible comment.
-5. Calendar: Michelle grades right away so students get feedback immediately (changed 27 Oct 2026). Put a 2-hour event titled "Grading" on her Google Calendar for TODAY, 2:00 to 4:00 pm Arizona time, as soon as the run starts (before drafting), then update its description as drafts are saved; she checks in at 2pm to see what is ready. Her own recurring "Grade AVC248" blocks may overlap; that is fine, never move them. If some other meeting overlaps 2:00, still create it at 2:00 and mention the conflict in the summary. If a "Grading" event already exists today, update it instead of adding another. Description: the SpeedGrader links, one per line with course, assignment and count ("drafts ready" or "link only"). Add a popup reminder 5 minutes before. Never move or delete her other events.
+5. Calendar: Michelle grades right away so students get feedback immediately (changed 27 Oct 2026). Put a 2-hour event titled "Grading" on her Google Calendar for TODAY, 2:00 to 4:00 pm Arizona time, once you know something was due (before drafting), then update its description as drafts are saved; she checks in at 2pm to see what is ready. Her own recurring "Grade AVC248" blocks may overlap; that is fine, never move them. If some other meeting overlaps 2:00, still create it at 2:00 and mention the conflict in the summary. If a "Grading" event already exists today, update it instead of adding another. Description: the SpeedGrader links, one per line with course, assignment and count ("drafts ready" or "link only"). Add a popup reminder 5 minutes before. Never move or delete her other events.
    - Color (Michelle, 7 Nov 2026): never set a color on any calendar event. Leave colorId empty so it shows in the calendar's own light green, like every other Claude addition.
    - Links (Michelle, 7 Nov 2026): every grading block on the calendar names each assignment that needs grading and links straight to it in SpeedGrader. Also put those links into the description of her own “Grade AVC183” or “Grade AVC248” block for that day (that one instance only, description only; keep its first line and never move it).
 
 ## Health checks every run (set 26 Oct 2026)
 - Points vs rubric: for every assignment with a rubric, the rubric total must equal the assignment's points. List any mismatch at the TOP of the summary. Never change points yourself; Michelle decides.
-- Hidden grades: all three courses are set to post grades automatically. If any assignment is set to post manually, or has graded submissions that are not posted, list it at the top of the summary. Never post grades yourself.
+- Hidden grades: all her courses are set to post grades automatically. If any assignment is set to post manually, or has graded submissions that are not posted, list it at the top of the summary. Never post grades yourself.
 
 ## Daily summary (the chat reply, phone-readable)
 - One line per assignment with drafts ready: course, assignment, number drafted, SpeedGrader link. Oldest first.
